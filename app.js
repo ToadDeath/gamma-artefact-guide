@@ -230,7 +230,7 @@ function clearRouteSegment(a,b,obstacles){
  return false;
 }
 function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=start,endAnchor=end,sharedLanes=null,existingSegments=[]){
- const clearance=2.5;
+ const clearance=6;
  const allNodes=[...layout.querySelectorAll(".artifact-node")];
  const obstacles=allNodes.filter(n=>n!==sourceNode&&n!==targetNode).map(n=>{
   const r=n.getBoundingClientRect();return r.width&&r.height?{left:r.left-base.left-clearance,right:r.right-base.left+clearance,top:r.top-base.top-clearance,bottom:r.bottom-base.top+clearance}:null;
@@ -326,7 +326,7 @@ function drawRecipeLinks(){
  // Measure every card against the SVG itself, not its containing layout. This keeps
  // card borders, scroll offsets, and the SVG viewBox in one coordinate space.
  const base=svg.getBoundingClientRect(),paths=[],related=new Set(),ingredients=new Set(),upgrades=new Set(),selected=new Set(routeIds),unique=new Set(),existingSegments=[];
- const clearance=2.5;
+ const clearance=6;
  const sharedLanes={x:[],y:[],dividers:[],xGaps:[],yGaps:[]};
  layout.querySelectorAll(".tier-column:not(:last-child)").forEach(cell=>{const r=cell.getBoundingClientRect();if(r.width)sharedLanes.dividers.push(r.right-base.left-.5)});
  sharedLanes.dividers=[...new Set(sharedLanes.dividers.map(x=>Math.round(x*100)/100))];
@@ -429,12 +429,14 @@ function drawRecipeLinks(){
   if(!source.tier0&&!target.tier0&&!targetPort){
    const overlapX=Math.min(sr.right,tr.right)-Math.max(sr.left,tr.left);
    const overlapY=Math.min(sr.bottom,tr.bottom)-Math.max(sr.top,tr.top);
-   if(overlapX>0&&(sr.bottom<=tr.top||tr.bottom<=sr.top)){
+   const verticalGap=sr.bottom<=tr.top?tr.top-sr.bottom:tr.bottom<=sr.top?sr.top-tr.bottom:0;
+   const horizontalGap=sr.right<=tr.left?tr.left-sr.right:tr.right<=sr.left?sr.left-tr.right:0;
+   if(overlapX>0&&verticalGap>=clearance*2+2){
     const x=(Math.max(sr.left,tr.left)+Math.min(sr.right,tr.right))/2-base.left;
     if(sr.bottom<=tr.top){sx=x;sy=sr.bottom-base.top;tx=x;ty=tr.top-base.top}
     else{sx=x;sy=sr.top-base.top;tx=x;ty=tr.bottom-base.top}
     startLead=[sx,sy];endLead=[tx,ty];directGap=true;
-   }else if(overlapY>0&&(sr.right<=tr.left||tr.right<=sr.left)){
+   }else if(overlapY>0&&horizontalGap>=clearance*2+2){
     const y=(Math.max(sr.top,tr.top)+Math.min(sr.bottom,tr.bottom))/2-base.top;
     if(sr.right<=tr.left){sx=sr.right-base.left;sy=y;tx=tr.left-base.left;ty=y}
     else{sx=sr.left-base.left;sy=y;tx=tr.right-base.left;ty=y}
@@ -469,10 +471,13 @@ function drawRecipeLinks(){
   const tierColumns=[...layout.querySelectorAll(".tier-column")];
   const sourceColumnIndex=tierColumns.indexOf(sourceColumn),targetColumnIndex=tierColumns.indexOf(targetColumn);
   let points;
-  if(!source.tier0&&!target.tier0&&sourceColumnIndex>=0&&targetColumnIndex>=0&&Math.abs(sourceColumnIndex-targetColumnIndex)===1){
-   // Adjacent tiers have an empty gutter. Route every connector through its
-   // exact card-edge midpoint, even when the two cards are vertically staggered.
-   const midX=sr.left<tr.left?(sr.right+tr.left)/2-base.left:(tr.right+sr.left)/2-base.left;
+  const horizontalCardGap=sr.right<=tr.left?tr.left-sr.right:tr.right<=sr.left?sr.left-tr.right:0;
+  if(!source.tier0&&!target.tier0&&sourceColumnIndex>=0&&targetColumnIndex>=0&&Math.abs(sourceColumnIndex-targetColumnIndex)===1&&horizontalCardGap>=clearance*2+2){
+   // Route through the exact midpoint between measured card borders, with
+   // at least 6px of clearance from each card edge.
+   const gapLeft=sr.right<=tr.left?sr.right:tr.right;
+   const gapRight=sr.right<=tr.left?tr.left:sr.left;
+   const midX=(gapLeft+gapRight)/2-base.left;
    points=[[sx,sy],[midX,sy],[midX,ty],[tx,ty]];
   }else{
    const routedStart=[startLead[0],startLead[1]];
