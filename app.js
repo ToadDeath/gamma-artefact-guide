@@ -229,7 +229,7 @@ function clearRouteSegment(a,b,obstacles){
  }
  return false;
 }
-function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=start,endAnchor=end,sharedLanes=null,existingSegments=[]){
+function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=start,endAnchor=end,sharedLanes=null){
  const clearance=2.5;
  const allNodes=[...layout.querySelectorAll(".artifact-node")];
  const obstacles=allNodes.filter(n=>n!==sourceNode&&n!==targetNode).map(n=>{
@@ -269,19 +269,6 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
   if(heap.length){let i=0;while(true){let child=i*2+1;if(child>=heap.length)break;if(child+1<heap.length&&heap[child+1].cost<heap[child].cost)child++;if(heap[child].cost>=last.cost)break;heap[i]=heap[child];i=child}heap[i]=last}
   return first;
  };
- const sharesChannel=(a,b)=>{
-  const vertical=Math.abs(a[0]-b[0])<.5;
-  if(vertical){
-   const lo=Math.min(a[1],b[1]),hi=Math.max(a[1],b[1]);
-   return existingSegments.some(s=>Math.abs(s.a[0]-a[0])<.5&&Math.abs(s.b[0]-a[0])<.5&&Math.min(Math.max(s.a[1],s.b[1]),hi)-Math.max(Math.min(s.a[1],s.b[1]),lo)>.5);
-  }
-  const horizontal=Math.abs(a[1]-b[1])<.5;
-  if(horizontal){
-   const lo=Math.min(a[0],b[0]),hi=Math.max(a[0],b[0]);
-   return existingSegments.some(s=>Math.abs(s.a[1]-a[1])<.5&&Math.abs(s.b[1]-a[1])<.5&&Math.min(Math.max(s.a[0],s.b[0]),hi)-Math.max(Math.min(s.a[0],s.b[0]),lo)>.5);
-  }
-  return false;
- };
  const startState=startNodeId*3+2;dist[startState]=0;push(startState,0);
  let finish=-1;
  while(heap.length){
@@ -300,7 +287,7 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
    if(blocked[nextId]||!clearRouteSegment([x,y],nextPoint,obstacles))continue;
    const nextState=nextId*3+nextDir;
    if(visited[nextState])continue;
-   const cost=item.cost+length+(dir!==2&&dir!==nextDir?24:0);
+   const cost=item.cost+length+(dir!==2&&dir!==nextDir?0.01:0);
    if(cost<dist[nextState]){dist[nextState]=cost;previous[nextState]=state;push(nextState,cost)}
   }
  }
@@ -324,7 +311,7 @@ function drawRecipeLinks(){
  svg.setAttribute("width",width);svg.setAttribute("height",height);svg.setAttribute("viewBox","0 0 "+width+" "+height);svg.setAttribute("preserveAspectRatio","none");svg.style.left="0px";svg.style.top="0px";svg.style.right="auto";svg.style.bottom="auto";svg.style.width=width+"px";svg.style.height=height+"px";
  // Measure every card against the SVG itself, not its containing layout. This keeps
  // card borders, scroll offsets, and the SVG viewBox in one coordinate space.
- const base=svg.getBoundingClientRect(),paths=[],related=new Set(),ingredients=new Set(),upgrades=new Set(),selected=new Set(routeIds),unique=new Set(),existingSegments=[];
+ const base=svg.getBoundingClientRect(),paths=[],related=new Set(),ingredients=new Set(),upgrades=new Set(),selected=new Set(routeIds),unique=new Set();
  const clearance=2.5;
  const sharedLanes={x:[],y:[],dividers:[],xGaps:[],yGaps:[]};
  layout.querySelectorAll(".tier-column:not(:last-child)").forEach(cell=>{const r=cell.getBoundingClientRect();if(r.width)sharedLanes.dividers.push(r.right-base.left-.5)});
@@ -474,7 +461,7 @@ function drawRecipeLinks(){
   }else{
    const routedStart=[startLead[0],startLead[1]];
    const routedEnd=[endLead[0],endLead[1]];
-   const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes,existingSegments);
+   const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes);
    if(!middle)continue;
    points=[[sx,sy],...middle,[tx,ty]];
   }
