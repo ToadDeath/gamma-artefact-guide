@@ -230,7 +230,7 @@ function clearRouteSegment(a,b,obstacles){
  return false;
 }
 function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=start,endAnchor=end,sharedLanes=null,existingSegments=[]){
- const clearance=6;
+ const clearance=2.5;
  const allNodes=[...layout.querySelectorAll(".artifact-node")];
  const obstacles=allNodes.filter(n=>n!==sourceNode&&n!==targetNode).map(n=>{
   const r=n.getBoundingClientRect();return r.width&&r.height?{left:r.left-base.left-clearance,right:r.right-base.left+clearance,top:r.top-base.top-clearance,bottom:r.bottom-base.top+clearance}:null;
@@ -326,7 +326,7 @@ function drawRecipeLinks(){
  // Measure every card against the SVG itself, not its containing layout. This keeps
  // card borders, scroll offsets, and the SVG viewBox in one coordinate space.
  const base=svg.getBoundingClientRect(),paths=[],related=new Set(),ingredients=new Set(),upgrades=new Set(),selected=new Set(routeIds),unique=new Set(),existingSegments=[];
- const clearance=6;
+ const clearance=2.5;
  const sharedLanes={x:[],y:[],dividers:[],xGaps:[],yGaps:[]};
  layout.querySelectorAll(".tier-column:not(:last-child)").forEach(cell=>{const r=cell.getBoundingClientRect();if(r.width)sharedLanes.dividers.push(r.right-base.left-.5)});
  sharedLanes.dividers=[...new Set(sharedLanes.dividers.map(x=>Math.round(x*100)/100))];
@@ -351,27 +351,21 @@ function drawRecipeLinks(){
   // A tier gutter is a real routing channel even when the two cards
   // connected by a recipe do not overlap vertically. Define its center from
   // the measured card edges, and keep off-center lanes out of that corridor.
-  if(gapX>=clearance*2){
-   const blocked=nodeRects.some(({r},k)=>k!==i&&k!==j&&r.left<right.left&&r.right>left.right);
-   if(!blocked){
-    const lo=left.right-base.left+clearance,hi=right.left-base.left-clearance;
-    const mid=(left.right+right.left)/2-base.left;
-    sharedLanes.xGaps.push({lo,hi,mid});
-    sharedLanes.x.push(mid);
-   }
+  if(gapX>0){
+   // One canonical route lane at the exact midpoint of every physical card gutter.
+   const lo=left.right-base.left,hi=right.left-base.left;
+   const mid=(left.right+right.left)/2-base.left;
+   sharedLanes.xGaps.push({lo,hi,mid});
+   sharedLanes.x.push(mid);
   }
   let top=a,bottom=b;if(b.top<a.top){top=b;bottom=a}
   const gapY=bottom.top-top.bottom;
-  if(overlapX>0&&gapY>=clearance*2){
-   const blocked=nodeRects.some(({r},k)=>k!==i&&k!==j&&r.top<bottom.top&&r.bottom>top.bottom&&r.left<Math.min(a.right,b.right)&&r.right>Math.max(a.left,b.left));
-   if(!blocked){
-    const lo=top.bottom-base.top+clearance,hi=bottom.top-base.top-clearance;
-    const mid=(top.bottom+bottom.top)/2-base.top;
-    sharedLanes.yGaps.push({lo,hi,mid});
-    sharedLanes.y.push(mid);
-   }
-  }
- }
+  if(overlapX>0&&gapY>0){
+   const lo=top.bottom-base.top,hi=bottom.top-base.top;
+   const mid=(top.bottom+bottom.top)/2-base.top;
+   sharedLanes.yGaps.push({lo,hi,mid});
+   sharedLanes.y.push(mid);
+  } }
  const anchorFor=id=>{
   const node=layout.querySelector('[data-artifact-id="'+CSS.escape(id)+'"]');if(!node)return null;
   const tier0=!!node.closest(".tier0-area"),rect=node.getBoundingClientRect();
