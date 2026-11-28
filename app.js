@@ -378,26 +378,9 @@ function drawRecipeLinks(){
    for(const edge of recipeAdjacency.get(routeId)||[])activeEdges.set(edge.from+">"+edge.to,edge);
   }
  }
- // Keep ingredient attachments distinct on the output card. Shared route
- // segments between cards are allowed and intentionally remain on the same lane.
- const incomingPorts=new Map(),incomingGroups=new Map();
- for(const edge of activeEdges.values()){
-  const source=anchorFor(edge.from),target=anchorFor(edge.to);
-  if(!source||!target||target.tier0)continue;
-  const side=source.rect.left+source.rect.width/2<target.rect.left+target.rect.width/2?"left":"right";
-  const groupKey=edge.to+":"+side;
-  if(!incomingGroups.has(groupKey))incomingGroups.set(groupKey,[]);
-  incomingGroups.get(groupKey).push({edge,source,target,side});
- }
- for(const group of incomingGroups.values()){
-  if(group.length<2)continue;
-  group.sort((a,b)=>a.source.rect.top+a.source.rect.height/2-(b.source.rect.top+b.source.rect.height/2));
-  group.forEach((item,index)=>{
-   const {edge,target,side}=item;
-   const y=target.rect.top+target.rect.height*(index+1)/(group.length+1);
-   incomingPorts.set(edge.from+">"+edge.to,{side,y});
-  });
- }
+ // Ingredient connectors intentionally share the same card attachment and
+ // route. Separate target ports add needless divergence and can force long detours.
+ const incomingPorts=new Map();
  for(const edge of [...activeEdges.values()].sort((a,b)=>(a.from+">"+a.to).localeCompare(b.from+">"+b.to))){
   const key=edge.from+">"+edge.to;if(unique.has(key))continue;unique.add(key);
   const source=anchorFor(edge.from),target=anchorFor(edge.to);if(!source||!target)continue;
