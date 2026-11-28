@@ -434,25 +434,14 @@ function drawRecipeLinks(){
   }
   // Keep connector endpoints tied to the measured card edges.
   // The tier-column divider is not necessarily the midpoint of the actual card gap.
-  const sourceColumn=source.node.closest(".tier-column"),targetColumn=target.node.closest(".tier-column");
-  const tierColumns=[...layout.querySelectorAll(".tier-column")];
-  const sourceColumnIndex=tierColumns.indexOf(sourceColumn),targetColumnIndex=tierColumns.indexOf(targetColumn);
-  let points;
-  const horizontalCardGap=sr.right<=tr.left?tr.left-sr.right:tr.right<=sr.left?sr.left-tr.right:0;
-  if(!source.tier0&&!target.tier0&&sourceColumnIndex>=0&&targetColumnIndex>=0&&Math.abs(sourceColumnIndex-targetColumnIndex)===1&&horizontalCardGap>=clearance*2+2){
-   // Route through the exact midpoint between measured card borders, with
-   // at least 6px of clearance from each card edge.
-   const gapLeft=sr.right<=tr.left?sr.right:tr.right;
-   const gapRight=sr.right<=tr.left?tr.left:sr.left;
-   const midX=(gapLeft+gapRight)/2-base.left;
-   points=[[sx,sy],[midX,sy],[midX,ty],[tx,ty]];
-  }else{
-   const routedStart=[startLead[0],startLead[1]];
-   const routedEnd=[endLead[0],endLead[1]];
-   const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes);
-   if(!middle)continue;
-   points=[[sx,sy],...middle,[tx,ty]];
-  }
+  // Use the obstacle-aware router for every connector. The former adjacent-
+  // column shortcut ignored cards between the endpoints and could draw through
+  // them; all routes now use the same midpoint-portal constraints.
+  const routedStart=[startLead[0],startLead[1]];
+  const routedEnd=[endLead[0],endLead[1]];
+  const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes);
+  if(!middle)continue;
+  const points=[[sx,sy],...middle,[tx,ty]];
   const forward=selected.has(edge.from);
   paths.push('<path class="'+(forward?"is-source":"is-target")+'" d="'+roundedOrthogonalPath(points,1.5)+'"/>');
   if(forward)upgrades.add(edge.to);
