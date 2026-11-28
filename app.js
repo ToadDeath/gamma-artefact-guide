@@ -243,7 +243,7 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
  const rawXs=unique([...(sharedLanes?.x||[]),start[0],end[0],3,width-3]);
  const xGaps=sharedLanes?.xGaps||[];
  const xGapMids=xGaps.map(g=>g.mid);
- const xs=rawXs.filter(x=>endpointXs.includes(x)||(!dividers.some(d=>Math.abs(x-d)>0.05&&Math.abs(x-d)<=2.5)&&(!xGaps.some(g=>x>=g.lo-.05&&x<=g.hi+.05)||xGapMids.some(mid=>Math.abs(x-mid)<0.001))));
+ const xs=rawXs.filter(x=>endpointXs.includes(x)||xGapMids.some(mid=>Math.abs(x-mid)<0.001)||(!dividers.some(d=>Math.abs(x-d)>0.05&&Math.abs(x-d)<=2.5)&&!xGaps.some(g=>x>=g.lo-.05&&x<=g.hi+.05)));
  const rawYs=unique([...(sharedLanes?.y||[]),start[1],end[1],3,height-3]);
  const yGaps=sharedLanes?.yGaps||[];
  const yGapMids=yGaps.map(g=>g.mid);
