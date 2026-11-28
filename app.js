@@ -301,7 +301,8 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
    if(blocked[nextId]||!clearRouteSegment([x,y],nextPoint,obstacles))continue;
    const nextState=nextId*3+nextDir;
    if(visited[nextState])continue;
-   const cost=item.cost+length+(dir!==2&&dir!==nextDir?24:0);
+   const sharedPenalty=sharesChannel([x,y],nextPoint)?96:0;
+    const cost=item.cost+length+(dir!==2&&dir!==nextDir?24:0)+sharedPenalty;
    if(cost<dist[nextState]){dist[nextState]=cost;previous[nextState]=state;push(nextState,cost)}
   }
  }
@@ -476,12 +477,17 @@ function drawRecipeLinks(){
   }else{
    const routedStart=[startLead[0],startLead[1]];
    const routedEnd=[endLead[0],endLead[1]];
-   const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes,[]);
+   const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes,existingSegments);
    if(!middle)continue;
    points=[[sx,sy],...middle,[tx,ty]];
   }
   const forward=selected.has(edge.from);
-  paths.push('<path class="'+(forward?"is-source":"is-target")+'" d="'+roundedOrthogonalPath(points,1.5)+'"/>');
+  // Register every drawn segment so later routes can avoid reusing its channel.
+   for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i];
+    if(Math.hypot(b[0]-a[0],b[1]-a[1])>.5)existingSegments.push({a:[...a],b:[...b]});
+   }
+   paths.push('<path class="'+(forward?"is-source":"is-target")+'" d="'+roundedOrthogonalPath(points,1.5)+'"/>');
   if(forward)upgrades.add(edge.to);
   else ingredients.add(edge.from);
   related.add(edge.from);related.add(edge.to);
