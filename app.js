@@ -330,31 +330,40 @@ function drawRecipeLinks(){
   sharedLanes.x.push(r.left-base.left-clearance,r.right-base.left+clearance);
   sharedLanes.y.push(r.top-base.top-clearance,r.bottom-base.top+clearance);
  });
- // Create portals only for neighboring columns with vertical overlap, and
- // for stacked cards in the same column. All-pairs intervals overlap broadly,
- // incorrectly deleting valid midpoint lanes and creating long detours.
+ // Use one canonical portal per physical gutter between neighboring tier
+ // columns. Pairwise card gaps overlap and can disagree about the same gutter,
+ // so they must not compete as separate routing lanes.
  const tierColumns=[...layout.querySelectorAll(".tier-column")];
- const columnOf=node=>tierColumns.indexOf(node.closest(".tier-column"));
- for(let i=0;i<nodeRects.length;i++)for(let j=i+1;j<nodeRects.length;j++){
-  const first=nodeRects[i],second=nodeRects[j],a=first.r,b=second.r;
-  const firstColumn=columnOf(first.node),secondColumn=columnOf(second.node);
-  const overlapY=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
-  const overlapX=Math.min(a.right,b.right)-Math.max(a.left,b.left);
-  let left=a,right=b;if(b.left<a.left){left=b;right=a}
-  const gapX=right.left-left.right;
-  if(gapX>0&&overlapY>0&&firstColumn>=0&&secondColumn>=0&&Math.abs(firstColumn-secondColumn)===1){
-   const lo=left.right-base.left,hi=right.left-base.left;
-   const mid=(left.right+right.left)/2-base.left;
+ const columnRects=tierColumns.map((column,index)=>({
+  index,
+  cards:nodeRects.filter(item=>item.node.closest(".tier-column")===column)
+ }));
+ for(let i=0;i<columnRects.length-1;i++){
+  const leftCards=columnRects[i].cards,rightCards=columnRects[i+1].cards;
+  if(!leftCards.length||!rightCards.length)continue;
+  const lo=Math.max(...leftCards.map(item=>item.r.right))-base.left;
+  const hi=Math.min(...rightCards.map(item=>item.r.left))-base.left;
+  if(hi>lo){
+   const mid=(lo+hi)/2;
    sharedLanes.xGaps.push({lo,hi,mid});
    sharedLanes.x.push(mid);
   }
-  let top=a,bottom=b;if(b.top<a.top){top=b;bottom=a}
-  const gapY=bottom.top-top.bottom;
-  if(gapX<=0&&overlapX>0&&gapY>0&&firstColumn>=0&&firstColumn===secondColumn){
-   const lo=top.bottom-base.top,hi=bottom.top-base.top;
-   const mid=(top.bottom+bottom.top)/2-base.top;
-   sharedLanes.yGaps.push({lo,hi,mid});
-   sharedLanes.y.push(mid);
+ }
+ // Vertical portals are only made between consecutive cards in the same
+ // column whose horizontal spans overlap. Non-neighbor pairs create phantom
+ // gaps that can send a connector around intervening cards.
+ for(const column of columnRects){
+  const cards=column.cards.slice().sort((a,b)=>a.r.top-b.r.top);
+  for(let i=0;i<cards.length-1;i++){
+   const a=cards[i].r,b=cards[i+1].r;
+   const overlapX=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+   const gapY=b.top-a.bottom;
+   if(overlapX>0&&gapY>0){
+    const lo=a.bottom-base.top,hi=b.top-base.top;
+    const mid=(lo+hi)/2;
+    sharedLanes.yGaps.push({lo,hi,mid});
+    sharedLanes.y.push(mid);
+   }
   }
  }
  const anchorFor=id=>{
