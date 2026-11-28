@@ -236,15 +236,14 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
   const r=n.getBoundingClientRect();return r.width&&r.height?{left:r.left-base.left-clearance,right:r.right-base.left+clearance,top:r.top-base.top-clearance,bottom:r.bottom-base.top+clearance}:null;
  }).filter(Boolean);
  if(!clearRouteSegment(startAnchor,start,obstacles)||!clearRouteSegment(end,endAnchor,obstacles))return null;
- const round=n=>Math.round(n*100)/100;
- const unique=values=>[...new Set(values.map(round))].sort((a,b)=>a-b);
+ const unique=values=>[...new Set(values)].sort((a,b)=>a-b);
  const width=layout.scrollWidth,height=layout.scrollHeight;
  const dividers=sharedLanes?.dividers||[];
- const endpointXs=[round(start[0]),round(end[0])],endpointYs=[round(start[1]),round(end[1])];
+ const endpointXs=[start[0],end[0]],endpointYs=[start[1],end[1]];
  const rawXs=unique([...(sharedLanes?.x||[]),start[0],end[0],3,width-3]);
- const xs=rawXs.filter(x=>endpointXs.includes(x)||(!dividers.some(d=>Math.abs(x-d)>0.05&&Math.abs(x-d)<=2.5)&&!(sharedLanes?.xGaps||[]).some(g=>x>=g.lo-.05&&x<=g.hi+.05&&Math.abs(x-g.mid)>.05)));
+ const xs=rawXs.filter(x=>endpointXs.includes(x)||((sharedLanes?.xGaps||[]).some(g=>Math.abs(x-g.mid)<0.001)||!dividers.some(d=>Math.abs(x-d)>0.05&&Math.abs(x-d)<=2.5))&&!(sharedLanes?.xGaps||[]).some(g=>x>=g.lo-.05&&x<=g.hi+.05&&Math.abs(x-g.mid)>.001));
  const rawYs=unique([...(sharedLanes?.y||[]),start[1],end[1],3,height-3]);
- const ys=rawYs.filter(y=>endpointYs.includes(y)||!(sharedLanes?.yGaps||[]).some(g=>y>=g.lo-.05&&y<=g.hi+.05&&Math.abs(y-g.mid)>.05));
+ const ys=rawYs.filter(y=>endpointYs.includes(y)||!(sharedLanes?.yGaps||[]).some(g=>y>=g.lo-.05&&y<=g.hi+.05&&Math.abs(y-g.mid)>.001));
  const nx=xs.length,ny=ys.length,total=nx*ny;
  const blocked=new Uint8Array(total);
  const inside=(x,y,r)=>x>r.left+.01&&x<r.right-.01&&y>r.top+.01&&y<r.bottom-.01;
@@ -252,8 +251,8 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
   const x=xs[ix],y=ys[iy],id=iy*nx+ix;
   if(obstacles.some(r=>inside(x,y,r)))blocked[id]=1;
  }
- const sx=xs.indexOf(round(start[0])),sy=ys.indexOf(round(start[1]));
- const ex=xs.indexOf(round(end[0])),ey=ys.indexOf(round(end[1]));
+ const sx=xs.indexOf(start[0]),sy=ys.indexOf(start[1]);
+ const ex=xs.indexOf(end[0]),ey=ys.indexOf(end[1]);
  if(sx<0||sy<0||ex<0||ey<0)return null;
  const startNodeId=sy*nx+sx,endNodeId=ey*nx+ex;
  if(blocked[startNodeId]||blocked[endNodeId])return null;
@@ -301,8 +300,7 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
    if(blocked[nextId]||!clearRouteSegment([x,y],nextPoint,obstacles))continue;
    const nextState=nextId*3+nextDir;
    if(visited[nextState])continue;
-   const sharedPenalty=sharesChannel([x,y],nextPoint)?96:0;
-    const cost=item.cost+length+(dir!==2&&dir!==nextDir?24:0)+sharedPenalty;
+   const cost=item.cost+length+(dir!==2&&dir!==nextDir?24:0);
    if(cost<dist[nextState]){dist[nextState]=cost;previous[nextState]=state;push(nextState,cost)}
   }
  }
@@ -393,9 +391,8 @@ function drawRecipeLinks(){
    for(const edge of recipeAdjacency.get(routeId)||[])activeEdges.set(edge.from+">"+edge.to,edge);
   }
  }
- // Give each incoming recipe edge its own attachment point on the output card.
- // Without this, multiple ingredients converge on the same center point and
- // their connector paths overlap at the destination.
+ // Keep ingredient attachments distinct on the output card. Shared route
+ // segments between cards are allowed and intentionally remain on the same lane.
  const incomingPorts=new Map(),incomingGroups=new Map();
  for(const edge of activeEdges.values()){
   const source=anchorFor(edge.from),target=anchorFor(edge.to);
@@ -482,12 +479,7 @@ function drawRecipeLinks(){
    points=[[sx,sy],...middle,[tx,ty]];
   }
   const forward=selected.has(edge.from);
-  // Register every drawn segment so later routes can avoid reusing its channel.
-   for(let i=1;i<points.length;i++){
-    const a=points[i-1],b=points[i];
-    if(Math.hypot(b[0]-a[0],b[1]-a[1])>.5)existingSegments.push({a:[...a],b:[...b]});
-   }
-   paths.push('<path class="'+(forward?"is-source":"is-target")+'" d="'+roundedOrthogonalPath(points,1.5)+'"/>');
+  paths.push('<path class="'+(forward?"is-source":"is-target")+'" d="'+roundedOrthogonalPath(points,1.5)+'"/>');
   if(forward)upgrades.add(edge.to);
   else ingredients.add(edge.from);
   related.add(edge.from);related.add(edge.to);
