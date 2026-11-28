@@ -241,9 +241,13 @@ function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=
  const dividers=sharedLanes?.dividers||[];
  const endpointXs=[start[0],end[0]],endpointYs=[start[1],end[1]];
  const rawXs=unique([...(sharedLanes?.x||[]),start[0],end[0],3,width-3]);
- const xs=rawXs.filter(x=>endpointXs.includes(x)||((sharedLanes?.xGaps||[]).some(g=>Math.abs(x-g.mid)<0.001)||!dividers.some(d=>Math.abs(x-d)>0.05&&Math.abs(x-d)<=2.5))&&!(sharedLanes?.xGaps||[]).some(g=>x>=g.lo-.05&&x<=g.hi+.05&&Math.abs(x-g.mid)>.001));
+ const xGaps=sharedLanes?.xGaps||[];
+ const xGapMids=xGaps.map(g=>g.mid);
+ const xs=rawXs.filter(x=>endpointXs.includes(x)||(!dividers.some(d=>Math.abs(x-d)>0.05&&Math.abs(x-d)<=2.5)&&(!xGaps.some(g=>x>=g.lo-.05&&x<=g.hi+.05)||xGapMids.some(mid=>Math.abs(x-mid)<0.001))));
  const rawYs=unique([...(sharedLanes?.y||[]),start[1],end[1],3,height-3]);
- const ys=rawYs.filter(y=>endpointYs.includes(y)||!(sharedLanes?.yGaps||[]).some(g=>y>=g.lo-.05&&y<=g.hi+.05&&Math.abs(y-g.mid)>.001));
+ const yGaps=sharedLanes?.yGaps||[];
+ const yGapMids=yGaps.map(g=>g.mid);
+ const ys=rawYs.filter(y=>endpointYs.includes(y)||(!yGaps.some(g=>y>=g.lo-.05&&y<=g.hi+.05)||yGapMids.some(mid=>Math.abs(y-mid)<0.001)));
  const nx=xs.length,ny=ys.length,total=nx*ny;
  const blocked=new Uint8Array(total);
  const inside=(x,y,r)=>x>r.left+.01&&x<r.right-.01&&y>r.top+.01&&y<r.bottom-.01;
@@ -326,19 +330,19 @@ function drawRecipeLinks(){
   sharedLanes.x.push(r.left-base.left-clearance,r.right-base.left+clearance);
   sharedLanes.y.push(r.top-base.top-clearance,r.bottom-base.top+clearance);
  });
- // Center the connector in every usable gap between cards. Remove off-center
- // alternatives inside those corridors so a route cannot drift toward one card.
+ // Create portals only for neighboring columns with vertical overlap, and
+ // for stacked cards in the same column. All-pairs intervals overlap broadly,
+ // incorrectly deleting valid midpoint lanes and creating long detours.
+ const tierColumns=[...layout.querySelectorAll(".tier-column")];
+ const columnOf=node=>tierColumns.indexOf(node.closest(".tier-column"));
  for(let i=0;i<nodeRects.length;i++)for(let j=i+1;j<nodeRects.length;j++){
-  const a=nodeRects[i].r,b=nodeRects[j].r;
+  const first=nodeRects[i],second=nodeRects[j],a=first.r,b=second.r;
+  const firstColumn=columnOf(first.node),secondColumn=columnOf(second.node);
   const overlapY=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
   const overlapX=Math.min(a.right,b.right)-Math.max(a.left,b.left);
   let left=a,right=b;if(b.left<a.left){left=b;right=a}
   const gapX=right.left-left.right;
-  // A tier gutter is a real routing channel even when the two cards
-  // connected by a recipe do not overlap vertically. Define its center from
-  // the measured card edges, and keep off-center lanes out of that corridor.
-  if(gapX>0){
-   // One canonical route lane at the exact midpoint of every physical card gutter.
+  if(gapX>0&&overlapY>0&&firstColumn>=0&&secondColumn>=0&&Math.abs(firstColumn-secondColumn)===1){
    const lo=left.right-base.left,hi=right.left-base.left;
    const mid=(left.right+right.left)/2-base.left;
    sharedLanes.xGaps.push({lo,hi,mid});
@@ -346,12 +350,13 @@ function drawRecipeLinks(){
   }
   let top=a,bottom=b;if(b.top<a.top){top=b;bottom=a}
   const gapY=bottom.top-top.bottom;
-  if(overlapX>0&&gapY>0){
+  if(gapX<=0&&overlapX>0&&gapY>0&&firstColumn>=0&&firstColumn===secondColumn){
    const lo=top.bottom-base.top,hi=bottom.top-base.top;
    const mid=(top.bottom+bottom.top)/2-base.top;
    sharedLanes.yGaps.push({lo,hi,mid});
    sharedLanes.y.push(mid);
-  } }
+  }
+ }
  const anchorFor=id=>{
   const node=layout.querySelector('[data-artifact-id="'+CSS.escape(id)+'"]');if(!node)return null;
   const tier0=!!node.closest(".tier0-area"),rect=node.getBoundingClientRect();
