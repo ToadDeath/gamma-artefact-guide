@@ -322,8 +322,7 @@ function drawRecipeLinks(){
  sharedLanes.dividers=[...new Set(sharedLanes.dividers.map(x=>Math.round(x*100)/100))];
  const tier0Area=layout.querySelector(".tier0-area"),tierBoard=layout.querySelector(".tier-board");
  const tier0Rect=tier0Area?.getBoundingClientRect(),boardRect=tierBoard?.getBoundingClientRect();
- const tier0Boundary=tier0Rect&&boardRect?(Math.abs(tier0Rect.top-boardRect.top)<20?(tier0Rect.right+boardRect.left)/2-base.left:tier0Rect.right-base.left):null;
- if(tier0Boundary!==null)sharedLanes.x.push(tier0Boundary);
+ let tier0Boundary=null;
  // Tier dividers remain exclusion boundaries, not candidate route lanes.
  const nodeRects=[...layout.querySelectorAll(".artifact-node")].map(node=>({node,r:node.getBoundingClientRect()})).filter(x=>x.r.width&&x.r.height);
  nodeRects.forEach(({r})=>{
@@ -349,6 +348,10 @@ function drawRecipeLinks(){
    sharedLanes.x.push(mid);
   }
  }
+ // Tier 0 is rendered in a separate area. Its route anchor must use the same
+ // measured midpoint as the first physical card gutter, never the container edge.
+ tier0Boundary=sharedLanes.xGaps[0]?.mid??(tier0Rect&&boardRect?(Math.abs(tier0Rect.top-boardRect.top)<20?(tier0Rect.right+boardRect.left)/2-base.left:tier0Rect.right-base.left):null);
+ if(tier0Boundary!==null)sharedLanes.x.push(tier0Boundary);
  // Vertical portals are only made between consecutive cards in the same
  // column whose horizontal spans overlap. Non-neighbor pairs create phantom
  // gaps that can send a connector around intervening cards.
