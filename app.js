@@ -400,24 +400,22 @@ function drawRecipeLinks(){
   if(!rect.width||!rect.height)return null;
   return {node,rect,tier0,collapsed:false};
  };
- const activeEdges=new Map(),recursiveIngredients=new Set();
+ const activeEdges=new Map(),recursiveIngredients=new Set(),directIngredients=new Set();
  for(const routeId of routeIds){
-  const selectedArtifact=artifacts.find(a=>a.id===routeId);
-  if(Number(selectedArtifact?.tier)===4){
-   const queue=[routeId],visited=new Set();
-   while(queue.length){
-    const outputId=queue.shift();
-    if(visited.has(outputId))continue;
-    visited.add(outputId);
-    for(const edge of recipeAdjacency.get(outputId)||[]){
-     if(edge.to!==outputId)continue;
-     activeEdges.set(edge.from+">"+edge.to,edge);
-     recursiveIngredients.add(edge.from);
-     queue.push(edge.from);
-    }
+  // Trace the complete ingredient tree for every crafted artefact, regardless
+  // of tier. The first layer is tracked separately for its visual emphasis.
+  const queue=[routeId],visited=new Set();
+  while(queue.length){
+   const outputId=queue.shift();
+   if(visited.has(outputId))continue;
+   visited.add(outputId);
+   for(const edge of recipeAdjacency.get(outputId)||[]){
+    if(edge.to!==outputId)continue;
+    activeEdges.set(edge.from+">"+edge.to,edge);
+    recursiveIngredients.add(edge.from);
+    if(outputId===routeId)directIngredients.add(edge.from);
+    queue.push(edge.from);
    }
-  }else{
-   for(const edge of recipeAdjacency.get(routeId)||[])activeEdges.set(edge.from+">"+edge.to,edge);
   }
  }
  for(const edge of [...activeEdges.values()].sort((a,b)=>(a.from+">"+a.to).localeCompare(b.from+">"+b.to))){
@@ -488,7 +486,7 @@ function drawRecipeLinks(){
   related.add(edge.from);related.add(edge.to);
  }
  for(const id of recursiveIngredients)ingredients.add(id);
- layout.querySelectorAll(".artifact-node").forEach(node=>{const id=node.dataset.artifactId;node.classList.toggle("route-active",selected.has(id));node.classList.toggle("route-related",related.has(id)&&!selected.has(id));node.classList.toggle("route-ingredient",ingredients.has(id)&&!selected.has(id));node.classList.toggle("route-upgrade",upgrades.has(id)&&!selected.has(id))});
+ layout.querySelectorAll(".artifact-node").forEach(node=>{const id=node.dataset.artifactId;node.classList.toggle("route-active",selected.has(id));node.classList.toggle("route-related",related.has(id)&&!selected.has(id));node.classList.toggle("route-ingredient",ingredients.has(id)&&!selected.has(id));node.classList.toggle("route-direct-ingredient",directIngredients.has(id)&&!selected.has(id));node.classList.toggle("route-upgrade",upgrades.has(id)&&!selected.has(id))});
  svg.innerHTML=paths.join("");svg.classList.toggle("is-visible",!!paths.length);
 }
 let hoverDrawPending=false;function selectHoverRoute(id){const next=id||"";if(next===hoverRouteId)return;hoverRouteId=next;if(pinnedRouteIds.size||hoverDrawPending)return;hoverDrawPending=true;requestAnimationFrame(()=>{hoverDrawPending=false;drawRecipeLinks()})}
