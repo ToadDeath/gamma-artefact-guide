@@ -717,6 +717,8 @@ dialog::backdrop{background:#050805e8;backdrop-filter:none}
 .craft-tree-connectors path{fill:none;stroke:#9aaf63;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.72}
 .craft-tree-canvas>ul,.craft-tree-recipe>ul{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:22px;list-style:none;width:max-content;min-width:100%;margin:0;padding:0;position:relative;z-index:1}
 .craft-tree-item{display:flex;align-items:center;gap:9px;width:190px;min-height:58px;box-sizing:border-box;padding:8px;background:#263323;border:1px solid #526744;border-radius:3px;position:relative;z-index:1}
+/* Immediate ingredients of the selected artefact get a restrained accent border. */
+.craft-tree-direct>.craft-tree-item{border-color:#829466;box-shadow:inset 0 0 0 1px #82946624}
 .craft-tree-item[data-tier="4"]{background:#303a25;border-color:#9aaf63;box-shadow:inset 0 0 0 1px #9aaf6330}
 .craft-tree-item>img{width:38px;height:38px;object-fit:contain;flex:0 0 38px}
 .craft-tree-item>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
