@@ -413,12 +413,12 @@ function drawRecipeLinks(){
    const overlapY=Math.min(sr.bottom,tr.bottom)-Math.max(sr.top,tr.top);
    const verticalGap=sr.bottom<=tr.top?tr.top-sr.bottom:tr.bottom<=sr.top?sr.top-tr.bottom:0;
    const horizontalGap=sr.right<=tr.left?tr.left-sr.right:tr.right<=sr.left?sr.left-tr.right:0;
-   if(overlapX>0&&verticalGap>=clearance*2+2){
+   if(overlapX>0&&verticalGap>0){
     const x=(Math.max(sr.left,tr.left)+Math.min(sr.right,tr.right))/2-base.left;
     if(sr.bottom<=tr.top){sx=x;sy=sr.bottom-base.top;tx=x;ty=tr.top-base.top}
     else{sx=x;sy=sr.top-base.top;tx=x;ty=tr.bottom-base.top}
     startLead=[sx,sy];endLead=[tx,ty];directGap=true;
-   }else if(overlapY>0&&horizontalGap>=clearance*2+2){
+   }else if(overlapY>0&&horizontalGap>0){
     const y=(Math.max(sr.top,tr.top)+Math.min(sr.bottom,tr.bottom))/2-base.top;
     if(sr.right<=tr.left){sx=sr.right-base.left;sy=y;tx=tr.left-base.left;ty=y}
     else{sx=sr.left-base.left;sy=y;tx=tr.right-base.left;ty=y}
