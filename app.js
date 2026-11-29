@@ -423,25 +423,35 @@ function drawRecipeLinks(){
    }
   }
   if(!directGap){
+   const tierColumns=[...layout.querySelectorAll(".tier-column")];
+   const sourceColumnIndex=tierColumns.indexOf(source.node.closest(".tier-column"));
+   const targetColumnIndex=tierColumns.indexOf(target.node.closest(".tier-column"));
+   const portalFor=(own,other)=>{
+    if(own<0||other<0||own===other)return null;
+    const portalIndex=other>own?own:own-1;
+    return sharedLanes.xGaps[portalIndex]?.mid??null;
+   };
+   const sourcePortalX=portalFor(sourceColumnIndex,targetColumnIndex);
+   const targetPortalX=portalFor(targetColumnIndex,sourceColumnIndex);
    if(source.tier0){
     sx=sx0+sr.width;sy=sy0+sr.height/2;
-    startLead=[tier0Boundary!==null?tier0Boundary:sx+8,sy];
+    startLead=[sourcePortalX??tier0Boundary??(sx+8),sy];
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     sx=sx0+(right?sr.width:0);sy=sy0+sr.height/2;
-    startLead=[sx+(right?6:-6),sy];
+    startLead=[sourcePortalX??(sx+(right?6:-6)),sy];
    }
    if(target.tier0){
     tx=tx0+tr.width;ty=ty0+tr.height/2;
-    endLead=[tier0Boundary!==null?tier0Boundary:tx+8,ty];
+    endLead=[targetPortalX??tier0Boundary??(tx+8),ty];
    }else if(targetPort){
     tx=tx0+(targetPort.side==="left"?0:tr.width);
     ty=targetPort.y-base.top;
-    endLead=[tx+(targetPort.side==="left"?-6:6),ty];
+    endLead=[targetPortalX??(tx+(targetPort.side==="left"?-6:6)),ty];
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     tx=tx0+(right?0:tr.width);ty=ty0+tr.height/2;
-    endLead=[tx+(right?-6:6),ty];
+    endLead=[targetPortalX??(tx+(right?-6:6)),ty];
    }
   }
   // Keep connector endpoints tied to the measured card edges.
