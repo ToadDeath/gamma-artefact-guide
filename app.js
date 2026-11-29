@@ -344,13 +344,13 @@ function drawRecipeLinks(){
   const hi=Math.min(...rightCards.map(item=>item.r.left))-base.left;
   if(hi>lo){
    const mid=(lo+hi)/2;
-   sharedLanes.xGaps.push({lo,hi,mid});
+   sharedLanes.xGaps.push({columnIndex:i,lo,hi,mid});
    sharedLanes.x.push(mid);
   }
  }
  // Tier 0 is rendered in a separate area. Its route anchor must use the same
  // measured midpoint as the first physical card gutter, never the container edge.
- tier0Boundary=sharedLanes.xGaps[0]?.mid??(tier0Rect&&boardRect?(Math.abs(tier0Rect.top-boardRect.top)<20?(tier0Rect.right+boardRect.left)/2-base.left:tier0Rect.right-base.left):null);
+ tier0Boundary=sharedLanes.xGaps.find(g=>g.columnIndex===0)?.mid??(tier0Rect&&boardRect?(Math.abs(tier0Rect.top-boardRect.top)<20?(tier0Rect.right+boardRect.left)/2-base.left:tier0Rect.right-base.left):null);
  if(tier0Boundary!==null)sharedLanes.x.push(tier0Boundary);
  // Vertical portals are only made between consecutive cards in the same
  // column whose horizontal spans overlap. Non-neighbor pairs create phantom
@@ -429,7 +429,7 @@ function drawRecipeLinks(){
    const portalFor=(own,other)=>{
     if(own<0||other<0||own===other)return null;
     const portalIndex=other>own?own:own-1;
-    return sharedLanes.xGaps[portalIndex]?.mid??null;
+    return sharedLanes.xGaps.find(g=>g.columnIndex===portalIndex)?.mid??null;
    };
    const sourcePortalX=portalFor(sourceColumnIndex,targetColumnIndex);
    const targetPortalX=portalFor(targetColumnIndex,sourceColumnIndex);
