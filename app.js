@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s);let artifacts=[],recipes=[],translations={},compareIds=new Set(),statMaxima={};
+const $=s=>document.querySelector(s);let artifacts=[],recipes=[],translations={},compareIds=new Set(),statMaxima={},statFillMaxima={};
 let TIER_NAMES={0:["Atom","Ball","Bat","Beacon","Black Angel","Cell","Chain","Claw","Cocoon","Dragon's Eye","Electron","Fountain","Generator","Grapes","Heart","Knot","Lamp","Lucifer","Medal","Miser's Skull","Moon","Moss","Phantom Star","Sandstone","Scar","Seraphim","Signet","Sourpuss","Spike","Sun","Tapeworm","Thistle"],1:["Battery","Itcher","Jellyfish","Lost Soul","Mama's Beads","Meat Chunk","Nightstar","Soul","Sparkler","Stone Blood","Stone Flower"],2:["Bracelet","Crystal","Empty","Eye","Gravi","Kolobok","Lobster Eyes","Moonlight","Pin","Ring","Shell","Sponge","Wrenched"],3:["Black Spray","Bubble","Fireball","Firefly","Flame","Flash","Full Empty","Goldfish","Prometheus","Snowflake"],4:["Compass","Death Lamp","Heart of the Oasis","Volat Emerald"]};
 function applyUserTiers(){const byName=new Map();for(const [tier,names] of Object.entries(TIER_NAMES))for(const name of names)byName.set(name.toLowerCase(),Number(tier));for(const a of artifacts){const name=artifactName(a).trim().toLowerCase();a.customTier=byName.has(name)?byName.get(name):null;a.tier=a.customTier;}const ids=new Set(),duplicates=[];for(const a of artifacts){if(ids.has(a.id))duplicates.push(a.id);ids.add(a.id)}const names=new Map();for(const a of artifacts){const n=artifactName(a).trim().toLowerCase();if(n){if(!names.has(n))names.set(n,[]);names.get(n).push(a)}}window.artifactAudit={total:artifacts.length,classified:artifacts.filter(a=>a.tier!==null).length,unclassified:artifacts.filter(a=>a.tier===null),duplicateIds:duplicates,duplicateNames:[...names.values()].filter(group=>group.length>1)};}
 const SOURCE_ICONS="https://raw.githubusercontent.com/simonwdev/stalker-anomaly-gamma-db/main/site/public/img/icons/";
@@ -42,9 +42,11 @@ function perksText(a){return a.perkDescription||t(a.perkKey)}
 function matches(a,q){const all=[artifactName(a),a.id,artifactDesc(a),perksText(a),...a.stats.map(s=>s.label+" "+s.value)].join(" ").toLowerCase();return !q||all.includes(q)}
 function buildStatMaxima(){
  statMaxima={};
+ statFillMaxima={};
  for(const a of artifacts)for(const s of a.stats||[]){
   const n=Number(s.numeric);
   if(n>0)statMaxima[s.label]=Math.max(statMaxima[s.label]||0,n);
+  if(n!==0&&Number.isFinite(n))statFillMaxima[s.label]=Math.max(statFillMaxima[s.label]||0,Math.abs(n));
  }
 }
 function renderAttributeOptions(){
@@ -593,7 +595,7 @@ function renderMatrix(){
  const tier0=eligible.filter(a=>Number(a.tier)===0);
  const craftingRank=buildCraftingOrder();
  const sortItems=list=>list.sort((a,b)=>(craftingRank.get(a.id)??999)-(craftingRank.get(b.id)??999)||artifactName(a).localeCompare(artifactName(b)));
- const effectMarkup=list=>list.length?'<div class="effect-stack">'+list.map(s=>'<span class="effect-tag '+(Number(s.numeric)<0?"negative":"positive")+'">'+esc(s.label)+' <b>'+(s.numeric>0?"+":"")+fmt(s.numeric)+esc(s.unit)+'</b></span>').join("")+'</div>':"";
+ const effectMarkup=list=>list.length?'<div class="effect-stack">'+list.map(s=>{const max=statFillMaxima[s.label]||Math.abs(Number(s.numeric))||1;const fill=Math.max(0,Math.min(100,Math.abs(Number(s.numeric))/max*100));return '<span class="effect-tag '+(Number(s.numeric)<0?"negative":"positive")+'" style="--stat-fill:'+fill.toFixed(2)+'%"><span class="effect-name">'+esc(s.label)+'</span><b>'+(s.numeric>0?"+":"")+fmt(s.numeric)+esc(s.unit)+'</b></span>'}).join("")+'</div>':"";
  const card=a=>{
   const stats=(a.stats||[]).filter(s=>Number(s.numeric)!==0&&isVisibleStat(s));
   const positives=stats.filter(s=>Number(s.numeric)>0).sort((x,y)=>Math.abs(Number(y.numeric))-Math.abs(Number(x.numeric)));
