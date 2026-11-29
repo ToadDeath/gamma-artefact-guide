@@ -602,8 +602,6 @@ function renderMatrix(){
   const value='<span class="artifact-value">'+Number(a.cost||0).toLocaleString("en-US")+' RU</span>';
   const tags=craftTreeRoleMarkup(a);
   const tagMarkup=tags?'<span class="craft-tree-role-list artifact-role-list">'+tags+'</span>':"";
-  const stats=(a.stats||[]).filter(s=>Number(s.numeric)!==0&&isVisibleStat(s));
-  const statMarkup=stats.length?'<div class="mini-stats">'+stats.map(statBar).join("")+'</div>':"";
   const pin='<button class="route-pin" data-pin-id="'+esc(a.id)+'" type="button" aria-label="Pin crafting connections" aria-pressed="false" title="Pin crafting connections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5v6h2v-6h5v-2l-2-2z"/></svg></button>';
   const traitGap=positives.length&&negatives.length?'<span class="trait-gap"></span>':"";
   return '<article class="purpose-card artifact-node" data-artifact-id="'+esc(a.id)+'">'+pin+'<button class="purpose-main" data-id="'+esc(a.id)+'" type="button"><img loading="lazy" src="'+artifactIcon(a)+'" alt=""><div class="purpose-copy"><span class="artifact-title-line"><b>'+esc(artifactName(a))+'</b>'+value+'</span>'+tagMarkup+perk+effectMarkup(positives)+traitGap+effectMarkup(negatives)+'</div></button></article>';
