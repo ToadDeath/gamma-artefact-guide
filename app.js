@@ -207,17 +207,6 @@ function roundedOrthogonalPath(points,r=8){
 }
 let hoverRouteId="",pinnedRouteIds=new Set();
 function activeRoutes(){return pinnedRouteIds.size?[...pinnedRouteIds]:hoverRouteId?[hoverRouteId]:[]}
-function routeColumnBoundary(source,target,base){
- const board=$("#perk-matrix .tier-board");if(!board)return (source.rect.right+target.rect.left)/2-base.left;
- const sourceCell=source.node.closest(".purpose-cell"),sr=source.rect,tr=target.rect;
- const sourceCenter=sr.left+sr.width/2,targetCenter=tr.left+tr.width/2;
- const cells=[...board.querySelectorAll(".purpose-cell")].map(el=>el.getBoundingClientRect()).filter(r=>r.width);
- const unique=[...new Set(cells.flatMap(r=>[r.left,r.right]).map(x=>Math.round(x*10)/10))];
- if(Math.abs(sourceCenter-targetCenter)<8){const cell=sourceCell?.getBoundingClientRect()||sr;return (Math.abs(sr.left-cell.left)<Math.abs(cell.right-sr.right)?cell.left:cell.right)-base.left}
- const lo=Math.min(sourceCenter,targetCenter),hi=Math.max(sourceCenter,targetCenter),mid=(lo+hi)/2;
- const between=unique.filter(x=>x>lo&&x<hi),pool=between.length?between:unique;
- return pool.sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid))[0]-base.left;
-}
 function clearRouteSegment(a,b,obstacles){
  if(Math.abs(a[0]-b[0])<.5){
   const x=a[0],lo=Math.min(a[1],b[1]),hi=Math.max(a[1],b[1]);
@@ -395,17 +384,13 @@ function drawRecipeLinks(){
    for(const edge of recipeAdjacency.get(routeId)||[])activeEdges.set(edge.from+">"+edge.to,edge);
   }
  }
- // Ingredient connectors intentionally share the same card attachment and
- // route. Separate target ports add needless divergence and can force long detours.
- const incomingPorts=new Map();
  for(const edge of [...activeEdges.values()].sort((a,b)=>(a.from+">"+a.to).localeCompare(b.from+">"+b.to))){
   const key=edge.from+">"+edge.to;if(unique.has(key))continue;unique.add(key);
   const source=anchorFor(edge.from),target=anchorFor(edge.to);if(!source||!target)continue;
-  const targetPort=incomingPorts.get(key);
   const sr=source.rect,tr=target.rect;
   const sx0=sr.left-base.left,sy0=sr.top-base.top,tx0=tr.left-base.left,ty0=tr.top-base.top;
   let sx,sy,tx,ty,startLead,endLead,directGap=false;
-  if(!source.tier0&&!target.tier0&&!targetPort){
+  if(!source.tier0&&!target.tier0){
    const overlapX=Math.min(sr.right,tr.right)-Math.max(sr.left,tr.left);
    const overlapY=Math.min(sr.bottom,tr.bottom)-Math.max(sr.top,tr.top);
    const verticalGap=sr.bottom<=tr.top?tr.top-sr.bottom:tr.bottom<=sr.top?sr.top-tr.bottom:0;
@@ -444,10 +429,6 @@ function drawRecipeLinks(){
    if(target.tier0){
     tx=tx0+tr.width;ty=ty0+tr.height/2;
     endLead=[targetPortalX??tier0Boundary??(tx+8),ty];
-   }else if(targetPort){
-    tx=tx0+(targetPort.side==="left"?0:tr.width);
-    ty=targetPort.y-base.top;
-    endLead=[targetPortalX??(tx+(targetPort.side==="left"?-6:6)),ty];
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     tx=tx0+(right?0:tr.width);ty=ty0+tr.height/2;
