@@ -442,7 +442,7 @@ function drawRecipeLinks(){
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     sx=sx0+(right?sr.width:0);sy=sy0+sr.height/2;
-    startLead=[sourcePortalX??(sx+(right?6:-6)),sy];
+    startLead=[sourcePortalX??sx,sy];
    }
    if(target.tier0){
     tx=tx0+tr.width;ty=ty0+tr.height/2;
@@ -450,7 +450,7 @@ function drawRecipeLinks(){
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     tx=tx0+(right?0:tr.width);ty=ty0+tr.height/2;
-    endLead=[targetPortalX??(tx+(right?-6:6)),ty];
+    endLead=[targetPortalX??tx,ty];
    }
   }
   // Keep connector endpoints tied to the measured card edges.
