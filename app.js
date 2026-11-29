@@ -49,14 +49,21 @@ function buildStatMaxima(){
   if(n!==0&&Number.isFinite(n))statFillMaxima[s.label]=Math.max(statFillMaxima[s.label]||0,Math.abs(n));
  }
 }
+const STAT_FILL_REFERENCES={
+ "Wound healing":2,
+ "Health restoration":15,
+ "Jump height":1.25,
+ "Carry weight":25,
+ "Radiation restoration":35
+};
 function statFillPercent(s){
  const n=Math.abs(Number(s.numeric));
  if(!Number.isFinite(n)||n===0)return 0;
- // Percentage-based effects use their actual percentage as the fill.
- // Non-percentage effects remain comparative, but never imply a true 100% ceiling.
- if(s.unit==="%"&&s.label!=="Satiety")return Math.min(100,n);
- const max=statFillMaxima[s.label]||n;
- return Math.min(80,Math.sqrt(n/max)*80);
+ // Percentage stats share a consistent 100% visual reference.
+ const reference=s.unit==="%"?100:STAT_FILL_REFERENCES[s.label];
+ // Unknown non-percentage stats stay unfilled until given a deliberate reference.
+ if(!Number.isFinite(reference)||reference<=0)return 0;
+ return Math.min(100,n/reference*100);
 }
 function renderAttributeOptions(){
  const select=$("#attribute");if(!select)return;
