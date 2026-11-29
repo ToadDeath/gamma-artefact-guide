@@ -311,7 +311,7 @@ function drawRecipeLinks(){
  sharedLanes.dividers=[...new Set(sharedLanes.dividers.map(x=>Math.round(x*100)/100))];
  const tier0Area=layout.querySelector(".tier0-area"),tierBoard=layout.querySelector(".tier-board");
  const tier0Rect=tier0Area?.getBoundingClientRect(),boardRect=tierBoard?.getBoundingClientRect();
- let tier0Boundary=null;
+ let tier0BoundaryX=null,tier0BoundaryY=null;
  // Tier dividers remain exclusion boundaries, not candidate route lanes.
  const nodeRects=[...layout.querySelectorAll(".artifact-node")].map(node=>({node,r:node.getBoundingClientRect()})).filter(x=>x.r.width&&x.r.height);
  nodeRects.forEach(({r})=>{
@@ -337,10 +337,28 @@ function drawRecipeLinks(){
    sharedLanes.x.push(mid);
   }
  }
- // Tier 0 is rendered in a separate area. Its route anchor must use the same
- // measured midpoint as the first physical card gutter, never the container edge.
- tier0Boundary=sharedLanes.xGaps.find(g=>g.columnIndex===0)?.mid??(tier0Rect&&boardRect?(Math.abs(tier0Rect.top-boardRect.top)<20?(tier0Rect.right+boardRect.left)/2-base.left:tier0Rect.right-base.left):null);
- if(tier0Boundary!==null)sharedLanes.x.push(tier0Boundary);
+ // Tier 0 is separate from the four-tier board. On wide screens it sits
+ // beside the board and exits through the first horizontal gutter midpoint.
+ // At narrow widths it stacks above the board, so its connectors must cross
+ // the vertical inter-panel gap at that gap's exact midpoint instead.
+ if(tier0Rect&&boardRect&&tier0Rect.bottom<=boardRect.top){
+  const lo=tier0Rect.bottom-base.top,hi=boardRect.top-base.top;
+  if(hi>lo){
+   tier0BoundaryY=(lo+hi)/2;
+   sharedLanes.yGaps.push({lo,hi,mid:tier0BoundaryY});
+   sharedLanes.y.push(tier0BoundaryY);
+  }
+ }else if(tier0Rect&&boardRect&&boardRect.bottom<=tier0Rect.top){
+  const lo=boardRect.bottom-base.top,hi=tier0Rect.top-base.top;
+  if(hi>lo){
+   tier0BoundaryY=(lo+hi)/2;
+   sharedLanes.yGaps.push({lo,hi,mid:tier0BoundaryY});
+   sharedLanes.y.push(tier0BoundaryY);
+  }
+ }else{
+  tier0BoundaryX=sharedLanes.xGaps.find(g=>g.columnIndex===0)?.mid??(tier0Rect&&boardRect?(tier0Rect.right+boardRect.left)/2-base.left:null);
+  if(tier0BoundaryX!==null)sharedLanes.x.push(tier0BoundaryX);
+ }
  // Vertical portals are only made between consecutive cards in the same
  // column whose horizontal spans overlap. Non-neighbor pairs create phantom
  // gaps that can send a connector around intervening cards.
@@ -419,16 +437,28 @@ function drawRecipeLinks(){
    const sourcePortalX=portalFor(sourceColumnIndex,targetColumnIndex);
    const targetPortalX=portalFor(targetColumnIndex,sourceColumnIndex);
    if(source.tier0){
-    sx=sx0+sr.width;sy=sy0+sr.height/2;
-    startLead=[sourcePortalX??tier0Boundary??(sx+8),sy];
+    if(tier0BoundaryY!==null){
+     sx=sx0+sr.width/2;
+     sy=tier0Rect.bottom<=boardRect.top?sy0+sr.height:sy0;
+     startLead=[sx,tier0BoundaryY];
+    }else{
+     sx=sx0+sr.width;sy=sy0+sr.height/2;
+     startLead=[sourcePortalX??tier0BoundaryX??(sx+8),sy];
+    }
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     sx=sx0+(right?sr.width:0);sy=sy0+sr.height/2;
     startLead=[sourcePortalX??(sx+(right?6:-6)),sy];
    }
    if(target.tier0){
-    tx=tx0+tr.width;ty=ty0+tr.height/2;
-    endLead=[targetPortalX??tier0Boundary??(tx+8),ty];
+    if(tier0BoundaryY!==null){
+     tx=tx0+tr.width/2;
+     ty=tier0Rect.bottom<=boardRect.top?ty0+tr.height:ty0;
+     endLead=[tx,tier0BoundaryY];
+    }else{
+     tx=tx0+tr.width;ty=ty0+tr.height/2;
+     endLead=[targetPortalX??tier0BoundaryX??(tx+8),ty];
+    }
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     tx=tx0+(right?0:tr.width);ty=ty0+tr.height/2;
