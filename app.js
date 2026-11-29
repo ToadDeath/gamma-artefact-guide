@@ -359,21 +359,21 @@ function drawRecipeLinks(){
   tier0BoundaryX=sharedLanes.xGaps.find(g=>g.columnIndex===0)?.mid??(tier0Rect&&boardRect?(tier0Rect.right+boardRect.left)/2-base.left:null);
   if(tier0BoundaryX!==null)sharedLanes.x.push(tier0BoundaryX);
  }
- // Vertical portals are only made between consecutive cards in the same
- // column whose horizontal spans overlap. Non-neighbor pairs create phantom
- // gaps that can send a connector around intervening cards.
+ // Create vertical portals between nearest cards below one another on each
+ // overlapping horizontal track. This handles multi-column Tier 0 grids without
+ // inventing long gaps that jump over intervening cards.
  for(const column of columnRects){
-  const cards=column.cards.slice().sort((a,b)=>a.r.top-b.r.top);
-  for(let i=0;i<cards.length-1;i++){
-   const a=cards[i].r,b=cards[i+1].r;
-   const overlapX=Math.min(a.right,b.right)-Math.max(a.left,b.left);
-   const gapY=b.top-a.bottom;
-   if(overlapX>0&&gapY>0){
-    const lo=a.bottom-base.top,hi=b.top-base.top;
-    const mid=(lo+hi)/2;
-    sharedLanes.yGaps.push({lo,hi,mid});
-    sharedLanes.y.push(mid);
-   }
+  for(const item of column.cards){
+   const a=item.r;
+   const below=column.cards
+    .filter(other=>other!==item&&other.r.top>=a.bottom&&Math.min(a.right,other.r.right)>Math.max(a.left,other.r.left))
+    .sort((first,second)=>first.r.top-second.r.top)[0];
+   if(!below)continue;
+   const lo=a.bottom-base.top,hi=below.r.top-base.top;
+   if(hi<=lo)continue;
+   const mid=(lo+hi)/2;
+   sharedLanes.yGaps.push({lo,hi,mid});
+   sharedLanes.y.push(mid);
   }
  }
  const anchorFor=id=>{
