@@ -437,28 +437,16 @@ function drawRecipeLinks(){
    const sourcePortalX=portalFor(sourceColumnIndex,targetColumnIndex);
    const targetPortalX=portalFor(targetColumnIndex,sourceColumnIndex);
    if(source.tier0){
-    if(tier0BoundaryY!==null){
-     sx=sx0+sr.width/2;
-     sy=tier0Rect.bottom<=boardRect.top?sy0+sr.height:sy0;
-     startLead=[sx,tier0BoundaryY];
-    }else{
-     sx=sx0+sr.width;sy=sy0+sr.height/2;
-     startLead=[sourcePortalX??tier0BoundaryX??(sx+8),sy];
-    }
+    sx=sx0+sr.width;sy=sy0+sr.height/2;
+    startLead=tier0BoundaryY!==null?[sx,sy]:[sourcePortalX??tier0BoundaryX??(sx+8),sy];
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     sx=sx0+(right?sr.width:0);sy=sy0+sr.height/2;
     startLead=[sourcePortalX??(sx+(right?6:-6)),sy];
    }
    if(target.tier0){
-    if(tier0BoundaryY!==null){
-     tx=tx0+tr.width/2;
-     ty=tier0Rect.bottom<=boardRect.top?ty0+tr.height:ty0;
-     endLead=[tx,tier0BoundaryY];
-    }else{
-     tx=tx0+tr.width;ty=ty0+tr.height/2;
-     endLead=[targetPortalX??tier0BoundaryX??(tx+8),ty];
-    }
+    tx=tx0+tr.width;ty=ty0+tr.height/2;
+    endLead=tier0BoundaryY!==null?[tx,ty]:[targetPortalX??tier0BoundaryX??(tx+8),ty];
    }else{
     const right=tx0+tr.width/2>=sx0+sr.width/2;
     tx=tx0+(right?0:tr.width);ty=ty0+tr.height/2;
