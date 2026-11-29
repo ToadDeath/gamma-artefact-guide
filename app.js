@@ -49,6 +49,15 @@ function buildStatMaxima(){
   if(n!==0&&Number.isFinite(n))statFillMaxima[s.label]=Math.max(statFillMaxima[s.label]||0,Math.abs(n));
  }
 }
+function statFillPercent(s){
+ const n=Math.abs(Number(s.numeric));
+ if(!Number.isFinite(n)||n===0)return 0;
+ // Percentage-based effects use their actual percentage as the fill.
+ // Non-percentage effects remain comparative, but never imply a true 100% ceiling.
+ if(s.unit==="%"&&s.label!=="Satiety")return Math.min(100,n);
+ const max=statFillMaxima[s.label]||n;
+ return Math.min(80,Math.sqrt(n/max)*80);
+}
 function renderAttributeOptions(){
  const select=$("#attribute");if(!select)return;
  const selected=select.value;
@@ -595,7 +604,7 @@ function renderMatrix(){
  const tier0=eligible.filter(a=>Number(a.tier)===0);
  const craftingRank=buildCraftingOrder();
  const sortItems=list=>list.sort((a,b)=>(craftingRank.get(a.id)??999)-(craftingRank.get(b.id)??999)||artifactName(a).localeCompare(artifactName(b)));
- const effectMarkup=list=>list.length?'<div class="effect-stack">'+list.map(s=>{const max=statFillMaxima[s.label]||Math.abs(Number(s.numeric))||1;const fill=Math.max(0,Math.min(100,Math.abs(Number(s.numeric))/max*100));return '<span class="effect-tag '+(Number(s.numeric)<0?"negative":"positive")+'" style="--stat-fill:'+fill.toFixed(2)+'%"><span class="effect-name">'+esc(s.label)+'</span><b>'+(s.numeric>0?"+":"")+fmt(s.numeric)+esc(s.unit)+'</b></span>'}).join("")+'</div>':"";
+ const effectMarkup=list=>list.length?'<div class="effect-stack">'+list.map(s=>{const fill=statFillPercent(s);return '<span class="effect-tag '+(Number(s.numeric)<0?"negative":"positive")+'" style="--stat-fill:'+fill.toFixed(2)+'%"><span class="effect-name">'+esc(s.label)+'</span><b>'+(s.numeric>0?"+":"")+fmt(s.numeric)+esc(s.unit)+'</b></span>'}).join("")+'</div>':"";
  const card=a=>{
   const stats=(a.stats||[]).filter(s=>Number(s.numeric)!==0&&isVisibleStat(s));
   const positives=stats.filter(s=>Number(s.numeric)>0).sort((x,y)=>Math.abs(Number(y.numeric))-Math.abs(Number(x.numeric)));
