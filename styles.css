@@ -564,6 +564,11 @@ dialog{overscroll-behavior:contain}
 .matrix-layout .purpose-card.artifact-node.route-ingredient>.purpose-main{
  background:rgba(157,165,157,.055)!important;
 }
+/* Direct recipe ingredients get a restrained olive outline; deeper dependencies stay muted. */
+.matrix-layout .purpose-card.artifact-node.route-direct-ingredient{
+ border-color:#a0ad7e!important;
+ box-shadow:inset 0 0 0 1px #a0ad7e35!important;
+}
 .matrix-layout .purpose-card.artifact-node.route-upgrade{
  background:#293728!important;
  border-color:#9dbb70!important;
