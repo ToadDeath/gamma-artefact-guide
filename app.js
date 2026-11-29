@@ -837,22 +837,22 @@ function renderMatrix(){
  drawRecipeLinks();
  if(document.fonts?.ready)document.fonts.ready.then(()=>{if(matrix.isConnected){alignBranchBands(matrix);if(activeRoutes().length)drawRecipeLinks()}});
 }
-function craftingTreeArtifactMarkup(id,stack=new Set()){
+function craftingTreeArtifactMarkup(id,stack=new Set(),depth=0){
  const artifact=artifacts.find(a=>a.id===id);
  if(!artifact)return "";
  const recipe=recipes.find(r=>r.id===id);
  const icon='<img class="craft-tree-logo" src="'+artifactIcon(artifact)+'" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src=&#39;'+SOURCE_ICONS+encodeURIComponent(artifact.id)+'.png&#39;">';
  const roleTags=craftTreeRoleMarkup(artifact);
  const row='<button class="craft-tree-item" type="button" data-craft-tree-artifact="'+esc(artifact.id)+'" aria-label="Open '+esc(artifactName(artifact))+' profile">'+icon+'<span><b>'+esc(artifactName(artifact))+'</b>'+(roleTags?'<span class="craft-tree-role-list">'+roleTags+'</span>':"")+'</span></button>';
- if(!recipe)return '<li class="craft-tree-leaf">'+row+'</li>';
- if(stack.has(id))return '<li class="craft-tree-leaf">'+row+'<small class="craft-tree-cycle">Circular recipe reference</small></li>';
+ if(!recipe)return '<li class="craft-tree-leaf'+(depth===1?' craft-tree-direct':'')+'">'+row+'</li>';
+ if(stack.has(id))return '<li class="craft-tree-leaf'+(depth===1?' craft-tree-direct':'')+'">'+row+'<small class="craft-tree-cycle">Circular recipe reference</small></li>';
  const nextStack=new Set(stack);nextStack.add(id);
  const children=(recipe.ingredients||[]).filter(i=>{
   const ingredientId=i.artifactId||ingredientArtifactId(i.name);
   return ingredientId&&artifacts.some(a=>a.id===ingredientId);
- }).map(i=>craftingTreeArtifactMarkup(i.artifactId||ingredientArtifactId(i.name),nextStack)).filter(Boolean).join("");
- if(!children)return '<li class="craft-tree-leaf">'+row+'</li>';
- return '<li class="craft-tree-branch">'+row+'<div class="craft-tree-recipe"><ul>'+children+'</ul></div></li>';
+ }).map(i=>craftingTreeArtifactMarkup(i.artifactId||ingredientArtifactId(i.name),nextStack,depth+1)).filter(Boolean).join("");
+ if(!children)return '<li class="craft-tree-leaf'+(depth===1?' craft-tree-direct':'')+'">'+row+'</li>';
+ return '<li class="craft-tree-branch'+(depth===1?' craft-tree-direct':'')+'">'+row+'<div class="craft-tree-recipe"><ul>'+children+'</ul></div></li>';
 }
 function drawCraftTreeConnectors(){
  document.querySelectorAll(".craft-tree-canvas").forEach(canvas=>{
