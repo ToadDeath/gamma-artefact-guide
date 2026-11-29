@@ -1407,3 +1407,29 @@ footer{justify-content:flex-end}
 
 /* Connector geometry uses each card's measured border box. Keep its box model and border width stable across route states. */
 .matrix-layout .purpose-card{box-sizing:border-box;border-width:1px}
+
+
+/* Proportional fills for the existing artefact stat labels */
+.artifact-node .effect-tag{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ background:rgba(255,255,255,.035);
+}
+.artifact-node .effect-tag::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0 auto 0 0;
+ width:var(--stat-fill,0%);
+ background:rgba(105,166,103,.24);
+ pointer-events:none;
+}
+.artifact-node .effect-tag.negative::before{
+ background:rgba(190,91,78,.25);
+}
+.artifact-node .effect-tag .effect-name,
+.artifact-node .effect-tag>b{
+ position:relative;
+ z-index:1;
+}
