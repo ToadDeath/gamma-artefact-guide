@@ -401,6 +401,7 @@ function drawRecipeLinks(){
   return {node,rect,tier0,collapsed:false};
  };
  const activeEdges=new Map(),recursiveIngredients=new Set(),directIngredients=new Set();
+ const directIngredientEdges=new Set(),deepIngredientEdges=new Set();
  for(const routeId of routeIds){
   // Trace the complete ingredient tree for every crafted artefact, regardless
   // of tier. The first layer is tracked separately for its visual emphasis.
@@ -413,7 +414,12 @@ function drawRecipeLinks(){
     if(edge.to!==outputId)continue;
     activeEdges.set(edge.from+">"+edge.to,edge);
     recursiveIngredients.add(edge.from);
-    if(outputId===routeId)directIngredients.add(edge.from);
+    if(outputId===routeId){
+     directIngredients.add(edge.from);
+     directIngredientEdges.add(edge.from+">"+edge.to);
+    }else{
+     deepIngredientEdges.add(edge.from+">"+edge.to);
+    }
     queue.push(edge.from);
    }
   }
@@ -487,7 +493,8 @@ function drawRecipeLinks(){
   if(!middle)continue;
   const points=[[sx,sy],...middle,[tx,ty]];
   const forward=selected.has(edge.from);
-  paths.push('<path class="'+(forward?"is-source":"is-target")+'" d="'+roundedOrthogonalPath(points,1.5)+'"/>');
+  const ingredientEdgeClass=!forward?(directIngredientEdges.has(key)?" is-direct-ingredient":deepIngredientEdges.has(key)?" is-deep-ingredient":""):"";
+  paths.push('<path class="'+(forward?"is-source":"is-target")+ingredientEdgeClass+'" d="'+roundedOrthogonalPath(points,1.5)+'"/>');
   if(forward)upgrades.add(edge.to);
   else ingredients.add(edge.from);
   related.add(edge.from);related.add(edge.to);
