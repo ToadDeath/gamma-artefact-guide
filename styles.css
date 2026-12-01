@@ -564,10 +564,30 @@ dialog{overscroll-behavior:contain}
 .matrix-layout .purpose-card.artifact-node.route-ingredient>.purpose-main{
  background:rgba(157,165,157,.055)!important;
 }
-/* Direct recipe ingredients get a restrained olive outline; deeper dependencies stay muted. */
+/* Direct ingredients use the standard gray treatment. Nested ingredients
+   recede one step further with a darker fill, outline, and connector. */
 .matrix-layout .purpose-card.artifact-node.route-direct-ingredient{
- border-color:#a0ad7e!important;
- box-shadow:inset 0 0 0 1px #a0ad7e35!important;
+ background:#252a27!important;
+ border-color:#858b82!important;
+ box-shadow:0 0 0 1px #858b8240!important;
+}
+.matrix-layout .purpose-card.artifact-node.route-deep-ingredient{
+ background:#1c211f!important;
+ border-color:#59615a!important;
+ box-shadow:0 0 0 1px #59615a55!important;
+}
+.matrix-layout .purpose-card.artifact-node.route-deep-ingredient>.purpose-main{
+ background:rgba(91,101,92,.045)!important;
+}
+.recipe-links path.is-target.is-direct-ingredient{
+ stroke:#858b82;
+ stroke-width:2.1;
+ opacity:.82;
+}
+.recipe-links path.is-target.is-deep-ingredient{
+ stroke:#59615a;
+ stroke-width:1.8;
+ opacity:.72;
 }
 .matrix-layout .purpose-card.artifact-node.route-upgrade{
  background:#293728!important;
