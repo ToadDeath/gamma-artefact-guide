@@ -417,6 +417,13 @@ function drawRecipeLinks(){
     queue.push(edge.from);
    }
   }
+  // Also show what this artefact can craft next. Keep this forward direction
+  // to one recipe step so hovering an ingredient never expands all the way to
+  // Tier 4 and overwhelms the immediate upgrade information.
+  for(const edge of recipeAdjacency.get(routeId)||[]){
+   if(edge.from!==routeId)continue;
+   activeEdges.set(edge.from+">"+edge.to,edge);
+  }
  }
  for(const edge of [...activeEdges.values()].sort((a,b)=>(a.from+">"+a.to).localeCompare(b.from+">"+b.to))){
   const key=edge.from+">"+edge.to;if(unique.has(key))continue;unique.add(key);
