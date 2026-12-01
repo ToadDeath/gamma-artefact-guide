@@ -316,7 +316,7 @@ function drawRecipeLinks(){
  const layout=$("#perk-matrix .matrix-layout");if(!layout)return;
  const svg=layout.querySelector(".recipe-links");if(!svg)return;
  const routeIds=activeRoutes().slice().sort();
- if(!routeIds.length){svg.innerHTML="";svg.classList.remove("is-visible");layout.querySelectorAll(".artifact-node").forEach(node=>node.classList.remove("route-active","route-related","route-ingredient","route-direct-ingredient","route-upgrade"));return}
+ if(!routeIds.length){svg.innerHTML="";svg.classList.remove("is-visible");layout.querySelectorAll(".artifact-node").forEach(node=>node.classList.remove("route-active","route-related","route-ingredient","route-direct-ingredient","route-deep-ingredient","route-upgrade"));return}
  recipeEdges();
  const width=layout.scrollWidth,height=layout.scrollHeight;
  svg.setAttribute("width",width);svg.setAttribute("height",height);svg.setAttribute("viewBox","0 0 "+width+" "+height);svg.setAttribute("preserveAspectRatio","none");svg.style.left="0px";svg.style.top="0px";svg.style.right="auto";svg.style.bottom="auto";svg.style.width=width+"px";svg.style.height=height+"px";
@@ -500,7 +500,7 @@ function drawRecipeLinks(){
   related.add(edge.from);related.add(edge.to);
  }
  for(const id of recursiveIngredients)ingredients.add(id);
- layout.querySelectorAll(".artifact-node").forEach(node=>{const id=node.dataset.artifactId;node.classList.toggle("route-active",selected.has(id));node.classList.toggle("route-related",related.has(id)&&!selected.has(id));node.classList.toggle("route-ingredient",ingredients.has(id)&&!selected.has(id));node.classList.toggle("route-direct-ingredient",directIngredients.has(id)&&!selected.has(id));node.classList.toggle("route-upgrade",upgrades.has(id)&&!selected.has(id))});
+ layout.querySelectorAll(".artifact-node").forEach(node=>{const id=node.dataset.artifactId;node.classList.toggle("route-active",selected.has(id));node.classList.toggle("route-related",related.has(id)&&!selected.has(id));node.classList.toggle("route-ingredient",ingredients.has(id)&&!selected.has(id));node.classList.toggle("route-direct-ingredient",directIngredients.has(id)&&!selected.has(id));node.classList.toggle("route-deep-ingredient",recursiveIngredients.has(id)&&!directIngredients.has(id)&&!selected.has(id));node.classList.toggle("route-upgrade",upgrades.has(id)&&!selected.has(id))});
  svg.innerHTML=paths.join("");svg.classList.toggle("is-visible",!!paths.length);
 }
 let hoverDrawPending=false;function selectHoverRoute(id){const next=id||"";if(next===hoverRouteId)return;hoverRouteId=next;if(pinnedRouteIds.size||hoverDrawPending)return;hoverDrawPending=true;requestAnimationFrame(()=>{hoverDrawPending=false;drawRecipeLinks()})}
