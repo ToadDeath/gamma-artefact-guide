@@ -1461,3 +1461,9 @@ footer{justify-content:flex-end}
  position:relative;
  z-index:1;
 }
+
+
+/* The Unique tag marks artefacts with non-standard acquisition. */
+.craft-tree-role--unique{border-color:#a77c48;background:#392d20;color:#e7c18e}
+.profile-tag-list{margin:9px 0 2px}
+.acquisition-section p{margin:0;padding:11px 13px;border-left:2px solid #a77c48;background:rgba(57,45,32,.48);color:#c9c0ad;font-size:12px;line-height:1.6}
