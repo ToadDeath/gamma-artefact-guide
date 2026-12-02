@@ -1471,6 +1471,7 @@ footer{justify-content:flex-end}
 
 /* Separate acquisition status from gameplay classification tags. */
 .artifact-title-group{display:inline-flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.unique-tag{display:inline-flex;align-items:center;flex:none;border:1px solid #a77c48;border-radius:2px;background:#392d20;color:#e7c18e;padding:2px 5px;font:700 8px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;vertical-align:middle}
+.unique-tag{display:inline-flex;align-items:center;gap:4px;flex:none;border:1px solid #e2b968;border-radius:999px;background:linear-gradient(135deg,#e9c77e 0%,#c99548 100%);color:#302315;padding:3px 8px;font:800 8px/1 'Inter',sans-serif;letter-spacing:.09em;text-transform:uppercase;vertical-align:middle;box-shadow:0 1px 5px rgba(201,149,72,.2)}
+.unique-tag::before{content:'✦';font-size:9px;line-height:1;color:#5a3a16}
 .profile-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .craft-tree-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
