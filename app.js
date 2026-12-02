@@ -573,7 +573,7 @@ const TAG_DEFINITIONS=[
  {key:"mutant",label:"Mutant"},
  {key:"anomaly",label:"Anomaly"},
  {key:"recovery",label:"Recovery"},
- 
+ {key:"unique",label:"Unique"}
 ];
 let selectedTagFilters=new Set();
 let catalogueView="crafting";
@@ -617,7 +617,7 @@ function renderMatrix(){
  const eligible=artifacts.filter(a=>{
   if(a.tier===null||!matches(a,q))return false;
   if(attribute&&!(a.stats||[]).some(s=>s.label===attribute&&Number(s.numeric)>0))return false;
-  if(selectedTagFilters.size&&!craftTreeRoleInfo(a).some(tag=>selectedTagFilters.has(tag.key)))return false;
+  if(selectedTagFilters.size&&!artifactTagInfo(a).some(tag=>selectedTagFilters.has(tag.key)))return false;
   return true;
  });
  const tier0=eligible.filter(a=>Number(a.tier)===0);
@@ -964,10 +964,15 @@ function craftTreeRoleInfo(a){
  if(purpose.key==="recovery")return [{label:"Recovery",key:"recovery"}];
  return [];
 }
-function craftTreeRoleMarkup(a){
- return craftTreeRoleInfo(a).map(tag=>'<small class="craft-tree-role craft-tree-role--'+tag.key+'">'+esc(tag.label)+'</small>').join("");
+function artifactTagInfo(a){
+ const tags=craftTreeRoleInfo(a);
+ if(a.unique)tags.push({label:"Unique",key:"unique"});
+ return tags;
 }
-function openProfile(a){const dialog=$("#artifact-dialog");dialog.scrollTop=0;document.body.classList.add("dialog-open");$("#dialog-content").dataset.id=a.id;$("#dialog-content").innerHTML='<div class="profile"><div class="profile-hero"><img src="'+artifactIcon(a)+'" alt="" onerror="this.style.opacity=0.15"><div><h2>'+esc(artifactName(a))+'</h2><div class="profile-meta">'+(a.tier===null?"UNCLASSIFIED":"TIER "+a.tier)+' · '+fmt(a.weight)+' KG · '+fmt(a.cost)+' RU</div><p class="profile-desc">'+esc(artifactDesc(a))+'</p></div></div>'+(a.perk?'<div class="profile-section"><div class="profile-perk"><b>'+esc(a.perkTitle||"SPECIAL PERK")+'</b><div class="perk-description">'+esc(perksText(a))+'</div>'+perkDetailsMarkup(a)+'</div></div>':"")+statGroupMarkup(a)+craftingProfileMarkup(a)+'<div class="profile-actions"><button class="action-btn '+(compareIds.has(a.id)?"selected":"")+'" id="compare-toggle">'+(compareIds.has(a.id)?"REMOVE FROM COMPARE":"ADD TO COMPARE")+'</button></div></div>';$("#compare-toggle").addEventListener("click",()=>{toggleCompare(a.id);openProfile(a)});$("#dialog-content").querySelectorAll("[data-related-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.relatedArtifact);if(related)openProfile(related)}));$("#dialog-content").querySelectorAll("[data-craft-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.craftArtifact);if(related)openProfile(related)}));if(!dialog.open)dialog.showModal();dialog.scrollTop=0;requestAnimationFrame(()=>{dialog.scrollTop=0;dialog.querySelector(".profile")?.scrollTo(0,0);});}
+function craftTreeRoleMarkup(a){
+ return artifactTagInfo(a).map(tag=>'<small class="craft-tree-role craft-tree-role--'+tag.key+'">'+esc(tag.label)+'</small>').join("");
+}
+function openProfile(a){const dialog=$("#artifact-dialog");dialog.scrollTop=0;document.body.classList.add("dialog-open");$("#dialog-content").dataset.id=a.id;const tagMarkup=artifactTagInfo(a).length?'<div class="craft-tree-role-list profile-tag-list">'+craftTreeRoleMarkup(a)+'</div>':"";const acquisitionMarkup=a.acquisition?'<div class="profile-section acquisition-section"><h3>Acquisition</h3><p>'+esc(a.acquisition)+'</p></div>':"";$("#dialog-content").innerHTML='<div class="profile"><div class="profile-hero"><img src="'+artifactIcon(a)+'" alt="" onerror="this.style.opacity=0.15"><div><h2>'+esc(artifactName(a))+'</h2><div class="profile-meta">'+(a.tier===null?"UNCLASSIFIED":"TIER "+a.tier)+' · '+fmt(a.weight)+' KG · '+fmt(a.cost)+' RU</div>'+tagMarkup+'<p class="profile-desc">'+esc(artifactDesc(a))+'</p></div></div>'+acquisitionMarkup+(a.perk?'<div class="profile-section"><div class="profile-perk"><b>'+esc(a.perkTitle||"SPECIAL PERK")+'</b><div class="perk-description">'+esc(perksText(a))+'</div>'+perkDetailsMarkup(a)+'</div></div>':"")+statGroupMarkup(a)+craftingProfileMarkup(a)+'<div class="profile-actions"><button class="action-btn '+(compareIds.has(a.id)?"selected":"")+'" id="compare-toggle">'+(compareIds.has(a.id)?"REMOVE FROM COMPARE":"ADD TO COMPARE")+'</button></div></div>';$("#compare-toggle").addEventListener("click",()=>{toggleCompare(a.id);openProfile(a)});$("#dialog-content").querySelectorAll("[data-related-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.relatedArtifact);if(related)openProfile(related)}));$("#dialog-content").querySelectorAll("[data-craft-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.craftArtifact);if(related)openProfile(related)}));if(!dialog.open)dialog.showModal();dialog.scrollTop=0;requestAnimationFrame(()=>{dialog.scrollTop=0;dialog.querySelector(".profile")?.scrollTo(0,0);});}
 function toggleCompare(id){if(compareIds.has(id))compareIds.delete(id);else if(compareIds.size<2)compareIds.add(id);else{alert("Compare up to two artifacts at a time.");return}render();renderCompare()}
 function renderCompare(){
  const section=$("#compare");if(!section)return;
