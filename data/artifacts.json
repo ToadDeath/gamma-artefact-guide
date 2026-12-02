@@ -1450,7 +1450,8 @@
         "fireWoundImmunity": 0,
         "fireWoundCap": 0
       },
-      "customTier": null
+      "customTier": null,
+      "unique": true
     },
     {
       "id": "af_black_angel",
@@ -4452,7 +4453,8 @@
         "fireWoundImmunity": 0,
         "fireWoundCap": 0
       },
-      "customTier": null
+      "customTier": null,
+      "unique": true
     },
     {
       "id": "af_generator",
@@ -4592,7 +4594,8 @@
         "fireWoundImmunity": 0,
         "fireWoundCap": 0
       },
-      "customTier": null
+      "customTier": null,
+      "unique": true
     },
     {
       "id": "af_glass",
@@ -7519,7 +7522,9 @@
         "fireWoundImmunity": 0,
         "fireWoundCap": 0
       },
-      "customTier": null
+      "customTier": null,
+      "unique": true,
+      "acquisition": "Obtained through the Mystery of the Swamps questline."
     },
     {
       "id": "af_tlf_prometheus",
@@ -7620,7 +7625,9 @@
         "fireWoundImmunity": 0,
         "fireWoundCap": 0
       },
-      "customTier": null
+      "customTier": null,
+      "unique": true,
+      "acquisition": "Obtained through the Live Fire questline."
     },
     {
       "id": "af_vaselisk",
@@ -7689,7 +7696,8 @@
         "fireWoundImmunity": 0,
         "fireWoundCap": 0
       },
-      "customTier": null
+      "customTier": null,
+      "unique": true
     },
     {
       "id": "af_vyvert",
