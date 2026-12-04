@@ -5,6 +5,23 @@ const SOURCE_ICONS="https://raw.githubusercontent.com/simonwdev/stalker-anomaly-
 const LOCAL_ARTIFACT_ICONS=new Set(["atom","ball","bat","battery","beacon","black_angel","black_spray","bracelet","bubble","cell","chain","claw","cocoon","compass","crystal","death_lamp","dragon_eye","electron","empty","eye","fireball","firefly","flame","flash","fountain","full_empty","generator","goldfish","grapes","gravi","heart","heart_of_the_oasis","itcher","jellyfish","knot","kolobok","lamp","lobster_eyes","lost_soul","lucifer","mama_beads","meat_chunk","medal","miser_skull","moon","moonlight","moss","nightstar","phantom_star","pin","prometheus","ring","sandstone","scar","seraphim","shell","signet","snowflake","soul","sourpuss","sparkler","spike","sponge","stone_blood","stone_flower","sun","tapeworm","thistle","volat_emerald","wrenched"]);
 const LOCAL_ARTIFACT_ICON_OVERRIDES={atom:"af_atom_edit.png"};
 function artifactIcon(a){let slug=artifactName(a).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");slug=({dragons_eye:"dragon_eye",mamas_beads:"mama_beads",misers_skull:"miser_skull"})[slug]||slug;if(LOCAL_ARTIFACT_ICON_OVERRIDES[slug])return "assets/upscaled/"+LOCAL_ARTIFACT_ICON_OVERRIDES[slug];if(LOCAL_ARTIFACT_ICONS.has(slug))return "assets/upscaled/af_"+slug+".png";return SOURCE_ICONS+encodeURIComponent(a.id)+".png";}
+function handleArtifactImageError(img,id){
+ const step=Number(img.dataset.fallbackStep||0);
+ const sourceUrl=SOURCE_ICONS+encodeURIComponent(id)+".png";
+ const cdnUrl="https://cdn.jsdelivr.net/gh/simonwdev/stalker-anomaly-gamma-db@main/site/public/img/icons/"+encodeURIComponent(id)+".png";
+ if(String(img.getAttribute("src")||"").startsWith("assets/upscaled/")&&step===0){
+  img.dataset.fallbackStep="1";
+  img.src=sourceUrl;
+  return;
+ }
+ if(step<=1){
+  img.dataset.fallbackStep="2";
+  img.src=cdnUrl;
+  return;
+ }
+ img.classList.add("image-unavailable");
+ img.removeAttribute("src");
+}
 const fmt=n=>{const v=Number(n);return Number.isFinite(v)?(Math.abs(v)>=10?Number(v.toFixed(1)).toString():Number(v.toFixed(2)).toString()):String(n??"0")};
 const fmtStat=(n,label)=>label==="Bleeding Control"?String(Math.round(Number(n))):fmt(n);
 const isVisibleStat=s=>!/jump/i.test(String(s.label||""));
@@ -181,13 +198,13 @@ function craftingIconMarkup(ingredient,small=false){
  const src=artifact?artifactIcon(artifact):mutantPartIcon(ingredient.name);
  if(!src)return "";
  const cls=small?(artifact?"artifact-icon-small":"mutant-part-icon-small"):(artifact?"artifact-icon":"mutant-part-icon");
- return '<img class="'+cls+'" src="'+src+'" alt="" loading="lazy">';
+ return '<img class="'+cls+'" src="'+src+'" alt="" loading="lazy"'+(artifact?' onerror="handleArtifactImageError(this,\''+esc(artifact.id)+'\')" ':"")+'>';
 }
 function outputArtifactIconMarkup(recipe,small=false){
  const artifact=artifacts.find(a=>a.id===recipe.id);
  if(!artifact)return "";
  const cls=small?"artifact-icon-small":"artifact-icon";
- return '<img class="'+cls+'" src="'+artifactIcon(artifact)+'" alt="" loading="lazy">';
+ return '<img class="'+cls+'" src="'+artifactIcon(artifact)+'" alt="" loading="lazy" onerror="handleArtifactImageError(this,\''+esc(artifact.id)+'\')">';
 }
 function ingredientArtifactId(name){
  const aliases={"cristall":"af_cristall","cristall flower":"af_cristall_flower","baloon":"af_baloon","gold fish":"af_gold_fish","night star":"af_night_star","oasis heart":"af_oasis_heart","skull miser":"af_skull_miser","spaika":"af_spaika","vyvert":"af_vyvert","fonar":"af_fonar","zhelch":"af_zhelch","ear":"af_ear","electra sparkler":"af_electra_sparkler","electra moonlight":"af_electra_moonlight","electra flash":"af_electra_flash","medusa":"af_medusa","mincer meat":"af_mincer_meat","glass":"af_glass","fire":"af_fire","fire loop":"af_fire_loop","blood":"af_blood","dummy battery":"af_dummy_battery","dummy dummy":"af_dummy_dummy","dummy glassbeads":"af_dummy_glassbeads","fuzz kolobok":"af_fuzz_kolobok","ice":"af_ice"};
@@ -634,7 +651,7 @@ function renderMatrix(){
   const tagMarkup=tags?'<span class="craft-tree-role-list artifact-role-list">'+tags+'</span>':"";
   const pin='<button class="route-pin" data-pin-id="'+esc(a.id)+'" type="button" aria-label="Pin crafting connections" aria-pressed="false" title="Pin crafting connections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5v6h2v-6h5v-2l-2-2z"/></svg></button>';
   const traitGap=positives.length&&negatives.length?'<span class="trait-gap"></span>':"";
-  return '<article class="purpose-card artifact-node" data-artifact-id="'+esc(a.id)+'">'+pin+'<button class="purpose-main" data-id="'+esc(a.id)+'" type="button"><img loading="lazy" src="'+artifactIcon(a)+'" alt=""><div class="purpose-copy"><span class="artifact-title-line"><span class="artifact-title-group"><b>'+esc(artifactName(a))+'</b>'+uniqueTagMarkup(a)+'</span>'+value+'</span>'+tagMarkup+perk+effectMarkup(positives)+traitGap+effectMarkup(negatives)+'</div></button></article>';
+  return '<article class="purpose-card artifact-node" data-artifact-id="'+esc(a.id)+'">'+pin+'<button class="purpose-main" data-id="'+esc(a.id)+'" type="button"><img loading="lazy" src="'+artifactIcon(a)+'" alt="" onerror="handleArtifactImageError(this,\''+esc(a.id)+'\')"><div class="purpose-copy"><span class="artifact-title-line"><span class="artifact-title-group"><b>'+esc(artifactName(a))+'</b>'+uniqueTagMarkup(a)+'</span>'+value+'</span>'+tagMarkup+perk+effectMarkup(positives)+traitGap+effectMarkup(negatives)+'</div></button></article>';
  };
  if(catalogueView==="list"){
   const columns=[0,1,2,3,4].map(t=>{
@@ -853,7 +870,7 @@ function craftingTreeArtifactMarkup(id,stack=new Set(),depth=0){
  const artifact=artifacts.find(a=>a.id===id);
  if(!artifact)return "";
  const recipe=recipes.find(r=>r.id===id);
- const icon='<img class="craft-tree-logo" src="'+artifactIcon(artifact)+'" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src=&#39;'+SOURCE_ICONS+encodeURIComponent(artifact.id)+'.png&#39;">';
+ const icon='<img class="craft-tree-logo" src="'+artifactIcon(artifact)+'" alt="" loading="eager" decoding="async" onerror="handleArtifactImageError(this,\''+esc(artifact.id)+'\')">';
  const roleTags=craftTreeRoleMarkup(artifact);
  const row='<button class="craft-tree-item" type="button" data-craft-tree-artifact="'+esc(artifact.id)+'" aria-label="Open '+esc(artifactName(artifact))+' profile">'+icon+'<span><span class="craft-tree-title"><b>'+esc(artifactName(artifact))+'</b>'+uniqueTagMarkup(artifact)+'</span>'+(roleTags?'<span class="craft-tree-role-list">'+roleTags+'</span>':"")+'</span></button>';
  if(!recipe)return '<li class="craft-tree-leaf'+(depth===1?' craft-tree-direct':'')+'">'+row+'</li>';
@@ -894,7 +911,7 @@ function renderCraftingTree(){
   .filter(x=>x.artifact&&TIER_NAMES[4]?.some(name=>name.toLowerCase()===String(x.recipe.name||"").toLowerCase()))
   .sort((a,b)=>String(a.recipe.name||"").localeCompare(String(b.recipe.name||"")));
  if(!roots.some(x=>x.artifact.id===selectedCraftTreeId))selectedCraftTreeId=roots[0]?.artifact.id||"";
-  const tabs=roots.map(({recipe,artifact})=>'<button class="chip craft-tree-tab'+(artifact.id===selectedCraftTreeId?' active':'')+'" type="button" role="tab" aria-selected="'+(artifact.id===selectedCraftTreeId)+'" aria-controls="craft-tree-panel" data-craft-tree-tab="'+esc(artifact.id)+'"><img src="'+artifactIcon(artifact)+'" alt="" loading="eager" decoding="async"><span>'+esc(recipe.name||artifactName(artifact))+'</span></button>').join("");
+  const tabs=roots.map(({recipe,artifact})=>'<button class="chip craft-tree-tab'+(artifact.id===selectedCraftTreeId?' active':'')+'" type="button" role="tab" aria-selected="'+(artifact.id===selectedCraftTreeId)+'" aria-controls="craft-tree-panel" data-craft-tree-tab="'+esc(artifact.id)+'"><img src="'+artifactIcon(artifact)+'" alt="" loading="eager" decoding="async" onerror="handleArtifactImageError(this,\''+esc(artifact.id)+'\')"><span>'+esc(recipe.name||artifactName(artifact))+'</span></button>').join("");
  const current=roots.find(x=>x.artifact.id===selectedCraftTreeId);
  const roleTags=current?craftTreeRoleMarkup(current.artifact):"";const panel=current?'<section class="craft-tree-root" id="craft-tree-panel" role="tabpanel"><h3 class="craft-tree-title">'+esc(current.recipe.name||artifactName(current.artifact))+(roleTags?'<span class="craft-tree-role-list">'+roleTags+'</span>':"")+'</h3><div class="craft-tree-scroll"><div class="craft-tree-canvas"><svg class="craft-tree-connectors" aria-hidden="true"></svg><ul>'+craftingTreeArtifactMarkup(current.artifact.id,new Set())+'</ul></div></div></section>':'<p class="tier-empty">No Tier 4 crafting recipes found.</p>';
  $("#crafting-tree-content").innerHTML='<header class="craft-tree-heading"><div><div class="section-kicker">GAMMA 0.9.5</div><h2>Crafting <em>Tree</em></h2></div></header><div class="craft-tree-tabs" role="tablist" aria-label="Tier 4 crafting trees">'+tabs+'</div>'+panel;
@@ -975,7 +992,7 @@ function craftTreeRoleMarkup(a){
 function uniqueTagMarkup(a){
  return a.unique?'<small class="unique-tag">Unique</small>':"";
 }
-function openProfile(a){const dialog=$("#artifact-dialog");dialog.scrollTop=0;document.body.classList.add("dialog-open");$("#dialog-content").dataset.id=a.id;const tagMarkup=craftTreeRoleInfo(a).length?'<div class="craft-tree-role-list profile-tag-list">'+craftTreeRoleMarkup(a)+'</div>':"";const acquisitionMarkup=a.acquisition?'<div class="profile-section acquisition-section"><h3>Acquisition</h3><p>'+esc(a.acquisition)+'</p></div>':"";$("#dialog-content").innerHTML='<div class="profile"><div class="profile-hero"><img src="'+artifactIcon(a)+'" alt="" onerror="this.style.opacity=0.15"><div><h2 class="profile-title">'+esc(artifactName(a))+uniqueTagMarkup(a)+'</h2><div class="profile-meta">'+(a.tier===null?"UNCLASSIFIED":"TIER "+a.tier)+' · '+fmt(a.weight)+' KG · '+fmt(a.cost)+' RU</div>'+tagMarkup+'<p class="profile-desc">'+esc(artifactDesc(a))+'</p></div></div>'+acquisitionMarkup+(a.perk?'<div class="profile-section"><div class="profile-perk"><b>'+esc(a.perkTitle||"SPECIAL PERK")+'</b><div class="perk-description">'+esc(perksText(a))+'</div>'+perkDetailsMarkup(a)+'</div></div>':"")+statGroupMarkup(a)+craftingProfileMarkup(a)+'<div class="profile-actions"><button class="action-btn '+(compareIds.has(a.id)?"selected":"")+'" id="compare-toggle">'+(compareIds.has(a.id)?"REMOVE FROM COMPARE":"ADD TO COMPARE")+'</button></div></div>';$("#compare-toggle").addEventListener("click",()=>{toggleCompare(a.id);openProfile(a)});$("#dialog-content").querySelectorAll("[data-related-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.relatedArtifact);if(related)openProfile(related)}));$("#dialog-content").querySelectorAll("[data-craft-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.craftArtifact);if(related)openProfile(related)}));if(!dialog.open)dialog.showModal();dialog.scrollTop=0;requestAnimationFrame(()=>{dialog.scrollTop=0;dialog.querySelector(".profile")?.scrollTo(0,0);});}
+function openProfile(a){const dialog=$("#artifact-dialog");dialog.scrollTop=0;document.body.classList.add("dialog-open");$("#dialog-content").dataset.id=a.id;const tagMarkup=craftTreeRoleInfo(a).length?'<div class="craft-tree-role-list profile-tag-list">'+craftTreeRoleMarkup(a)+'</div>':"";const acquisitionMarkup=a.acquisition?'<div class="profile-section acquisition-section"><h3>Acquisition</h3><p>'+esc(a.acquisition)+'</p></div>':"";$("#dialog-content").innerHTML='<div class="profile"><div class="profile-hero"><img src="'+artifactIcon(a)+'" alt="" onerror="handleArtifactImageError(this,\''+esc(a.id)+'\')"><div><h2 class="profile-title">'+esc(artifactName(a))+uniqueTagMarkup(a)+'</h2><div class="profile-meta">'+(a.tier===null?"UNCLASSIFIED":"TIER "+a.tier)+' · '+fmt(a.weight)+' KG · '+fmt(a.cost)+' RU</div>'+tagMarkup+'<p class="profile-desc">'+esc(artifactDesc(a))+'</p></div></div>'+acquisitionMarkup+(a.perk?'<div class="profile-section"><div class="profile-perk"><b>'+esc(a.perkTitle||"SPECIAL PERK")+'</b><div class="perk-description">'+esc(perksText(a))+'</div>'+perkDetailsMarkup(a)+'</div></div>':"")+statGroupMarkup(a)+craftingProfileMarkup(a)+'<div class="profile-actions"><button class="action-btn '+(compareIds.has(a.id)?"selected":"")+'" id="compare-toggle">'+(compareIds.has(a.id)?"REMOVE FROM COMPARE":"ADD TO COMPARE")+'</button></div></div>';$("#compare-toggle").addEventListener("click",()=>{toggleCompare(a.id);openProfile(a)});$("#dialog-content").querySelectorAll("[data-related-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.relatedArtifact);if(related)openProfile(related)}));$("#dialog-content").querySelectorAll("[data-craft-artifact]").forEach(button=>button.addEventListener("click",()=>{const related=artifacts.find(x=>x.id===button.dataset.craftArtifact);if(related)openProfile(related)}));if(!dialog.open)dialog.showModal();dialog.scrollTop=0;requestAnimationFrame(()=>{dialog.scrollTop=0;dialog.querySelector(".profile")?.scrollTo(0,0);});}
 function toggleCompare(id){if(compareIds.has(id))compareIds.delete(id);else if(compareIds.size<2)compareIds.add(id);else{alert("Compare up to two artifacts at a time.");return}render();renderCompare()}
 function renderCompare(){
  const section=$("#compare");if(!section)return;
