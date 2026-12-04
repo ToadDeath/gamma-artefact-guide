@@ -167,11 +167,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "0.918",
-          "numeric": 0.918,
-          "unit": ""
+          "value": "899.64",
+          "numeric": 899.64,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_telepatic_cap",
@@ -381,11 +381,11 @@
       "stats": [
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.45",
-          "numeric": -0.45,
-          "unit": ""
+          "value": "-441",
+          "numeric": -441,
+          "unit": " ml/min"
         }
       ],
       "raw": {
@@ -450,11 +450,11 @@
       "stats": [
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.3",
-          "numeric": -0.3,
-          "unit": ""
+          "value": "-294",
+          "numeric": -294,
+          "unit": " ml/min"
         }
       ],
       "raw": {
@@ -1001,11 +1001,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "0.3",
-          "numeric": 0.3,
-          "unit": ""
+          "value": "294",
+          "numeric": 294,
+          "unit": " ml/min"
         }
       ],
       "raw": {
@@ -1067,16 +1067,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_atom",
         "pda_encyclopedia_name": "st_af_atom_name",
@@ -1138,16 +1129,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "1",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "1",
-          "numeric": 1,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_ball",
         "pda_encyclopedia_name": "st_af_ball_name",
@@ -1243,14 +1225,6 @@
           "unit": ""
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
-        },
-        {
           "key": "gamma_burn_cap",
           "label": "Burn cap",
           "group": "Resistance caps",
@@ -1326,16 +1300,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.01",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_bat",
         "pda_encyclopedia_name": "st_af_bat_name",
@@ -1397,16 +1362,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_black",
         "pda_encyclopedia_name": "st_af_black_name",
@@ -1467,16 +1423,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.15",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.15",
-          "numeric": 0.15,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_black_angel",
         "pda_encyclopedia_name": "st_af_black_angel_name",
@@ -1581,19 +1528,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.6123",
-          "numeric": -0.6123,
-          "unit": ""
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.4",
-          "numeric": 0.4,
-          "unit": ""
+          "value": "-600.054",
+          "numeric": -600.054,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_telepatic_cap",
@@ -1690,19 +1629,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "0.6123",
-          "numeric": 0.6123,
-          "unit": ""
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
+          "value": "600.054",
+          "numeric": 600.054,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_chemical_burn_cap",
@@ -1799,11 +1730,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.30615",
-          "numeric": -0.30615,
-          "unit": ""
+          "value": "-300.027",
+          "numeric": -300.027,
+          "unit": " ml/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -1812,14 +1743,6 @@
           "value": "20%",
           "numeric": 20,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
         },
         {
           "key": "gamma_chemical_burn_cap",
@@ -1897,16 +1820,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.1",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_cell",
         "pda_encyclopedia_name": "st_af_cell_name",
@@ -1968,16 +1882,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.12",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.12",
-          "numeric": 0.12,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_chelust",
         "pda_encyclopedia_name": "st_af_chelust_name",
@@ -2039,16 +1944,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_cocoon",
         "pda_encyclopedia_name": "st_af_cocoon_name",
@@ -2161,11 +2057,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.6123",
-          "numeric": -0.6123,
-          "unit": ""
+          "value": "-600.054",
+          "numeric": -600.054,
+          "unit": " ml/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -2174,14 +2070,6 @@
           "value": "-21%",
           "numeric": -21,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.2",
-          "numeric": 0.2,
-          "unit": ""
         },
         {
           "key": "gamma_fire_wound_cap",
@@ -2386,14 +2274,6 @@
           "unit": "%"
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.6",
-          "numeric": 0.6,
-          "unit": ""
-        },
-        {
           "key": "gamma_chemical_burn_cap",
           "label": "Chemical cap",
           "group": "Resistance caps",
@@ -2571,16 +2451,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.08",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.08",
-          "numeric": 0.08,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_dragon_eye",
         "pda_encyclopedia_name": "st_af_dragon_eye_name",
@@ -2674,14 +2545,6 @@
           "value": "20%",
           "numeric": 20,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
         },
         {
           "key": "gamma_shock_cap",
@@ -2863,19 +2726,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "0.6123",
-          "numeric": 0.6123,
-          "unit": ""
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
+          "value": "600.054",
+          "numeric": 600.054,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_burn_cap",
@@ -2953,14 +2808,6 @@
           "value": 6,
           "numeric": 6,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
         }
       ],
       "raw": {
@@ -3104,14 +2951,6 @@
           "unit": "%"
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
-        },
-        {
           "key": "gamma_shock_cap",
           "label": "Electrical cap",
           "group": "Resistance caps",
@@ -3211,14 +3050,6 @@
           "value": "15%",
           "numeric": 15,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
         },
         {
           "key": "gamma_shock_cap",
@@ -3322,14 +3153,6 @@
           "unit": "%"
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.5",
-          "numeric": 0.5,
-          "unit": ""
-        },
-        {
           "key": "gamma_shock_cap",
           "label": "Electrical cap",
           "group": "Resistance caps",
@@ -3397,16 +3220,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_elektron",
         "pda_encyclopedia_name": "st_af_elektron_name",
@@ -3620,19 +3434,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "0.918",
-          "numeric": 0.918,
-          "unit": ""
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
+          "value": "899.64",
+          "numeric": 899.64,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_telepatic_cap",
@@ -3745,11 +3551,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "1.22355",
-          "numeric": 1.22355,
-          "unit": ""
+          "value": "1199.079",
+          "numeric": 1199.079,
+          "unit": " ml/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -3758,14 +3564,6 @@
           "value": "-21%",
           "numeric": -21,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
         },
         {
           "key": "gamma_wound_cap",
@@ -3835,16 +3633,7 @@
       "craftable": true,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_fire_loop",
         "pda_encyclopedia_name": "st_af_fire_loop_name",
@@ -4023,16 +3812,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.08",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.08",
-          "numeric": 0.08,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_fonar",
         "pda_encyclopedia_name": "st_af_fonar_name",
@@ -4094,16 +3874,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.1",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_fountain",
         "pda_encyclopedia_name": "st_af_fountain_name",
@@ -4208,11 +3979,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.6123",
-          "numeric": -0.6123,
-          "unit": ""
+          "value": "-600.054",
+          "numeric": -600.054,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_fire_wound_cap",
@@ -4330,14 +4101,6 @@
           "value": "-21%",
           "numeric": -21,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.5",
-          "numeric": 0.5,
-          "unit": ""
         }
       ],
       "raw": {
@@ -4400,16 +4163,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.5",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.5",
-          "numeric": 0.5,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_geliy",
         "pda_encyclopedia_name": "st_af_geliy_name",
@@ -4470,16 +4224,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_generator",
         "pda_encyclopedia_name": "st_af_generator_name",
@@ -4541,16 +4286,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.5",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.5",
-          "numeric": 0.5,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_gimlet",
         "pda_encyclopedia_name": "st_af_gimlet_name",
@@ -4659,14 +4395,6 @@
           "value": "-31%",
           "numeric": -31,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
         }
       ],
       "raw": {
@@ -4779,14 +4507,6 @@
           "unit": ""
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "1",
-          "numeric": 1,
-          "unit": ""
-        },
-        {
           "key": "gamma_explosion_cap",
           "label": "Explosive cap",
           "group": "Resistance caps",
@@ -4863,16 +4583,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.01",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_grapes",
         "pda_encyclopedia_name": "st_af_grapes_name",
@@ -4974,14 +4685,6 @@
           "value": "20%",
           "numeric": 20,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.9",
-          "numeric": 0.9,
-          "unit": ""
         },
         {
           "key": "gamma_explosion_cap",
@@ -5246,16 +4949,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_kislushka",
         "pda_encyclopedia_name": "st_af_kislushka_name",
@@ -5325,14 +5019,6 @@
           "value": 6,
           "numeric": 6,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
         }
       ],
       "raw": {
@@ -5397,16 +5083,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.02",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.02",
-          "numeric": 0.02,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_lighthouse",
         "pda_encyclopedia_name": "st_af_lighthouse_name",
@@ -5502,14 +5179,6 @@
           "unit": "%"
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
-        },
-        {
           "key": "gamma_burn_cap",
           "label": "Burn cap",
           "group": "Resistance caps",
@@ -5585,16 +5254,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_medallion",
         "pda_encyclopedia_name": "st_af_medallion_name",
@@ -5688,14 +5348,6 @@
           "value": "-11%",
           "numeric": -11,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.5",
-          "numeric": 0.5,
-          "unit": ""
         }
       ],
       "raw": {
@@ -5776,19 +5428,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.30675",
-          "numeric": -0.30675,
-          "unit": ""
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
+          "value": "-300.615",
+          "numeric": -300.615,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_fire_wound_cap",
@@ -5866,16 +5510,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_moh",
         "pda_encyclopedia_name": "st_af_moh_name",
@@ -5977,14 +5612,6 @@
           "value": "20%",
           "numeric": 20,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.5",
-          "numeric": 0.5,
-          "unit": ""
         },
         {
           "key": "gamma_burn_cap",
@@ -6110,14 +5737,6 @@
           "value": "10%",
           "numeric": 10,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.7",
-          "numeric": 0.7,
-          "unit": ""
         },
         {
           "key": "ui_inv_outfit_additional_weight",
@@ -6247,11 +5866,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "1.224",
-          "numeric": 1.224,
-          "unit": ""
+          "value": "1199.52",
+          "numeric": 1199.52,
+          "unit": " ml/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -6260,14 +5879,6 @@
           "value": "30%",
           "numeric": 30,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.2",
-          "numeric": 0.2,
-          "unit": ""
         }
       ],
       "raw": {
@@ -6330,16 +5941,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.1",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_peas",
         "pda_encyclopedia_name": "st_af_peas_name",
@@ -6510,16 +6112,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_repei",
         "pda_encyclopedia_name": "st_af_repei_name",
@@ -6607,14 +6200,6 @@
           "unit": "%"
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
-        },
-        {
           "key": "gamma_shock_cap",
           "label": "Electrical cap",
           "group": "Resistance caps",
@@ -6690,14 +6275,6 @@
           "value": 6,
           "numeric": 6,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
         }
       ],
       "raw": {
@@ -6762,16 +6339,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.4",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.4",
-          "numeric": 0.4,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_serofim",
         "pda_encyclopedia_name": "st_af_serofim_name",
@@ -6833,16 +6401,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_signet",
         "pda_encyclopedia_name": "st_af_signet_name",
@@ -6904,16 +6463,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.1",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.1",
-          "numeric": 0.1,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_skull_miser",
         "pda_encyclopedia_name": "st_af_skull_miser_name",
@@ -6999,14 +6549,6 @@
           "value": "-10%",
           "numeric": -10,
           "unit": "%"
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.01",
-          "numeric": 0.01,
-          "unit": ""
         }
       ],
       "raw": {
@@ -7068,16 +6610,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.05",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.05",
-          "numeric": 0.05,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_spaika",
         "pda_encyclopedia_name": "st_af_spaika_name",
@@ -7165,14 +6698,6 @@
           "unit": "%"
         },
         {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.6",
-          "numeric": 0.6,
-          "unit": ""
-        },
-        {
           "key": "gamma_strike_cap",
           "label": "Impact cap",
           "group": "Resistance caps",
@@ -7248,16 +6773,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.2",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.2",
-          "numeric": 0.2,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_star_phantom",
         "pda_encyclopedia_name": "st_af_star_phantom_name",
@@ -7319,16 +6835,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.08",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.08",
-          "numeric": 0.08,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_sun",
         "pda_encyclopedia_name": "st_af_sun_name",
@@ -7390,16 +6897,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.4",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.4",
-          "numeric": 0.4,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_tapeworm",
         "pda_encyclopedia_name": "st_af_tapeworm_name",
@@ -7567,11 +7065,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "0.918",
-          "numeric": 0.918,
-          "unit": ""
+          "value": "899.64",
+          "numeric": 899.64,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_burn_cap",
@@ -7643,16 +7141,7 @@
       "craftable": false,
       "usedInCrafting": false,
       "jumpHeight": "0.27",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.27",
-          "numeric": 0.27,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_vaselisk",
         "pda_encyclopedia_name": "st_af_vaselisk_name",
@@ -7748,19 +7237,11 @@
         },
         {
           "key": "st_prop_restore_bleeding",
-          "label": "Wound healing",
+          "label": "Bleeding Control",
           "group": "Recovery",
-          "value": "-0.6123",
-          "numeric": -0.6123,
-          "unit": ""
-        },
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.8",
-          "numeric": 0.8,
-          "unit": ""
+          "value": "-600.054",
+          "numeric": -600.054,
+          "unit": " ml/min"
         },
         {
           "key": "gamma_wound_cap",
@@ -7831,16 +7312,7 @@
       "craftable": false,
       "usedInCrafting": true,
       "jumpHeight": "0.15",
-      "stats": [
-        {
-          "key": "st_data_export_jump_height",
-          "label": "Jump height",
-          "group": "Mobility",
-          "value": "0.15",
-          "numeric": 0.15,
-          "unit": ""
-        }
-      ],
+      "stats": [],
       "raw": {
         "id": "af_zhelch",
         "pda_encyclopedia_name": "st_af_zhelch_name",
