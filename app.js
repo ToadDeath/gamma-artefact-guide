@@ -6,6 +6,7 @@ const LOCAL_ARTIFACT_ICONS=new Set(["atom","ball","bat","battery","beacon","blac
 const LOCAL_ARTIFACT_ICON_OVERRIDES={atom:"af_atom_edit.png"};
 function artifactIcon(a){let slug=artifactName(a).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");slug=({dragons_eye:"dragon_eye",mamas_beads:"mama_beads",misers_skull:"miser_skull"})[slug]||slug;if(LOCAL_ARTIFACT_ICON_OVERRIDES[slug])return "assets/upscaled/"+LOCAL_ARTIFACT_ICON_OVERRIDES[slug];if(LOCAL_ARTIFACT_ICONS.has(slug))return "assets/upscaled/af_"+slug+".png";return SOURCE_ICONS+encodeURIComponent(a.id)+".png";}
 const fmt=n=>{const v=Number(n);return Number.isFinite(v)?(Math.abs(v)>=10?Number(v.toFixed(1)).toString():Number(v.toFixed(2)).toString()):String(n??"0")};
+const fmtStat=(n,label)=>label==="Bleeding Control"?String(Math.round(Number(n))):fmt(n);
 const isVisibleStat=s=>!/jump/i.test(String(s.label||""));
 const t=k=>k?(translations.en?.[String(k).toLowerCase()]||k):"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -51,6 +52,7 @@ function buildStatMaxima(){
 }
 const STAT_FILL_REFERENCES={
  "Health restoration":15,
+ "Bleeding Control":1960,
  "Carry weight":25,
  "Radiation restoration":35
 };
@@ -621,7 +623,7 @@ function renderMatrix(){
  const tier0=eligible.filter(a=>Number(a.tier)===0);
  const craftingRank=buildCraftingOrder();
  const sortItems=list=>list.sort((a,b)=>(craftingRank.get(a.id)??999)-(craftingRank.get(b.id)??999)||artifactName(a).localeCompare(artifactName(b)));
- const effectMarkup=list=>list.length?'<div class="effect-stack">'+list.map(s=>{const fill=statFillPercent(s);return '<span class="effect-tag '+(Number(s.numeric)<0?"negative":"positive")+'" style="--stat-fill:'+fill.toFixed(2)+'%"><span class="effect-name">'+esc(s.label)+'</span><b>'+(s.numeric>0?"+":"")+fmt(s.numeric)+esc(s.unit)+'</b></span>'}).join("")+'</div>':"";
+ const effectMarkup=list=>list.length?'<div class="effect-stack">'+list.map(s=>{const fill=statFillPercent(s);return '<span class="effect-tag '+(Number(s.numeric)<0?"negative":"positive")+'" style="--stat-fill:'+fill.toFixed(2)+'%"><span class="effect-name">'+esc(s.label)+'</span><b>'+(s.numeric>0?"+":"")+fmtStat(s.numeric,s.label)+esc(s.unit)+'</b></span>'}).join("")+'</div>':"";
  const card=a=>{
   const stats=(a.stats||[]).filter(s=>Number(s.numeric)!==0&&isVisibleStat(s));
   const positives=stats.filter(s=>Number(s.numeric)>0).sort((x,y)=>Math.abs(Number(y.numeric))-Math.abs(Number(x.numeric)));
@@ -998,7 +1000,7 @@ function renderCompare(){
    const key=s.label+"|"+s.unit;
    return '<div class="compare-row"><span>'+esc(s.label)+'</span>'+items.map(a=>{
     const found=(a.stats||[]).find(x=>x.label+"|"+x.unit===key&&Number(x.numeric)!==0&&isVisibleStat(x));
-    return '<b>'+(found?(found.numeric>0?"+":"")+fmt(found.numeric)+esc(found.unit):" - ")+'</b>';
+    return '<b>'+(found?(found.numeric>0?"+":"")+fmtStat(found.numeric,found.label)+esc(found.unit):" - ")+'</b>';
    }).join("")+'</div>';
   }).join("");
  }).join("");
