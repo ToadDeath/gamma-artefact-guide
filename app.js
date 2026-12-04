@@ -50,9 +50,7 @@ function buildStatMaxima(){
  }
 }
 const STAT_FILL_REFERENCES={
- "Wound healing":2,
  "Health restoration":15,
- "Jump height":1.25,
  "Carry weight":25,
  "Radiation restoration":35
 };
