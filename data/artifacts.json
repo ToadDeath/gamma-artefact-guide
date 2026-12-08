@@ -652,7 +652,7 @@
           "group": "Recovery",
           "value": "0.5",
           "numeric": 0.5,
-          "unit": ""
+          "unit": "%/min"
         }
       ],
       "raw": {
@@ -721,7 +721,7 @@
           "group": "Recovery",
           "value": "0.5",
           "numeric": 0.5,
-          "unit": ""
+          "unit": "%/min"
         }
       ],
       "raw": {
@@ -790,7 +790,7 @@
           "group": "Recovery",
           "value": "0.5",
           "numeric": 0.5,
-          "unit": ""
+          "unit": "%/min"
         }
       ],
       "raw": {
@@ -859,7 +859,7 @@
           "group": "Recovery",
           "value": "0.6",
           "numeric": 0.6,
-          "unit": ""
+          "unit": "%/min"
         }
       ],
       "raw": {
@@ -928,7 +928,7 @@
           "group": "Recovery",
           "value": "0.6",
           "numeric": 0.6,
-          "unit": ""
+          "unit": "%/min"
         }
       ],
       "raw": {
@@ -997,7 +997,7 @@
           "group": "Recovery",
           "value": "2",
           "numeric": 2,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "st_prop_restore_bleeding",
@@ -1222,7 +1222,7 @@
           "group": "Recovery",
           "value": "-6",
           "numeric": -6,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "gamma_burn_cap",
@@ -1524,7 +1524,7 @@
           "group": "Recovery",
           "value": "3",
           "numeric": 3,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "st_prop_restore_bleeding",
@@ -2053,7 +2053,7 @@
           "group": "Recovery",
           "value": "-6",
           "numeric": -6,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "st_prop_restore_bleeding",
@@ -2637,7 +2637,7 @@
           "group": "Recovery",
           "value": "-6",
           "numeric": -6,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "gamma_telepatic_cap",
@@ -2940,7 +2940,7 @@
           "group": "Recovery",
           "value": "-3",
           "numeric": -3,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -4092,7 +4092,7 @@
           "group": "Recovery",
           "value": "6",
           "numeric": 6,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -4386,7 +4386,7 @@
           "group": "Recovery",
           "value": "9",
           "numeric": 9,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -4504,7 +4504,7 @@
           "group": "Recovery",
           "value": "-6",
           "numeric": -6,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "gamma_explosion_cap",
@@ -4786,7 +4786,7 @@
           "group": "Recovery",
           "value": "-6",
           "numeric": -6,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -5862,7 +5862,7 @@
           "group": "Recovery",
           "value": "12",
           "numeric": 12,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "st_prop_restore_bleeding",
@@ -6540,7 +6540,7 @@
           "group": "Recovery",
           "value": "3",
           "numeric": 3,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "ui_inv_outfit_power_restore",
@@ -6974,7 +6974,7 @@
           "group": "Recovery",
           "value": "2",
           "numeric": 2,
-          "unit": ""
+          "unit": "%/min"
         }
       ],
       "raw": {
@@ -7061,7 +7061,7 @@
           "group": "Recovery",
           "value": "6",
           "numeric": 6,
-          "unit": ""
+          "unit": "%/min"
         },
         {
           "key": "st_prop_restore_bleeding",
