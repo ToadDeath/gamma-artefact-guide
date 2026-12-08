@@ -28,7 +28,7 @@ const isVisibleStat=s=>!/jump/i.test(String(s.label||""));
 const t=k=>k?(translations.en?.[String(k).toLowerCase()]||k):"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val=a=>a.raw||{};
-async function init(){try{const [a,r]=await Promise.all([fetch("data/artifacts.json").then(x=>{if(!x.ok)throw Error("artifact data");return x.json()}),fetch("data/recipes.json").then(x=>x.json())]);artifacts=a.artifacts;TIER_NAMES=a.customTiers||{};artifacts.forEach(a=>a.tier=a.customTier??null);buildStatMaxima();recipes=r.recipes||[];if(document.body.dataset.page==="crafting-tree")renderCraftingTree();else{renderAttributeOptions();render()}loadTranslations()}catch(e){$("#perk-matrix").innerHTML='<div class="loading">DATABASE ERROR - CHECK DATA FILES</div>';console.error(e)}}
+async function init(){try{const [a,r]=await Promise.all([fetch("data/artifacts.json").then(x=>{if(!x.ok)throw Error("artifact data");return x.json()}),fetch("data/recipes.json").then(x=>x.json())]);artifacts=a.artifacts;TIER_NAMES=a.customTiers||{};artifacts.forEach(a=>a.tier=a.customTier??null);buildStatMaxima();recipes=r.recipes||[];const translationsLoaded=await loadTranslations();if(!translationsLoaded)return;if(document.body.dataset.page==="crafting-tree")renderCraftingTree();else{renderAttributeOptions();render()}}catch(e){const target=$("#perk-matrix")||$("#crafting-tree-content");if(target)target.innerHTML='<div class="loading">DATABASE ERROR - CHECK DATA FILES</div>';console.error(e)}}
 async function loadTranslations(){
  const sources=[
   "https://cdn.jsdelivr.net/gh/simonwdev/stalker-anomaly-gamma-db@main/site/public/data/gamma-0.9.5/translations.json",
@@ -41,18 +41,13 @@ async function loadTranslations(){
    if(!response.ok)throw Error("Localization request failed: "+response.status);
    translations=await response.json();
    applyUserTiers();
-   render();
-   if($("#artifact-dialog")?.open){
-    const id=$("#dialog-content")?.dataset.id;
-    const artifact=artifacts.find(x=>x.id===id);
-    if(artifact)openProfile(artifact);
-   }
-   return;
+   return true;
   }catch(error){lastError=error;console.warn("Translation source unavailable:",url,error)}
  }
  console.error("Artefact guide could not load its English translations.",lastError);
  const target=$("#perk-matrix")||$("#crafting-tree-content");
  if(target)target.innerHTML='<div class="loading">COULD NOT LOAD ARTEFACT NAMES. PLEASE REFRESH THE PAGE.</div>';
+ return false;
 }
 function artifactName(a){return a.displayName||t(a.nameKey)}
 function artifactDesc(a){return a.descriptionOverride||t(a.descriptionKey).replace(/\\n/g,"\n").replace(/\r\n?/g,"\n").replace(/\n{2,}/g,"\n").trim()}
