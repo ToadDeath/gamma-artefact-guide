@@ -1616,3 +1616,35 @@ footer{justify-content:flex-end}
  .catalog-controls .filter-row{gap:6px}
  .catalog-controls .catalogue-view-switch button{padding:6px 7px;font-size:7px}
 }
+
+
+/* Refined sticky catalogue controls: compact search, aligned rule, and
+   artefact-style role tags. */
+@media(min-width:701px){.catalog-controls{margin-left:0;margin-right:0}}
+.catalog-controls .toolbar{display:flex;align-items:center;flex-wrap:nowrap}
+.catalog-controls .matrix-count{display:none!important}
+.catalog-controls .catalogue-view-switch{margin-left:auto;flex:0 0 auto}
+.catalog-controls .search{flex:0 0 38px;width:38px;min-width:38px;height:38px;padding:0;gap:0;border-color:rgba(174,174,135,.28);justify-content:flex-start;overflow:hidden;transition:width .18s ease,flex-basis .18s ease,border-color .18s ease}
+.catalog-controls .search button{flex:0 0 36px;width:36px;height:36px;border:0;background:transparent;color:var(--acid);font:24px/1 Arial,sans-serif;cursor:pointer}
+.catalog-controls .search input{width:0;min-width:0;flex:0 0 0;padding:0;border:0;opacity:0;transition:opacity .15s ease}
+.catalog-controls .search.search-expanded{flex:1 1 320px;width:auto;min-width:180px;padding:0 8px 0 0}
+.catalog-controls .search.search-expanded input{width:auto;min-width:0;flex:1 1 auto;padding:10px 4px;opacity:1}
+.catalog-controls .attribute-filter{min-height:38px;min-width:210px;gap:9px;padding:0 10px;border:1px solid rgba(174,174,135,.28);background:linear-gradient(180deg,#20291f,#151b15);color:#aeb99f;border-radius:3px}
+.catalog-controls .attribute-filter span{font-size:8px;letter-spacing:.12em;white-space:nowrap}
+.catalog-controls .attribute-filter select{appearance:none;min-width:0;flex:1;padding:10px 25px 10px 9px;border:0;border-left:1px solid rgba(174,174,135,.18);border-radius:0;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c0d47b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 5px center;color:var(--text);font-size:10px;cursor:pointer}
+.catalog-controls .attribute-filter:focus-within{border-color:#829653;box-shadow:0 0 0 1px #82965333}
+.catalog-controls .tag-filter-chip.craft-tree-role{border-radius:2px;font:600 8px/1.15 'Inter';letter-spacing:.045em;min-height:25px;padding:3px 7px;opacity:.82}
+.catalog-controls .tag-filter-chip.craft-tree-role:hover,.catalog-controls .tag-filter-chip.craft-tree-role.active{opacity:1;filter:brightness(1.22);box-shadow:0 0 0 1px currentColor inset}
+.catalog-controls .tag-filter-chip.tag-filter-clear{border-color:var(--line);background:#151b15;color:#aeb8a4}
+.catalog-controls .tag-filter-chip.tag-filter-clear:hover,.catalog-controls .tag-filter-chip.tag-filter-clear.active{border-color:#829653;color:#e2e9d5;background:#293524}
+@media(max-width:700px){
+ .catalog-controls .toolbar{flex-wrap:nowrap}
+ .catalog-controls .search{flex:0 0 34px;width:34px;min-width:34px;height:34px}
+ .catalog-controls .search button{flex-basis:32px;width:32px;height:32px}
+ .catalog-controls .search.search-expanded{flex:1 1 auto;width:auto;min-width:0}
+ .catalog-controls .attribute-filter{flex:0 1 38%;min-width:0;min-height:34px}
+ .catalog-controls .attribute-filter select{padding:8px 19px 8px 5px;font-size:9px}
+ .catalog-controls .catalogue-view-switch{margin-left:auto}
+ .catalog-controls .catalogue-view-switch button{padding:6px 7px;font-size:7px}
+ .catalog-controls .tag-filter-chip.craft-tree-role{font-size:7px;min-height:23px;padding:2px 6px}
+}
