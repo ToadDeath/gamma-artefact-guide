@@ -1707,3 +1707,36 @@ footer{justify-content:flex-end}
  .catalog-controls .attribute-filter>span{font-size:7px}
  .catalog-controls .attribute-menu{max-height:55vh}
 }
+/* Final profile and compact-control corrections. */
+.profile-hero img{float:left!important;margin:0 26px 14px 0!important}
+@media(max-width:700px){
+ .profile-hero img{float:left!important;width:88px!important;height:88px!important;margin:0 14px 8px 0!important}
+}
+
+/* Keep the search expansion overlaid so it never shoves adjacent controls. */
+.catalog-controls .toolbar{position:relative}
+@media(max-width:700px){
+ .catalog-controls .search.search-collapsed{flex:0 0 34px!important;width:34px!important;min-width:34px!important}
+ .catalog-controls .search.search-expanded{
+  position:absolute!important;left:0;top:0;z-index:125;
+  display:flex;flex:none!important;width:100%!important;min-width:0!important;
+  height:34px;background:#151b15;border:1px solid #829653;
+  box-shadow:0 5px 16px rgba(0,0,0,.45);padding:0 5px 0 0;
+ }
+ .catalog-controls .search.search-expanded input{flex:1 1 auto!important;width:auto!important;min-width:0!important;opacity:1;padding:8px 5px}
+}
+
+/* Mobile attribute picker: short label, generous tap target, and an unclipped menu. */
+.catalog-controls .attribute-filter{min-width:0}
+.catalog-controls .attribute-trigger{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catalog-controls .attribute-filter select#attribute{display:none!important}
+.catalog-controls .attribute-menu{pointer-events:auto;touch-action:pan-y}
+@media(max-width:700px){
+ .catalog-controls .attribute-filter{flex:0 1 38%;min-width:0;padding:0 5px;gap:4px}
+ .catalog-controls .attribute-filter>span{flex:0 0 auto;white-space:nowrap;font-size:7px}
+ .catalog-controls .attribute-trigger{flex:1 1 auto;min-width:0;width:0;padding:8px 16px 8px 5px;font-size:8px;white-space:nowrap}
+ .catalog-controls .attribute-menu{
+  left:auto;right:0;width:min(260px,calc(100vw - 32px));min-width:210px;
+  max-height:55vh;overflow-y:auto;overscroll-behavior:contain;
+ }
+}
