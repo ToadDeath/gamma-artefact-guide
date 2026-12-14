@@ -1,6 +1,6 @@
 # S.T.A.L.K.E.R. GAMMA Artefact Guide
 
-A crafting-first, independent field reference for GAMMA 0.9.5 artefacts, modifiers, custom classifications, and artefact-melter progression.
+A crafting-first, independent field reference for GAMMA 0.9.5.1 artefacts, modifiers, custom classifications, and artefact-melter progression.
 
 ## Custom classification
 
@@ -14,7 +14,7 @@ The authoritative lists are stored in `data/artifacts.json` under `customTiers`.
 
 ## Data provenance
 
-The artefact and recipe records in `data/` are derived from the GAMMA 0.9.5 exports published by [Stalker GAMMA Item Database](https://github.com/simonwdev/stalker-anomaly-gamma-db), which credits USADE by SaloEater and game data exports. See that project's [license](https://github.com/simonwdev/stalker-anomaly-gamma-db/blob/main/LICENSE) and acknowledgements. This repository uses a separately written interface and does not copy its application code or design.
+The artefact and recipe records in `data/` are based on the GAMMA 0.9.5 exports published by [Stalker GAMMA Item Database](https://github.com/simonwdev/stalker-anomaly-gamma-db), with artefact weights refreshed from the GAMMA 0.9.5.1 export. Other existing stats and recipe data have been preserved rather than represented as a complete 0.9.5.1 data refresh. The source project credits USADE by SaloEater and game data exports. See that project's [license](https://github.com/simonwdev/stalker-anomaly-gamma-db/blob/main/LICENSE) and acknowledgements. This repository uses a separately written interface and does not copy its application code or design.
 
 English display names and perk descriptions are resolved from the upstream localization data when available. The `customTier` property is reserved in each artifact record; translated names are used to populate the authoritative project classification at runtime.
 
