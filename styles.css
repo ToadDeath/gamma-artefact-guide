@@ -1515,3 +1515,30 @@ footer{justify-content:flex-end}
   }
   .crafting-tree-page .craft-tree-canvas{min-width:max-content}
 }
+
+
+/* Route pins: desktop hover reveals an outline; pinned routes stay filled.
+   Touch devices keep the outline visible because they have no hover state. */
+@media (hover:hover) and (pointer:fine){
+ .matrix-layout .route-pin{opacity:0;pointer-events:none}
+ .matrix-layout .purpose-card:hover .route-pin,
+ .matrix-layout .route-pin:focus-visible,
+ .matrix-layout .route-pin.is-pinned{opacity:1;pointer-events:auto}
+ .matrix-layout .route-pin svg{fill:none;stroke:currentColor;stroke-width:1.9}
+ .matrix-layout .route-pin.is-pinned svg{fill:currentColor;stroke:none}
+}
+@media (hover:none), (pointer:coarse){
+ .matrix-layout .route-pin{opacity:.78;pointer-events:auto}
+ .matrix-layout .route-pin svg{fill:none;stroke:currentColor;stroke-width:1.9}
+ .matrix-layout .route-pin.is-pinned{opacity:1;color:#e4efb6}
+ .matrix-layout .route-pin.is-pinned svg{fill:currentColor;stroke:none}
+}
+
+/* On phones, anchor the artefact icon at the upper-left. Keep the title and
+   metadata alongside it, then let the description use the full profile width. */
+@media(max-width:700px){
+ dialog:has(.profile){top:12px;bottom:auto;margin:0 auto;max-height:calc(100dvh - 24px)}
+ .profile-hero{display:block;align-items:initial}
+ .profile-hero img{float:left;width:88px;height:88px;margin:0 14px 8px 0;align-self:flex-start}
+ .profile-desc{clear:both;padding-top:8px}
+}
