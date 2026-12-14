@@ -1476,57 +1476,43 @@ footer{justify-content:flex-end}
 .craft-tree-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 
 
-/* Mobile usability: keep the catalogue in the page flow instead of forcing
-   a desktop-width board that can only be dragged sideways. */
+/* Mobile navigation: preserve the desktop tier board and make its
+   scroll surface accept both axes and pinch zoom. */
 @media(max-width:700px){
   #perk-matrix{
-    overflow:visible!important;
-    overflow-x:visible!important;
-    overflow-y:visible!important;
-    touch-action:pan-y pinch-zoom;
+    overflow:auto!important;
+    overflow-x:auto!important;
+    overflow-y:auto!important;
+    max-width:100%;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x pan-y pinch-zoom;
   }
   .matrix-content,
   .matrix-content.list-view{
     display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    gap:12px!important;
+    grid-template-columns:repeat(5,minmax(230px,1fr))!important;
+    width:max-content!important;
+    min-width:1200px!important;
+    max-width:none!important;
+    gap:0!important;
   }
   .matrix-content>.tier0-area,
   .matrix-content>.tier-board>.tier-column,
   .matrix-content.list-view>.tier-column{
     display:block!important;
-    width:100%!important;
+    width:auto!important;
     min-width:0!important;
-    max-width:100%!important;
+    max-width:none!important;
     padding:0 8px 10px!important;
     border:0!important;
-    border-bottom:1px solid #394536!important;
   }
   .matrix-content>.tier-board{
     display:contents!important;
     width:auto!important;
     min-width:0!important;
   }
-  .matrix-content>.tier0-area>.tier0-grid,
-  .matrix-content>.tier-board>.tier-column>.purpose-cell,
-  .matrix-content.list-view .purpose-cell.artifact-list-stack{
-    display:flex!important;
-    flex-direction:column!important;
-    min-width:0!important;
-    width:100%!important;
-  }
-  .matrix-content .purpose-card{width:100%!important;min-width:0!important}
-  .matrix-content .purpose-main{width:100%;min-width:0}
-  .matrix-content .artifact-cluster,
-  .matrix-content>.tier0-area .artifact-cluster{
-    width:100%!important;
-    min-width:0!important;
-  }
-  .matrix-content .recipe-links{display:none!important}
-  .matrix-content.list-view{grid-template-columns:minmax(0,1fr)!important}
+  .matrix-content .recipe-links{display:block!important}
   .crafting-tree-page .craft-tree-scroll{
     max-width:100%;
     overflow:auto!important;
