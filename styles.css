@@ -291,28 +291,24 @@ footer{padding-left:clamp(20px,2.6vw,64px);padding-right:clamp(20px,2.6vw,64px)}
 
 /* Per-card crafting route pin. It appears on hover and stays visible when pinned. */
 .matrix-layout .purpose-card{position:relative}
+/* Per-card crafting route pin: visible on touchscreens and desktop without hover. */
+.matrix-layout .purpose-card{position:relative}
 .matrix-layout .route-pin{
- position:absolute;top:5px;left:5px;z-index:6;
- display:grid;place-items:center;width:25px;height:25px;padding:4px;
- border:1px solid #73805c;border-radius:3px;background:#182016;color:#d6dcae;
- opacity:0;pointer-events:none;cursor:pointer;
- transition:opacity .12s,background .12s,border-color .12s,color .12s;
-}
-.matrix-layout .purpose-card:hover .route-pin,
-.matrix-layout .purpose-card:focus-within .route-pin,
-.matrix-layout .route-pin.is-pinned{opacity:1;pointer-events:auto}
-.matrix-layout .route-pin svg{width:17px;height:17px;fill:currentColor;stroke:none}
-.matrix-layout .route-pin:hover,
-.matrix-layout .route-pin.is-pinned{background:#38432b;border-color:#c5d18e;color:#e4efb6}
-.matrix-layout .route-pin:focus-visible{outline:2px solid #d6c879;outline-offset:2px}
-/* Pinned crafting routes take priority over hover previews. Keep hover feedback subtle. */
-.matrix-layout .route-pin{
- width:16px;height:16px;padding:1px;top:3px;left:3px;
+ position:absolute;top:3px;left:3px;z-index:6;
+ display:grid;place-items:center;width:19px;height:19px;padding:1px;
  border:0;border-radius:0;background:transparent;color:inherit;
+ opacity:.62;pointer-events:auto;cursor:pointer;
+ transition:opacity .12s,color .12s,filter .12s;
 }
-.matrix-layout .route-pin svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.9}
+.matrix-layout .route-pin svg{
+ width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round;
+}
 .matrix-layout .route-pin:hover,
-.matrix-layout .route-pin.is-pinned{background:transparent;border:0;color:inherit;filter:brightness(1.25)}
+.matrix-layout .route-pin:focus-visible{opacity:1;filter:brightness(1.2)}
+.matrix-layout .route-pin.is-pinned{opacity:1;color:#e4efb6;filter:brightness(1.2)}
+.matrix-layout .route-pin.is-pinned svg{fill:currentColor;stroke:none}
+.matrix-layout .route-pin:focus-visible{outline:2px solid #d6c879;outline-offset:2px}
 .matrix-layout .purpose-main>img{transform:translateY(6px)}
 
 
