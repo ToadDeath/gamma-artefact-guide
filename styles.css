@@ -1472,17 +1472,15 @@ footer{justify-content:flex-end}
 .craft-tree-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 
 
-/* Mobile navigation: preserve the desktop tier board and make its
-   scroll surface accept both axes and pinch zoom. */
+/* Mobile navigation: keep horizontal tier-board scrolling inside the
+   matrix, but let vertical gestures scroll the document normally. */
 @media(max-width:700px){
   #perk-matrix{
-    overflow:auto!important;
     overflow-x:auto!important;
-    overflow-y:auto!important;
+    overflow-y:hidden!important;
     max-width:100%;
-    overscroll-behavior:contain;
+    overscroll-behavior-x:contain;
     -webkit-overflow-scrolling:touch;
-    touch-action:pan-x pan-y pinch-zoom;
   }
   .matrix-content,
   .matrix-content.list-view{
@@ -1513,7 +1511,6 @@ footer{justify-content:flex-end}
     max-width:100%;
     overflow:auto!important;
     overscroll-behavior:contain;
-    touch-action:pan-x pan-y pinch-zoom;
     -webkit-overflow-scrolling:touch;
   }
   .crafting-tree-page .craft-tree-canvas{min-width:max-content}
