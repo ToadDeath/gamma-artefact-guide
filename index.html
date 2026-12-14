@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#10130f">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="A crafting-first visual field guide to S.T.A.L.K.E.R. GAMMA 0.9.5.1 artefacts and their modifiers.">
-<title>GAMMA Artefact Guide</title><link rel="stylesheet" href="styles.css?v=sticky-controls-1">
+<title>GAMMA Artefact Guide</title><link rel="stylesheet" href="styles.css?v=sticky-controls-2">
 </head>
 <body>
 <header class="topbar compact-topbar">
@@ -15,9 +15,12 @@
 <main>
  <section class="catalog" id="catalog">
    <div class="catalog-controls">
-    <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search artefact, modifier, perk..." autocomplete="off"></label><label class="attribute-filter"><span>ATTRIBUTE</span><select id="attribute"><option value="">All attributes</option></select></label></div>
+    <div class="toolbar">
+     <label class="search search-collapsed" id="search-control"><button type="button" id="search-toggle" aria-label="Open search" aria-expanded="false" title="Search">⌕</button><input id="search" type="search" placeholder="Search artefact, modifier, perk..." autocomplete="off" aria-label="Search artefacts"></label>
+     <label class="attribute-filter"><span>ATTRIBUTE</span><select id="attribute"><option value="">All attributes</option></select></label>
+     <div class="catalogue-view-switch" role="group" aria-label="Catalogue view"><button type="button" data-catalogue-view="crafting" class="active">CRAFTING VIEW</button><button type="button" data-catalogue-view="list">LIST VIEW</button></div>
+    </div>
     <div id="tag-filters" class="tag-filter-row" aria-label="Filter by artefact tags"></div>
-    <div class="filter-row"><span id="matrix-count" class="matrix-count"></span><div class="catalogue-view-switch" role="group" aria-label="Catalogue view"><button type="button" data-catalogue-view="crafting" class="active">CRAFTING VIEW</button><button type="button" data-catalogue-view="list">LIST VIEW</button></div></div>
    </div>
   <div id="perk-matrix" class="progression-map" aria-live="polite"><div class="loading">LOADING ARTEFACTS...</div></div>
   <section class="compare" id="compare" hidden><div class="compare-head"><div><div class="section-kicker">FIELD ANALYSIS</div><h3>Artefact <em>comparison.</em></h3></div><button id="clear-compare" class="text-button">CLEAR SELECTION ×</button></div><div id="compare-content"></div></section>
