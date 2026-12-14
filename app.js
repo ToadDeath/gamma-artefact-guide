@@ -86,7 +86,7 @@ function renderAttributeOptions(){
  const menu=$("#attribute-menu"),trigger=$("#attribute-trigger");
  if(menu&&trigger){
   menu.innerHTML=[...select.options].map(option=>'<button type="button" class="attribute-option'+(option.value===select.value?" active":"")+'" role="option" aria-selected="'+String(option.value===select.value)+'" data-attribute-value="'+esc(option.value)+'">'+esc(option.textContent)+'</button>').join("");
-  trigger.textContent=select.options[select.selectedIndex]?.textContent.toUpperCase()||"ALL ATTRIBUTES";
+  trigger.textContent=select.selectedIndex===0?"ALL":select.options[select.selectedIndex].textContent.toUpperCase();
  }
 }
 function purposeScores(a){
@@ -1062,7 +1062,6 @@ searchToggle?.addEventListener("click",()=>{
  searchToggle.setAttribute("aria-expanded",String(expanded));
  searchToggle.setAttribute("aria-label",expanded?"Close search":"Open search");
  if(expanded)searchInput.focus();
- else if(searchInput.value){searchControl.classList.add("search-expanded");searchInput.focus()}
 });
 searchInput?.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&!searchInput.value){searchControl.classList.remove("search-expanded");searchToggle.setAttribute("aria-expanded","false");searchToggle.setAttribute("aria-label","Open search");searchToggle.focus()}
