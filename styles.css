@@ -1574,3 +1574,45 @@ footer{justify-content:flex-end}
  font-size:22px;
  text-align:center;
 }
+
+
+/* Keep the full catalogue control panel attached beneath the main nav. */
+.catalog-controls{
+ position:sticky;
+ top:58px;
+ z-index:90;
+ margin:0 -28px;
+ padding:9px 28px 7px;
+ background:rgba(16,19,15,.97);
+ border-bottom:1px solid rgba(117,132,83,.35);
+ box-shadow:0 8px 18px rgba(0,0,0,.22);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+}
+.catalog-controls .toolbar{margin:0;gap:8px}
+.catalog-controls .tag-filter-row{
+ flex-wrap:nowrap;
+ overflow-x:auto;
+ scrollbar-width:thin;
+ margin:7px 0 5px;
+ padding:2px 0 4px;
+}
+.catalog-controls .tag-filter-chip,.catalog-controls .tag-filter-clear{flex:0 0 auto}
+.catalog-controls .filter-row{margin:4px 0 0}
+@media(max-width:700px){
+ .catalog-controls{
+  top:54px;
+  margin:0 -16px;
+  padding:7px 16px 6px;
+ }
+ .catalog-controls .toolbar{flex-wrap:nowrap;gap:6px}
+ .catalog-controls .search{flex:1 1 auto;min-width:0;padding:0 9px}
+ .catalog-controls .search input{min-width:0;font-size:10px}
+ .catalog-controls .attribute-filter{flex:0 1 38%;min-width:0;padding:0 6px;gap:4px}
+ .catalog-controls .attribute-filter span{font-size:7px}
+ .catalog-controls .attribute-filter select{min-width:0;width:100%;padding:10px 2px;font-size:9px}
+ .catalog-controls .tag-filter-row{margin:5px 0 4px;gap:5px}
+ .catalog-controls .tag-filter-chip,.catalog-controls .tag-filter-clear{min-height:23px;padding:2px 6px;font-size:7px}
+ .catalog-controls .filter-row{gap:6px}
+ .catalog-controls .catalogue-view-switch button{padding:6px 7px;font-size:7px}
+}
