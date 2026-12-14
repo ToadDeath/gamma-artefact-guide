@@ -1542,3 +1542,35 @@ footer{justify-content:flex-end}
  .profile-hero img{float:left;width:88px;height:88px;margin:0 14px 8px 0;align-self:flex-start}
  .profile-desc{clear:both;padding-top:8px}
 }
+
+
+/* Keep the compact site navigation available while scrolling. */
+.compact-topbar{
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-sizing:border-box;
+ min-height:58px;
+ height:auto;
+ padding:8px clamp(18px,4vw,64px);
+ background:rgba(13,17,13,.96);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+}
+@media(max-width:700px){
+ .compact-topbar{min-height:54px;padding:7px 16px}
+ .compact-topbar .brand-mark{font-size:23px}
+}
+
+/* Center the close glyph consistently within its square hit target. */
+.dialog-close{
+ display:grid;
+ place-items:center;
+ box-sizing:border-box;
+ padding:0;
+ line-height:1;
+ font-family:Arial,sans-serif;
+ font-size:22px;
+ text-align:center;
+}
