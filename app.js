@@ -624,7 +624,7 @@ function renderMatrix(){
  const q=$("#search").value.trim().toLowerCase(),attribute=$("#attribute")?.value||"";
  const tagFilters=$("#tag-filters");
  if(tagFilters){
-  tagFilters.innerHTML='<span class="tag-filter-label">TAGS</span><button type="button" class="tag-filter-chip'+(!selectedTagFilters.size?" active":"")+'" data-clear-tag-filters aria-pressed="'+String(!selectedTagFilters.size)+'">ALL</button>'+TAG_DEFINITIONS.map(tag=>'<button type="button" class="tag-filter-chip'+(selectedTagFilters.has(tag.key)?" active":"")+'" data-tag-filter="'+tag.key+'" aria-pressed="'+String(selectedTagFilters.has(tag.key))+'">'+tag.label+'</button>').join("");
+  tagFilters.innerHTML='<span class="tag-filter-label">TAGS</span><button type="button" class="tag-filter-chip tag-filter-clear'+(!selectedTagFilters.size?" active":"")+'" data-clear-tag-filters aria-pressed="'+String(!selectedTagFilters.size)+'">ALL</button>'+TAG_DEFINITIONS.map(tag=>'<button type="button" class="tag-filter-chip craft-tree-role craft-tree-role--'+tag.key+(selectedTagFilters.has(tag.key)?" active":"")+'" data-tag-filter="'+tag.key+'" aria-pressed="'+String(selectedTagFilters.has(tag.key))+'">'+tag.label+'</button>').join("");
  }
  const eligible=artifacts.filter(a=>{
   if(a.tier===null||!matches(a,q))return false;
@@ -1023,6 +1023,17 @@ const recipeName=r=>{const a=artifacts.find(x=>x.id===r.id);return a?artifactNam
 function craftingIngredientName(i){const id=i.artifactId||ingredientArtifactId(i.name);const a=id?artifacts.find(x=>x.id===id):null;return a?artifactName(a):i.name;}
 function renderRecipes(){const q=$("#recipe-search").value.toLowerCase();const list=recipes.filter(r=>recipeName(r).toLowerCase().includes(q)||String(r.requiredManual||"").toLowerCase().includes(q)||r.ingredients.some(i=>craftingIngredientName(i).toLowerCase().includes(q)));$("#recipe-list").innerHTML=list.map(r=>'<div class="recipe"><strong>'+esc(recipeName(r))+'</strong>'+outputArtifactIconMarkup(r,true)+'<div class="recipe-tool"><img src="assets/upscaled/itm_artefact_melter.png" alt="" loading="lazy"><span>ARTIFACT MELTER</span></div><small class="recipe-manual">'+esc(r.requiredManual||"No fusion manual required")+'</small><div class="ingredients">'+r.ingredients.map(i=>'<span class="ingredient">'+craftingIconMarkup(i,true)+esc(craftingIngredientName(i))+' '+esc(i.amount)+'</span>').join("")+'</div></div>').join("")||'<div class="empty">NO RECIPES FOUND</div>'}
 $("#artifact-dialog").addEventListener("close",()=>document.body.classList.remove("dialog-open"));
+const searchControl=$("#search-control"),searchToggle=$("#search-toggle"),searchInput=$("#search");
+searchToggle?.addEventListener("click",()=>{
+ const expanded=searchControl.classList.toggle("search-expanded");
+ searchToggle.setAttribute("aria-expanded",String(expanded));
+ searchToggle.setAttribute("aria-label",expanded?"Close search":"Open search");
+ if(expanded)searchInput.focus();
+ else if(searchInput.value){searchControl.classList.add("search-expanded");searchInput.focus()}
+});
+searchInput?.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&!searchInput.value){searchControl.classList.remove("search-expanded");searchToggle.setAttribute("aria-expanded","false");searchToggle.setAttribute("aria-label","Open search");searchToggle.focus()}
+});
 document.querySelectorAll("[data-catalogue-view]").forEach(button=>button.addEventListener("click",()=>{const next=button.dataset.catalogueView;if(next===catalogueView)return;catalogueView=next;pinnedRouteIds.clear();hoverRouteId="";render()}));
 $("#tag-filters")?.addEventListener("click",event=>{const clear=event.target.closest("[data-clear-tag-filters]");if(clear){selectedTagFilters.clear();render();return}const button=event.target.closest("[data-tag-filter]");if(!button)return;const key=button.dataset.tagFilter;if(selectedTagFilters.has(key))selectedTagFilters.delete(key);else selectedTagFilters.add(key);render()});
 
