@@ -31,8 +31,8 @@ const val=a=>a.raw||{};
 async function init(){try{const [a,r]=await Promise.all([fetch("data/artifacts.json").then(x=>{if(!x.ok)throw Error("artifact data");return x.json()}),fetch("data/recipes.json").then(x=>x.json())]);artifacts=a.artifacts;TIER_NAMES=a.customTiers||{};artifacts.forEach(a=>a.tier=a.customTier??null);buildStatMaxima();recipes=r.recipes||[];const translationsLoaded=await loadTranslations();if(!translationsLoaded)return;if(document.body.dataset.page==="crafting-tree")renderCraftingTree();else{renderAttributeOptions();render()}}catch(e){const target=$("#perk-matrix")||$("#crafting-tree-content");if(target)target.innerHTML='<div class="loading">DATABASE ERROR - CHECK DATA FILES</div>';console.error(e)}}
 async function loadTranslations(){
  const sources=[
-  "https://cdn.jsdelivr.net/gh/simonwdev/stalker-anomaly-gamma-db@main/site/public/data/gamma-0.9.5/translations.json",
-  "https://raw.githubusercontent.com/simonwdev/stalker-anomaly-gamma-db/main/site/public/data/gamma-0.9.5/translations.json"
+  "https://cdn.jsdelivr.net/gh/simonwdev/stalker-anomaly-gamma-db@main/site/public/data/gamma-0.9.5.1/translations.json",
+  "https://raw.githubusercontent.com/simonwdev/stalker-anomaly-gamma-db/main/site/public/data/gamma-0.9.5.1/translations.json"
  ];
  let lastError;
  for(const url of sources){
@@ -909,7 +909,7 @@ function renderCraftingTree(){
   const tabs=roots.map(({recipe,artifact})=>'<button class="chip craft-tree-tab'+(artifact.id===selectedCraftTreeId?' active':'')+'" type="button" role="tab" aria-selected="'+(artifact.id===selectedCraftTreeId)+'" aria-controls="craft-tree-panel" data-craft-tree-tab="'+esc(artifact.id)+'"><img src="'+artifactIcon(artifact)+'" alt="" loading="eager" decoding="async" onerror="handleArtifactImageError(this,\''+esc(artifact.id)+'\')"><span>'+esc(recipe.name||artifactName(artifact))+'</span></button>').join("");
  const current=roots.find(x=>x.artifact.id===selectedCraftTreeId);
  const roleTags=current?craftTreeRoleMarkup(current.artifact):"";const panel=current?'<section class="craft-tree-root" id="craft-tree-panel" role="tabpanel"><h3 class="craft-tree-title">'+esc(current.recipe.name||artifactName(current.artifact))+(roleTags?'<span class="craft-tree-role-list">'+roleTags+'</span>':"")+'</h3><div class="craft-tree-scroll"><div class="craft-tree-canvas"><svg class="craft-tree-connectors" aria-hidden="true"></svg><ul>'+craftingTreeArtifactMarkup(current.artifact.id,new Set())+'</ul></div></div></section>':'<p class="tier-empty">No Tier 4 crafting recipes found.</p>';
- $("#crafting-tree-content").innerHTML='<header class="craft-tree-heading"><div><div class="section-kicker">GAMMA 0.9.5</div><h2>Crafting <em>Tree</em></h2></div></header><div class="craft-tree-tabs" role="tablist" aria-label="Tier 4 crafting trees">'+tabs+'</div>'+panel;
+ $("#crafting-tree-content").innerHTML='<header class="craft-tree-heading"><div><div class="section-kicker">GAMMA 0.9.5.1</div><h2>Crafting <em>Tree</em></h2></div></header><div class="craft-tree-tabs" role="tablist" aria-label="Tier 4 crafting trees">'+tabs+'</div>'+panel;
  $("#crafting-tree-content").querySelectorAll("[data-craft-tree-tab]").forEach(button=>button.addEventListener("click",()=>{
   selectedCraftTreeId=button.dataset.craftTreeTab;
   renderCraftingTree();
