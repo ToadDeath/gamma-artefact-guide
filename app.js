@@ -83,6 +83,11 @@ function renderAttributeOptions(){
  const labels=[...new Set(artifacts.flatMap(a=>(a.stats||[]).filter(s=>Number(s.numeric)>0).map(s=>s.label)))].sort((a,b)=>a.localeCompare(b));
  select.innerHTML='<option value="">All attributes</option>'+labels.map(label=>'<option value="'+esc(label)+'">'+esc(label)+'</option>').join("");
  if(labels.includes(selected))select.value=selected;
+ const menu=$("#attribute-menu"),trigger=$("#attribute-trigger");
+ if(menu&&trigger){
+  menu.innerHTML=[...select.options].map(option=>'<button type="button" class="attribute-option'+(option.value===select.value?" active":"")+'" role="option" aria-selected="'+String(option.value===select.value)+'" data-attribute-value="'+esc(option.value)+'">'+esc(option.textContent)+'</button>').join("");
+  trigger.textContent=select.options[select.selectedIndex]?.textContent.toUpperCase()||"ALL ATTRIBUTES";
+ }
 }
 function purposeScores(a){
  const positive=a.stats.filter(s=>Number(s.numeric)>0);
@@ -1023,6 +1028,34 @@ const recipeName=r=>{const a=artifacts.find(x=>x.id===r.id);return a?artifactNam
 function craftingIngredientName(i){const id=i.artifactId||ingredientArtifactId(i.name);const a=id?artifacts.find(x=>x.id===id):null;return a?artifactName(a):i.name;}
 function renderRecipes(){const q=$("#recipe-search").value.toLowerCase();const list=recipes.filter(r=>recipeName(r).toLowerCase().includes(q)||String(r.requiredManual||"").toLowerCase().includes(q)||r.ingredients.some(i=>craftingIngredientName(i).toLowerCase().includes(q)));$("#recipe-list").innerHTML=list.map(r=>'<div class="recipe"><strong>'+esc(recipeName(r))+'</strong>'+outputArtifactIconMarkup(r,true)+'<div class="recipe-tool"><img src="assets/upscaled/itm_artefact_melter.png" alt="" loading="lazy"><span>ARTIFACT MELTER</span></div><small class="recipe-manual">'+esc(r.requiredManual||"No fusion manual required")+'</small><div class="ingredients">'+r.ingredients.map(i=>'<span class="ingredient">'+craftingIconMarkup(i,true)+esc(craftingIngredientName(i))+' '+esc(i.amount)+'</span>').join("")+'</div></div>').join("")||'<div class="empty">NO RECIPES FOUND</div>'}
 $("#artifact-dialog").addEventListener("close",()=>document.body.classList.remove("dialog-open"));
+const attributeFilter=$("#attribute-filter"),attributeTrigger=$("#attribute-trigger"),attributeMenu=$("#attribute-menu"),attributeSelect=$("#attribute");
+attributeTrigger?.addEventListener("click",()=>{
+ const expanded=attributeTrigger.getAttribute("aria-expanded")==="true";
+ attributeTrigger.setAttribute("aria-expanded",String(!expanded));
+ attributeMenu.hidden=expanded;
+ if(!expanded)attributeMenu.querySelector(".attribute-option.active")?.focus();
+});
+attributeMenu?.addEventListener("click",event=>{
+ const option=event.target.closest("[data-attribute-value]");
+ if(!option)return;
+ attributeSelect.value=option.dataset.attributeValue;
+ attributeTrigger.textContent=option.textContent;
+ attributeMenu.querySelectorAll(".attribute-option").forEach(button=>{
+  const selected=button===option;
+  button.classList.toggle("active",selected);
+  button.setAttribute("aria-selected",String(selected));
+ });
+ attributeTrigger.setAttribute("aria-expanded","false");
+ attributeMenu.hidden=true;
+ attributeSelect.dispatchEvent(new Event("change",{bubbles:true}));
+ attributeTrigger.focus();
+});
+attributeMenu?.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){attributeTrigger.setAttribute("aria-expanded","false");attributeMenu.hidden=true;attributeTrigger.focus()}
+});
+document.addEventListener("click",event=>{
+ if(attributeFilter&&!attributeFilter.contains(event.target)){attributeTrigger?.setAttribute("aria-expanded","false");if(attributeMenu)attributeMenu.hidden=true}
+});
 const searchControl=$("#search-control"),searchToggle=$("#search-toggle"),searchInput=$("#search");
 searchToggle?.addEventListener("click",()=>{
  const expanded=searchControl.classList.toggle("search-expanded");
