@@ -1113,7 +1113,8 @@
       },
       "customTier": null,
       "perkTitle": "ARSZI'S BLESSING",
-      "perkDescription": "• Radiation illness grants a stamina boost and slight radiation removal\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• Radiation illness grants a stamina boost and slight radiation removal\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "When radiation sickness is affecting you, Atom converts part of that effect into a stamina boost and slightly reduces radiation. Its benefit is tied to radiation illness rather than being a constant stamina bonus."
     },
     {
       "id": "af_ball",
@@ -1175,7 +1176,8 @@
       },
       "customTier": null,
       "perkTitle": "THE NUTCRACKER",
-      "perkDescription": "• Amplifies player's mighty foot and allows him to kick more mutants, resulting in instant death.\n\n• Each artefact on the belt allows kicking more monsters.\n\n• Has a cooldown of 2 seconds with 1 artefact, increases with more artefacts on belt by 1 second with each artefact.\n\n• Press USE key when near a mutant and in line of sight to perform a kick\n \n Mutant tiers: \n  - 1 artefact: Cats, Dogs, Tushkano, Rats, Zombies.\n  - 2 artefacts: Boars, Flesh, Pseudodogs, Snorks, Lurkers, Fractures.\n  - 3 artefacts: Karliks, Bloodsuckers, Psysuckers, Psy-dogs, Poltergeists.\n  - 4 artefacts: Burers, Controllers.\n  - 5 artefacts: Chimeras, Pseudogiants."
+      "perkDescription": "• Amplifies player's mighty foot and allows him to kick more mutants, resulting in instant death.\n\n• Each artefact on the belt allows kicking more monsters.\n\n• Has a cooldown of 2 seconds with 1 artefact, increases with more artefacts on belt by 1 second with each artefact.\n\n• Press USE key when near a mutant and in line of sight to perform a kick\n \n Mutant tiers: \n  - 1 artefact: Cats, Dogs, Tushkano, Rats, Zombies.\n  - 2 artefacts: Boars, Flesh, Pseudodogs, Snorks, Lurkers, Fractures.\n  - 3 artefacts: Karliks, Bloodsuckers, Psysuckers, Psy-dogs, Poltergeists.\n  - 4 artefacts: Burers, Controllers.\n  - 5 artefacts: Chimeras, Pseudogiants.",
+      "descriptionOverride": "Ball lets you kick nearby mutants to kill them instantly. The number and strength of mutants you can kick depend on how many Ball artefacts you have equipped, and each kick has a cooldown."
     },
     {
       "id": "af_baloon",
@@ -1346,7 +1348,8 @@
       },
       "customTier": null,
       "perkTitle": "ZONE ALCHEMY",
-      "perkDescription": "• Grants the ability to transmutate artefacts\n\n• Artefacts can be upgraded to a better tier (Night Star -> Gravi -> Gold Fish), or \"mutated\" to a different artifact of the same tier (Night Star -> Stone Blood -> Jellyfish)\n\n• Perk/Top-tier artefacts can only be mutated\n\n• Each transmutation will consume one 'Bat' artefact\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Grants the ability to transmutate artefacts\n\n• Artefacts can be upgraded to a better tier (Night Star -> Gravi -> Gold Fish), or \"mutated\" to a different artifact of the same tier (Night Star -> Stone Blood -> Jellyfish)\n\n• Perk/Top-tier artefacts can only be mutated\n\n• Each transmutation will consume one 'Bat' artefact\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Bat is consumed when used to transmute another artefact. It can upgrade some artefacts to a higher tier or mutate an artefact into a different one of the same tier. Top-tier and perk artefacts can only be mutated."
     },
     {
       "id": "af_black",
@@ -1469,7 +1472,8 @@
       },
       "customTier": null,
       "perkTitle": "DODGE THIS",
-      "perkDescription": "• 20% chance to reflect 35% of bullet damage recived back to the attacker\n\n• Reflections nullify damage\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• 20% chance to reflect 35% of bullet damage recived back to the attacker\n\n• Reflections nullify damage\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "Black Angel can reflect incoming bullet damage back at the attacker. Its effect has a chance to trigger, and a successful reflection also prevents that damage from reaching you."
     },
     {
       "id": "af_black_spray",
@@ -1866,7 +1870,8 @@
       },
       "customTier": null,
       "perkTitle": "DISINTEGRATOR",
-      "perkDescription": "• -15% bullet damage received\n\n• Reduced damage is converted to radiation\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• -15% bullet damage received\n\n• Reduced damage is converted to radiation\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "Cell reduces incoming bullet damage by 15%, but converts the prevented damage into radiation exposure. It trades ballistic protection for added radiation risk."
     },
     {
       "id": "af_chelust",
@@ -1928,7 +1933,8 @@
       },
       "customTier": null,
       "perkTitle": "WEIGHT OF DEVOTION",
-      "perkDescription": "• Passive small health and stamina regen\n\n• Members of Sin are granted triple the effect with the addition of psy health regeneration\n\n• Sin companions receive health regen.\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Passive small health and stamina regen\n\n• Members of Sin are granted triple the effect with the addition of psy health regeneration\n\n• Sin companions receive health regen.\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Chain provides passive health and stamina regeneration. Sin members receive a stronger version of the effect, including psy-health regeneration, and Sin companions also benefit."
     },
     {
       "id": "af_cocoon",
@@ -1990,7 +1996,8 @@
       },
       "customTier": null,
       "perkTitle": "STONE SKIN",
-      "perkDescription": "• Passive +15% melee damage protection\n\n• Receiving melee damage grants a stack of 'Stone Skin'\n\n• +15% melee damage protection/-10% movement speed per 'Stone Skin' stack\n\n• Maximum 10 stacks\n\n• At 10 stacks, +75% melee damage reduction but become completely immobilized\n\n• Effect lasts 10 seconds, after which all stacks are removed\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• Passive +15% melee damage protection\n\n• Receiving melee damage grants a stack of 'Stone Skin'\n\n• +15% melee damage protection/-10% movement speed per 'Stone Skin' stack\n\n• Maximum 10 stacks\n\n• At 10 stacks, +75% melee damage reduction but become completely immobilized\n\n• Effect lasts 10 seconds, after which all stacks are removed\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "Cocoon builds melee protection when you are hit by melee attacks. Each stack increases protection but reduces movement speed; reaching the maximum stacks greatly reduces damage while leaving you temporarily immobilized."
     },
     {
       "id": "af_compass",
@@ -2497,7 +2504,8 @@
       },
       "customTier": null,
       "perkTitle": "ULTRA-VIOLENCE",
-      "perkDescription": "• 5% chance that shots will be explosive\n\n• There is a chance that an npc or mutant killed with an explosive shot will also violently explode\n\n• Effect stacks with multiple artefacts (chance of an explosion)\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• 5% chance that shots will be explosive\n\n• There is a chance that an npc or mutant killed with an explosive shot will also violently explode\n\n• Effect stacks with multiple artefacts (chance of an explosion)\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Dragon's Eye gives your shots a chance to become explosive. Enemies killed by an explosive shot may also detonate, and additional copies increase the chance of an explosive shot."
     },
     {
       "id": "af_dummy_battery",
@@ -2893,7 +2901,7 @@
         "luciferNote": "If Lucifer is equipped, its condition affects Heart's healing strength. At 0% condition, Heart restores approximately 34% of its normal healing.",
         "relatedArtifactId": "af_lucifer"
       },
-      "descriptionOverride": "Artefact with a bizarre shape. Within its core, a small structure shaped like a human body is visible. It grants the user an indomitable will to live, allowing survival and recovery from otherwise fatal injuries or blood loss."
+      "descriptionOverride": "Heart improves damage mitigation and restores health when your health falls below 25%. Its health regeneration becomes stronger as your health gets lower."
     },
     {
       "id": "af_electra_flash",
@@ -3266,7 +3274,8 @@
       },
       "customTier": null,
       "perkTitle": "HIGH VOLTAGE",
-      "perkDescription": "• Stepping on an Electra anomaly will recharge batteries and active devices.\n\n• Stepping on an Electra anomaly also allows infinite sprint for a short period of time.\n\n• Having 5 copies allows recharging Exoskeleton batteries.\n\n• Multiple Artefacts Stack?: YES & NO"
+      "perkDescription": "• Stepping on an Electra anomaly will recharge batteries and active devices.\n\n• Stepping on an Electra anomaly also allows infinite sprint for a short period of time.\n\n• Having 5 copies allows recharging Exoskeleton batteries.\n\n• Multiple Artefacts Stack?: YES & NO",
+      "descriptionOverride": "Electron activates when you step into an Electra anomaly, recharging batteries and active devices while granting a short period of unlimited sprint. Five copies are required to recharge exoskeleton batteries."
     },
     {
       "id": "af_empty",
@@ -3679,7 +3688,8 @@
       },
       "customTier": null,
       "perkTitle": "DEAL WITH THE DEVIL",
-      "perkDescription": "• Moving the artefact to the belt will sign the 'Pact with the Zone'\n\n• Highly recommended to save before activation."
+      "perkDescription": "• Moving the artefact to the belt will sign the 'Pact with the Zone'\n\n• Highly recommended to save before activation.",
+      "descriptionOverride": "Putting Knot on your belt activates the Pact with the Zone. This is a significant effect, so save your game before equipping it."
     },
     {
       "id": "af_fireball",
@@ -3858,7 +3868,8 @@
       },
       "customTier": null,
       "perkTitle": "KLEPTOMANIA",
-      "perkDescription": "• Stashes and items give off a dim light\n\n• Stashes emit signal to RF-Receiver\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Stashes and items give off a dim light\n\n• Stashes emit signal to RF-Receiver\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Lamp helps you locate valuables by making stashes and items emit a visible glow. Stashes also transmit a signal that can be detected with an RF receiver."
     },
     {
       "id": "af_fountain",
@@ -3920,7 +3931,8 @@
       },
       "customTier": null,
       "perkTitle": "LETYSHOPS TIME",
-      "perkDescription": "• Receive 4% cashback on each purchase\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Receive 4% cashback on each purchase\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Fountain returns 4% of the money you spend on purchases. The cashback effect can stack with additional copies."
     },
     {
       "id": "af_full_empty",
@@ -4270,7 +4282,8 @@
       },
       "customTier": null,
       "perkTitle": "CHARGER",
-      "perkDescription": "• Restores batteries while sprinting\n\n• Will not restore dead batteries or devices with no batteries\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• Restores batteries while sprinting\n\n• Will not restore dead batteries or devices with no batteries\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "Generator restores battery charge while you sprint. It cannot revive a completely depleted battery or power a device that has no battery."
     },
     {
       "id": "af_gimlet",
@@ -4629,7 +4642,8 @@
       },
       "customTier": null,
       "perkTitle": "NECESSARY GLUTTONY",
-      "perkDescription": "• Provides health bonus on food consumption based on calories\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Provides health bonus on food consumption based on calories\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Grapes grants a health bonus when you eat food. The size of the bonus is based on the food's calorie content."
     },
     {
       "id": "af_gravi",
@@ -4995,7 +5009,8 @@
       },
       "customTier": null,
       "perkTitle": "CALORIC COAGULATION",
-      "perkDescription": "• Drains hunger to cure bleeding\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• Drains hunger to cure bleeding\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "Sourpuss speeds up bleeding recovery by consuming your hunger. It can help stop bleeding, but you will need more food to replace the energy it uses."
     },
     {
       "id": "af_kogot",
@@ -5067,7 +5082,8 @@
       },
       "customTier": null,
       "perkTitle": "BERZERK",
-      "perkDescription": "• +6% BR Class damage mitigation\n\n• Passive +10% melee damage\n\n• Passive +10% melee damage\n\n• 3.5% of melee damage is converted to health\n\n• Upon killing certain mutants, there is a chance that raw meat will spawn in the vicinity\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• +6% BR Class damage mitigation\n\n• Passive +10% melee damage\n\n• Passive +10% melee damage\n\n• 3.5% of melee damage is converted to health\n\n• Upon killing certain mutants, there is a chance that raw meat will spawn in the vicinity\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Claw improves melee combat with damage mitigation, increased melee damage, and partial health recovery from the damage you deal. It can also cause raw meat to appear after you kill certain mutants."
     },
     {
       "id": "af_lighthouse",
@@ -5129,7 +5145,8 @@
       },
       "customTier": null,
       "perkTitle": "THE UNORTHODOX WAY OF TRAVELLING",
-      "perkDescription": "• Killing anyone will teleport you to the location of their death\n\n• Dangerous if used on airborne targets\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Killing anyone will teleport you to the location of their death\n\n• Dangerous if used on airborne targets\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Beacon teleports you to the location where a target dies when you kill it. Be careful when killing airborne targets, as the teleport can put you in a dangerous position."
     },
     {
       "id": "af_lobster_eyes",
@@ -5300,7 +5317,8 @@
       },
       "customTier": null,
       "perkTitle": "THE UNLUCKY CHARM",
-      "perkDescription": "• 35% chance that incoming bullet damage will be fully redirected to your companion\n\n• May make some companions suspicious...\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• 35% chance that incoming bullet damage will be fully redirected to your companion\n\n• May make some companions suspicious...\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "Medal has a chance to redirect incoming bullet damage to a nearby companion instead of you. The effect can protect you, but it puts your companion at risk."
     },
     {
       "id": "af_medusa",
@@ -5556,7 +5574,8 @@
       },
       "customTier": null,
       "perkTitle": "CULINARY HYPERVERSITY",
-      "perkDescription": "• Convert energy of raw mutant meat into special abilities\n\n• Lasts for 1 minute. Eating different mutant meat will override current effect and restart buff timer\n\n Table of effects:\n  - Flesh meat: 1%/sec health regen, 33% bullet damage penalty\n  - Boar meat: 25% melee damage reduction\n  - Dog meat: slight bleeding recovery, 1%/sec psy regen\n  - Pseudodog: 2%/sec psy regen, 25% psy damage reduction\n  - Bloodsucker: become invisible until a hostile action is performed, moderate bleeding recovery\n  - Psysucker: become invisible until performing a hostile action, 5%/sec psy regen\n  - Snork: 50% radiation damage reduction, 5%/sec stamina regen, 5msv/sec radiation cure, large hunger decrease\n  - Chimera: 2%/sec health regen, 10%/sec stamina regen, 33% radiation damage reduction\n  - Lurker: 33% chem/fire/electric anomaly damage reduction\n  - Tushkano: 20% speed increase, 20% melee damage penalty\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Convert energy of raw mutant meat into special abilities\n\n• Lasts for 1 minute. Eating different mutant meat will override current effect and restart buff timer\n\n Table of effects:\n  - Flesh meat: 1%/sec health regen, 33% bullet damage penalty\n  - Boar meat: 25% melee damage reduction\n  - Dog meat: slight bleeding recovery, 1%/sec psy regen\n  - Pseudodog: 2%/sec psy regen, 25% psy damage reduction\n  - Bloodsucker: become invisible until a hostile action is performed, moderate bleeding recovery\n  - Psysucker: become invisible until performing a hostile action, 5%/sec psy regen\n  - Snork: 50% radiation damage reduction, 5%/sec stamina regen, 5msv/sec radiation cure, large hunger decrease\n  - Chimera: 2%/sec health regen, 10%/sec stamina regen, 33% radiation damage reduction\n  - Lurker: 33% chem/fire/electric anomaly damage reduction\n  - Tushkano: 20% speed increase, 20% melee damage penalty\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Moss gives you a temporary ability based on the type of raw mutant meat you eat. The effect lasts one minute; eating a different type of meat replaces the current effect and restarts the timer."
     },
     {
       "id": "af_monolith",
@@ -5987,7 +6006,8 @@
       },
       "customTier": null,
       "perkTitle": "NIGHT OWL",
-      "perkDescription": "• Bleeding recovery and movement speed increase from dusk till dawn\n\n• Decreases sleepiness at night but increases sleepiness during the day\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Bleeding recovery and movement speed increase from dusk till dawn\n\n• Decreases sleepiness at night but increases sleepiness during the day\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Moon improves movement speed and bleeding recovery from dusk until dawn. It also reduces sleepiness at night, but makes you sleepier during the day."
     },
     {
       "id": "af_pin",
@@ -6158,7 +6178,8 @@
       },
       "customTier": null,
       "perkTitle": "MINOR LACERATIONS",
-      "perkDescription": "• Your weapon loses 50% damage output but gains the ability to cause bleeding damage.\n\n• Bleeding damage is proportional to weapon damage.\n\n• Increases the chance for enemies to surrender.\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Your weapon loses 50% damage output but gains the ability to cause bleeding damage.\n\n• Bleeding damage is proportional to weapon damage.\n\n• Increases the chance for enemies to surrender.\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Thistle makes your weapons inflict bleeding damage and increases the chance that enemies will surrender, but reduces your weapon damage output by 50%."
     },
     {
       "id": "af_ring",
@@ -6323,7 +6344,8 @@
       },
       "customTier": null,
       "perkTitle": "LETHAL TEMPO",
-      "perkDescription": "• Killing stalkers or mutants infuses you with great power for 5 seconds.\n\n• +25% Damage received.\n  ---  1 COPY: Increased movement speed.\n  ---  2 COPIES: Health regeneration.\n  ---  3 COPIES: Slightly recovers a random body part.\n  ---  4 COPIES: Slightly recovers a random body part.\n  ---  5 COPIES: +25% damage received debuff removed.\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES"
+      "perkDescription": "• Killing stalkers or mutants infuses you with great power for 5 seconds.\n\n• +25% Damage received.\n  ---  1 COPY: Increased movement speed.\n  ---  2 COPIES: Health regeneration.\n  ---  3 COPIES: Slightly recovers a random body part.\n  ---  4 COPIES: Slightly recovers a random body part.\n  ---  5 COPIES: +25% damage received debuff removed.\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "descriptionOverride": "Sandstone grants a temporary combat effect when you kill a stalker or mutant. The effect lasts five seconds, and the benefits improve as you equip more copies, eventually removing the damage-taken penalty."
     },
     {
       "id": "af_serofim",
@@ -6385,7 +6407,8 @@
       },
       "customTier": null,
       "perkTitle": "RAIN OF REVIVAL",
-      "perkDescription": "• Upon receiving a fatal blow, the artefact is destroyed and the player is revived\n\n• 50% of health is restored, all debuffs are removed and 5 seconds of damage immunity are granted upon revival\n\n• Upon revival, the current weapon is dropped and vision is negatively effected\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Upon receiving a fatal blow, the artefact is destroyed and the player is revived\n\n• 50% of health is restored, all debuffs are removed and 5 seconds of damage immunity are granted upon revival\n\n• Upon revival, the current weapon is dropped and vision is negatively effected\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Seraphim is consumed to revive you when you would otherwise die. Revival restores 50% health, removes debuffs, and grants five seconds of damage immunity, but drops your current weapon and temporarily impairs your vision."
     },
     {
       "id": "af_signet",
@@ -6447,7 +6470,8 @@
       },
       "customTier": null,
       "perkTitle": "LIGHT OF TRANQUILITY",
-      "perkDescription": "• Restores health and psy health while near campfires\n\n• Amplifies psy recovery artefacts while near campfires\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Restores health and psy health while near campfires\n\n• Amplifies psy recovery artefacts while near campfires\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Signet restores health and psy health while you are near a campfire. It also strengthens the effects of psy-recovery artefacts in that area."
     },
     {
       "id": "af_skull_miser",
@@ -6509,7 +6533,8 @@
       },
       "customTier": null,
       "perkTitle": "CRACK THE JACKPOT",
-      "perkDescription": "• Upon a lethal headshot, extra money is dropped\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Upon a lethal headshot, extra money is dropped\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Miser's Skull can make extra money drop when you kill a person with a lethal headshot."
     },
     {
       "id": "af_soul",
@@ -6656,7 +6681,8 @@
       },
       "customTier": null,
       "perkTitle": "CRITICAL ASCENSI0N",
-      "perkDescription": "• Passive +10% critical hit damage bonus\n\n• Consecutive hits grant stacks of 'Critical Ascensi0n'\n\n• Each stack of 'Critical Ascensi0n' grants +5% damage to next shot\n\n• Missing a shot removes all stacks and gives psy damage proportional to the amount of stacks removed\n\n• Bonus can be stacked infinitely as long as you don't miss\n\n• Unequipping all 'Spike' artefacts will remove stacks without penalty\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Passive +10% critical hit damage bonus\n\n• Consecutive hits grant stacks of 'Critical Ascensi0n'\n\n• Each stack of 'Critical Ascensi0n' grants +5% damage to next shot\n\n• Missing a shot removes all stacks and gives psy damage proportional to the amount of stacks removed\n\n• Bonus can be stacked infinitely as long as you don't miss\n\n• Unequipping all 'Spike' artefacts will remove stacks without penalty\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Spike increases critical-hit damage and builds a damage bonus with consecutive hits. Missing a shot removes the accumulated stacks and inflicts psy damage based on how many stacks you lost."
     },
     {
       "id": "af_sponge",
@@ -6819,7 +6845,8 @@
       },
       "customTier": null,
       "perkTitle": "PHANTOM PACIFIST",
-      "perkDescription": "• Makes you completely invisible\n\n• 1.5 minute total duration\n\n• During invisibility you may not draw a weapon, talk or 'interact'\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Makes you completely invisible\n\n• 1.5 minute total duration\n\n• During invisibility you may not draw a weapon, talk or 'interact'\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Phantom Star makes you completely invisible for up to 1.5 minutes. While invisible, you cannot draw a weapon, speak, or interact with the world."
     },
     {
       "id": "af_sun",
@@ -6881,7 +6908,8 @@
       },
       "customTier": null,
       "perkTitle": "SOLAR POWERED",
-      "perkDescription": "• Grants stat modifiers depending on the current weather:\n  --- Clear: health and stamina boost\n  --- Partly Clear: small stamina boost\n  --- Other: stamina penalty\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Grants stat modifiers depending on the current weather:\n  --- Clear: health and stamina boost\n  --- Partly Clear: small stamina boost\n  --- Other: stamina penalty\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Sun changes your stats according to the weather. Clear weather provides health and stamina benefits, partly clear weather provides a smaller stamina benefit, and other conditions cause a stamina penalty."
     },
     {
       "id": "af_tapeworm",
@@ -6943,7 +6971,8 @@
       },
       "customTier": null,
       "perkTitle": "STUNNER",
-      "perkDescription": "• Chance to stun mutant if within 2 meters\n\n• Getting hit by a melee attack will stun the attacker for 3 seconds\n\n• While stunned, the enemy is unable to attack\n\n• Self harm (i.e. fall damage) will result in artefact discharge\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO"
+      "perkDescription": "• Chance to stun mutant if within 2 meters\n\n• Getting hit by a melee attack will stun the attacker for 3 seconds\n\n• While stunned, the enemy is unable to attack\n\n• Self harm (i.e. fall damage) will result in artefact discharge\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "descriptionOverride": "Tapeworm can stun nearby mutants and stuns an enemy for three seconds when they hit you with a melee attack. Taking damage from yourself, such as fall damage, can discharge the artefact."
     },
     {
       "id": "af_tlf_lost_soul",
@@ -7358,7 +7387,8 @@
       },
       "customTier": null,
       "perkTitle": "INSANITY",
-      "perkDescription": "• Passive strong psy resistance\n\n• Drains psy health to restore health\n\n• When health is full, restores psy health\n\n• There is a chance you will become possessed and perform an uncontrollable action\n\n• The lower your psy health, the higher the chance and severity of the action\n\n• Multiple Artefacts Stack?: NO"
+      "perkDescription": "• Passive strong psy resistance\n\n• Drains psy health to restore health\n\n• When health is full, restores psy health\n\n• There is a chance you will become possessed and perform an uncontrollable action\n\n• The lower your psy health, the higher the chance and severity of the action\n\n• Multiple Artefacts Stack?: NO",
+      "descriptionOverride": "Scar provides strong psy resistance and converts psy health into health when you are injured. Once your health is full, it restores psy health instead; low psy health increases the chance and severity of an uncontrollable possession effect."
     },
     {
       "id": "af_lucifer",
@@ -7418,7 +7448,8 @@
       },
       "customTier": null,
       "perkTitle": "The Lucifer Effect",
-      "perkDescription": "• 100% - 51% CONDITION:\n  - Damage Reduction: 15%\n  - Speed Increase: 35%\n  - Health Regen: 1%/sec\n  - Psy Regen: 3%/sec\n  - Carry Weight: +50kg\n\n• 50% - 40% CONDITION:\n  -  NO Positive Buffs\n  -  Stamina Loss\n\n• 39% - 0% CONDITION:\n  -  NO Positive Buffs\n  -  Health & Stamina Loss\n \n\n• Sacrifice Artefacts\n  - Tier 1 Artefact: 3%-5%\n  - Tier 2 Artefact: 6%-9%\n  - Tier 3 Artefact: 10%13%\n  - Knot Artefact: 20%-30%\n  - Death Lamp Artefact: Overcharges artefact to +100%\n  - Seraphim Artefact: Cannot be sacrificed\n \n\n• NOTE: Lucifer will work from the backpack\n \n LUCIFER CANNOT BE DISPOSED OF BY ANY MEANS"
+      "perkDescription": "PERK: THE LUCIFER EFFECT\n\nCONDITION 100%-51%\n• 15% damage reduction\n• 35% movement speed increase\n• 1% health regeneration per second\n• 3% psy regeneration per second\n• +50 kg carry weight\n\nCONDITION 50%-40%\n• No positive bonuses\n• Stamina drains\n\nCONDITION 39%-0%\n• No positive bonuses\n• Health and stamina drain\n\nSACRIFICE VALUES\n• Tier 1 artefact: 3%-5%\n• Tier 2 artefact: 6%-9%\n• Tier 3 artefact: 10%-13%\n• Knot: 20%-30%\n• Death Lamp: overcharges Lucifer to +100%\n• Seraphim cannot be sacrificed\n\nLucifer works from your backpack and cannot be disposed of.",
+      "descriptionOverride": "Lucifer trades its condition for powerful temporary bonuses. Keep its condition above 50% to receive damage reduction, movement speed, health regeneration, psy regeneration, and extra carry weight; below that, the positive bonuses disappear and penalties begin. You maintain its condition by sacrificing other artefacts, and Lucifer cannot be disposed of."
     }
   ],
   "customTiers": {
