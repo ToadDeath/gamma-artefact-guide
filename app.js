@@ -995,7 +995,7 @@ function uniqueTagMarkup(a){
 function tier0PropertiesMarkup(a){
  if(a.tier!==0||!a.tier0Properties)return "";
  const properties=[
-  ["Stacks",a.tier0Properties.stacks],
+  ["Stackable",a.tier0Properties.stacks],
   ["Diminishing Returns",a.tier0Properties.diminishingReturns]
  ];
  const note=a.tier0Properties.stackingNote?'<p class="tier0-property-note"><b>STACKING DETAIL</b>'+esc(a.tier0Properties.stackingNote)+'</p>':"";
