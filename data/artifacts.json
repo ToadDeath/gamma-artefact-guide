@@ -1182,11 +1182,12 @@
       "customTier": null,
       "perkTitle": "THE NUTCRACKER",
       "perkDescription": "• Amplifies player's mighty foot and allows him to kick more mutants, resulting in instant death.\n\n• Each artefact on the belt allows kicking more monsters.\n\n• Has a cooldown of 2 seconds with 1 artefact, increases with more artefacts on belt by 1 second with each artefact.\n\n• Press USE key when near a mutant and in line of sight to perform a kick\n \n Mutant tiers: \n  - 1 artefact: Cats, Dogs, Tushkano, Rats, Zombies.\n  - 2 artefacts: Boars, Flesh, Pseudodogs, Snorks, Lurkers, Fractures.\n  - 3 artefacts: Karliks, Bloodsuckers, Psysuckers, Psy-dogs, Poltergeists.\n  - 4 artefacts: Burers, Controllers.\n  - 5 artefacts: Chimeras, Pseudogiants.",
-      "descriptionOverride": "Ball lets you kick nearby mutants to kill them instantly. The number and strength of mutants you can kick depend on how many Ball artefacts you have equipped, and each kick has a cooldown.",
+      "descriptionOverride": "Ball lets you kick nearby mutants to kill them instantly. Each kick has a cooldown.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
-        "degrades": true
+        "degrades": true,
+        "stackingNote": "Additional copies increase the number and strength of mutants you can kick."
       }
     },
     {
@@ -2540,11 +2541,12 @@
       "customTier": null,
       "perkTitle": "ULTRA-VIOLENCE",
       "perkDescription": "• 5% chance that shots will be explosive\n\n• There is a chance that an npc or mutant killed with an explosive shot will also violently explode\n\n• Effect stacks with multiple artefacts (chance of an explosion)\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
-      "descriptionOverride": "Dragon's Eye gives your shots a chance to become explosive. Enemies killed by an explosive shot may also detonate, and additional copies increase the chance of an explosive shot.",
+      "descriptionOverride": "Dragon's Eye gives your shots a chance to become explosive. Enemies killed by an explosive shot may also detonate.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
-        "degrades": true
+        "degrades": true,
+        "stackingNote": "Additional copies increase the chance of an explosive shot."
       }
     },
     {
@@ -3320,11 +3322,12 @@
       "customTier": null,
       "perkTitle": "HIGH VOLTAGE",
       "perkDescription": "• Stepping on an Electra anomaly will recharge batteries and active devices.\n\n• Stepping on an Electra anomaly also allows infinite sprint for a short period of time.\n\n• Having 5 copies allows recharging Exoskeleton batteries.\n\n• Multiple Artefacts Stack?: YES & NO",
-      "descriptionOverride": "Electron activates when you step into an Electra anomaly, recharging batteries and active devices while granting a short period of unlimited sprint. Five copies are required to recharge exoskeleton batteries.",
+      "descriptionOverride": "Electron activates when you step into an Electra anomaly, recharging batteries and active devices while granting a short period of unlimited sprint.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
-        "degrades": true
+        "degrades": true,
+        "stackingNote": "Five copies are required to recharge exoskeleton batteries."
       }
     },
     {
@@ -3992,11 +3995,12 @@
       "customTier": null,
       "perkTitle": "LETYSHOPS TIME",
       "perkDescription": "• Receive 4% cashback on each purchase\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
-      "descriptionOverride": "Fountain returns 4% of the money you spend on purchases. The cashback effect can stack with additional copies.",
+      "descriptionOverride": "Fountain returns 4% of the money you spend on purchases.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
-        "degrades": true
+        "degrades": true,
+        "stackingNote": "Additional copies increase the cashback effect."
       }
     },
     {
@@ -6455,11 +6459,12 @@
       "customTier": null,
       "perkTitle": "LETHAL TEMPO",
       "perkDescription": "• Killing stalkers or mutants infuses you with great power for 5 seconds.\n\n• +25% Damage received.\n  ---  1 COPY: Increased movement speed.\n  ---  2 COPIES: Health regeneration.\n  ---  3 COPIES: Slightly recovers a random body part.\n  ---  4 COPIES: Slightly recovers a random body part.\n  ---  5 COPIES: +25% damage received debuff removed.\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
-      "descriptionOverride": "Sandstone grants a temporary combat effect when you kill a stalker or mutant. The effect lasts five seconds, and the benefits improve as you equip more copies, eventually removing the damage-taken penalty.",
+      "descriptionOverride": "Sandstone grants a temporary combat effect when you kill a stalker or mutant. The effect lasts five seconds.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": true,
-        "degrades": true
+        "degrades": true,
+        "stackingNote": "Additional copies strengthen the effect and can remove its damage-taken penalty."
       }
     },
     {
