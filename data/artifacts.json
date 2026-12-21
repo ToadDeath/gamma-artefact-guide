@@ -1348,7 +1348,7 @@
       },
       "customTier": null,
       "perkTitle": "ZONE ALCHEMY",
-      "perkDescription": "• Grants the ability to transmutate artefacts\n\n• Artefacts can be upgraded to a better tier (Night Star -> Gravi -> Gold Fish), or \"mutated\" to a different artifact of the same tier (Night Star -> Stone Blood -> Jellyfish)\n\n• Perk/Top-tier artefacts can only be mutated\n\n• Each transmutation will consume one 'Bat' artefact\n\n• Multiple Artefacts Stack?: NO",
+      "perkDescription": "• Grants the ability to transmutate artefacts\n\n• Artefacts can be upgraded to a better tier (Night Star -> Gravi -> Gold Fish), or \"mutated\" to a different artefact of the same tier (Night Star -> Stone Blood -> Jellyfish)\n\n• Perk/Top-tier artefacts can only be mutated\n\n• Each transmutation will consume one 'Bat' artefact\n\n• Multiple Artefacts Stack?: NO",
       "descriptionOverride": "Bat is consumed when used to transmute another artefact. It can upgrade some artefacts to a higher tier or mutate an artefact into a different one of the same tier. Top-tier and perk artefacts can only be mutated."
     },
     {
