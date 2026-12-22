@@ -937,7 +937,8 @@ function statGroupMarkup(a){
  const positives=stats.filter(s=>Number(s.numeric)>0).sort((x,y)=>Math.abs(Number(y.numeric))-Math.abs(Number(x.numeric)));
  const negatives=stats.filter(s=>Number(s.numeric)<0).sort((x,y)=>Math.abs(Number(y.numeric))-Math.abs(Number(x.numeric)));
  const lines=list=>list.map(s=>'<div class="stat-line"><span class="name">'+esc(s.label)+'</span><strong class="value '+(s.numeric<0?"neg":"")+'">'+(s.numeric>0?"+":"")+fmtStat(s.numeric,s.label)+esc(s.unit)+'</strong></div>').join("");
- return (positives.length?'<div class="profile-section"><div class="stat-list positive-list">'+lines(positives)+'</div></div>':"")+(negatives.length?'<div class="profile-section"><div class="stat-list negative-list">'+lines(negatives)+'</div></div>':"");
+ if(!positives.length&&!negatives.length)return "";
+ return '<div class="profile-section profile-traits">'+(positives.length?'<div class="stat-list positive-list">'+lines(positives)+'</div>':"")+(positives.length&&negatives.length?'<span class="trait-gap profile-trait-gap" aria-hidden="true"></span>':"")+(negatives.length?'<div class="stat-list negative-list">'+lines(negatives)+'</div>':"")+'</div>';
 }
 function craftArtifactLinkMarkup(artifact,content){
  return '<button type="button" class="craft-artifact-link" data-craft-artifact="'+esc(artifact.id)+'">'+content+'</button>';
