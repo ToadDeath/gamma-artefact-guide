@@ -54,7 +54,7 @@ function artifactDesc(a){return a.descriptionOverride||t(a.descriptionKey).repla
 function perksText(a){
  const text=a.perkDescription||t(a.perkKey);
  if(a.tier!==0)return text;
- return text.split(/\\r?\\n/).filter(line=>!/^[\\s•·-]*(?:Multiple Artefacts Stack\\??|Diminishing Returns\\??)\\s*:/i.test(line)).join("\\n").replace(/\\n{3,}/g,"\\n\\n").trim();
+ return text.split(/\r?\n/).filter(line=>!/^[\s•·-]*(?:Multiple Artefacts Stack\??|Diminishing Returns\??)\s*:/i.test(line)).join("\n").replace(/\n{3,}/g,"\n\n").trim();
 }
 function matches(a,q){const all=[artifactName(a),a.id,artifactDesc(a),perksText(a),...a.stats.map(s=>s.label+" "+s.value)].join(" ").toLowerCase();return !q||all.includes(q)}
 function buildStatMaxima(){
