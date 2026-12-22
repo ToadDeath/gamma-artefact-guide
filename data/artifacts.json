@@ -1181,14 +1181,51 @@
       },
       "customTier": null,
       "perkTitle": "THE NUTCRACKER",
-      "perkDescription": "• Amplifies player's mighty foot and allows him to kick more mutants, resulting in instant death.\n\n• Each artefact on the belt allows kicking more monsters.\n\n• Has a cooldown of 2 seconds with 1 artefact, increases with more artefacts on belt by 1 second with each artefact.\n\n• Press USE key when near a mutant and in line of sight to perform a kick\n \n Mutant tiers: \n  - 1 artefact: Cats, Dogs, Tushkano, Rats, Zombies.\n  - 2 artefacts: Boars, Flesh, Pseudodogs, Snorks, Lurkers, Fractures.\n  - 3 artefacts: Karliks, Bloodsuckers, Psysuckers, Psy-dogs, Poltergeists.\n  - 4 artefacts: Burers, Controllers.\n  - 5 artefacts: Chimeras, Pseudogiants.",
+      "perkDescription": "Ball lets you kick nearby mutants to kill them instantly. The number of copies on your belt determines which mutants you can kill and how long the kick cooldown lasts.",
       "descriptionOverride": "Ball lets you kick nearby mutants to kill them instantly. Each kick has a cooldown.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
         "degrades": true,
         "stackingNote": "Additional copies increase the number and strength of mutants you can kick."
-      }
+      },
+      "perkTables": [
+        {
+          "heading": "KICK TARGETS AND COOLDOWN",
+          "columns": [
+            "BALLS EQUIPPED",
+            "MUTANTS YOU CAN KICK",
+            "COOLDOWN"
+          ],
+          "rows": [
+            [
+              "1",
+              "Cats, dogs, Tushkano, rats, zombies",
+              "2 seconds"
+            ],
+            [
+              "2",
+              "Boars, Flesh, Pseudodogs, Snorks, Lurkers, Fractures",
+              "3 seconds"
+            ],
+            [
+              "3",
+              "Karliks, Bloodsuckers, Psysuckers, Psy-dogs, Poltergeists",
+              "4 seconds"
+            ],
+            [
+              "4",
+              "Bur ers, Controllers",
+              "5 seconds"
+            ],
+            [
+              "5",
+              "Chimeras, Pseudogiants",
+              "6 seconds"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "af_baloon",
@@ -2027,13 +2064,40 @@
       },
       "customTier": null,
       "perkTitle": "STONE SKIN",
-      "perkDescription": "• Passive +15% melee damage protection\n\n• Receiving melee damage grants a stack of 'Stone Skin'\n\n• +15% melee damage protection/-10% movement speed per 'Stone Skin' stack\n\n• Maximum 10 stacks\n\n• At 10 stacks, +75% melee damage reduction but become completely immobilized\n\n• Effect lasts 10 seconds, after which all stacks are removed\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "perkDescription": "Cocoon builds melee protection when you are hit by melee attacks. Each Stone Skin stack increases protection but slows movement; reaching the maximum leaves you temporarily immobilized.",
       "descriptionOverride": "Cocoon builds melee protection when you are hit by melee attacks. Each stack increases protection but reduces movement speed; reaching the maximum stacks greatly reduces damage while leaving you temporarily immobilized.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": true,
         "degrades": true
-      }
+      },
+      "perkTables": [
+        {
+          "heading": "STONE SKIN MECHANICS",
+          "columns": [
+            "TRIGGER / STAGE",
+            "EFFECT"
+          ],
+          "rows": [
+            [
+              "Passive",
+              "+15% melee damage protection"
+            ],
+            [
+              "Each stack gained",
+              "+15% melee damage protection and -10% movement speed"
+            ],
+            [
+              "10 stacks",
+              "Up to 75% melee damage reduction; you become completely immobilized"
+            ],
+            [
+              "Duration",
+              "Stacks last 10 seconds, then all stacks are removed"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "af_compass",
@@ -2906,9 +2970,9 @@
       },
       "customTier": null,
       "perkTitle": "WILL TO LIVE",
-      "perkDescription": "+6% BR Class damage mitigation. Grants emergency health regeneration when your health falls below the activation threshold. Healing increases as your health drops farther below that threshold.",
+      "perkDescription": "+6% BR-class damage mitigation. Health regeneration activates below the low-health threshold and grows stronger as your health falls.",
       "perkDetails": {
-        "heading": "HEALTH REGENERATION",
+        "heading": "LOW-HEALTH REGENERATION",
         "thresholds": [
           {
             "count": 1,
@@ -2931,19 +2995,11 @@
             "threshold": "37%"
           }
         ],
-        "stacking": {
-          "label": "Multiple Hearts stack",
-          "value": "Yes"
-        },
-        "diminishingReturns": {
-          "label": "Diminishing returns",
-          "value": "No"
-        },
-        "healingNote": "Heal per tick is proportional to how far your health is below the low-health threshold and scales with the number of Heart artefacts equipped.",
-        "luciferNote": "If Lucifer is equipped, its condition affects Heart's healing strength. At 0% condition, Heart restores approximately 34% of its normal healing.",
+        "healingNote": "Once active, healing per tick scales with how far your health has fallen below the threshold. Equipping more Hearts raises the activation threshold.",
+        "luciferNote": "Lucifer's condition affects Heart's healing strength. At 0% condition, Heart restores approximately 34% of its normal healing.",
         "relatedArtifactId": "af_lucifer"
       },
-      "descriptionOverride": "Heart improves damage mitigation and restores health when your health falls below 25%. Its health regeneration becomes stronger as your health gets lower.",
+      "descriptionOverride": "A strange artefact with a small human-shaped structure visible inside its core. It is said to grant an indomitable will to live, helping its bearer survive otherwise fatal injuries and blood loss.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
@@ -3321,14 +3377,33 @@
       },
       "customTier": null,
       "perkTitle": "HIGH VOLTAGE",
-      "perkDescription": "• Stepping on an Electra anomaly will recharge batteries and active devices.\n\n• Stepping on an Electra anomaly also allows infinite sprint for a short period of time.\n\n• Having 5 copies allows recharging Exoskeleton batteries.\n\n• Multiple Artefacts Stack?: YES & NO",
+      "perkDescription": "Electron activates when you step into an Electra anomaly, recharging batteries and active devices while granting a short period of unlimited sprint.",
       "descriptionOverride": "Electron activates when you step into an Electra anomaly, recharging batteries and active devices while granting a short period of unlimited sprint.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
         "degrades": true,
         "stackingNote": "Five copies are required to recharge exoskeleton batteries."
-      }
+      },
+      "perkTables": [
+        {
+          "heading": "ELECTRA ANOMALY EFFECTS",
+          "columns": [
+            "CONDITION",
+            "EFFECT"
+          ],
+          "rows": [
+            [
+              "Step into an Electra anomaly",
+              "Recharges batteries and active devices; grants unlimited sprint for a short time"
+            ],
+            [
+              "5 Electron artefacts equipped",
+              "Also recharges Exoskeleton batteries"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "af_empty",
@@ -5673,13 +5748,64 @@
       },
       "customTier": null,
       "perkTitle": "CULINARY HYPERVERSITY",
-      "perkDescription": "• Convert energy of raw mutant meat into special abilities\n\n• Lasts for 1 minute. Eating different mutant meat will override current effect and restart buff timer\n\n Table of effects:\n  - Flesh meat: 1%/sec health regen, 33% bullet damage penalty\n  - Boar meat: 25% melee damage reduction\n  - Dog meat: slight bleeding recovery, 1%/sec psy regen\n  - Pseudodog: 2%/sec psy regen, 25% psy damage reduction\n  - Bloodsucker: become invisible until a hostile action is performed, moderate bleeding recovery\n  - Psysucker: become invisible until performing a hostile action, 5%/sec psy regen\n  - Snork: 50% radiation damage reduction, 5%/sec stamina regen, 5msv/sec radiation cure, large hunger decrease\n  - Chimera: 2%/sec health regen, 10%/sec stamina regen, 33% radiation damage reduction\n  - Lurker: 33% chem/fire/electric anomaly damage reduction\n  - Tushkano: 20% speed increase, 20% melee damage penalty\n\n• Multiple Artefacts Stack?: NO",
+      "perkDescription": "Moss grants a temporary ability based on the type of raw mutant meat you eat. The effect lasts one minute; eating a different meat replaces the current effect and restarts the timer.",
       "descriptionOverride": "Moss gives you a temporary ability based on the type of raw mutant meat you eat. The effect lasts one minute; eating a different type of meat replaces the current effect and restarts the timer.",
       "tier0Properties": {
         "stacks": false,
         "diminishingReturns": false,
         "degrades": true
-      }
+      },
+      "perkTables": [
+        {
+          "heading": "MEAT EFFECTS",
+          "columns": [
+            "RAW MEAT",
+            "EFFECT"
+          ],
+          "rows": [
+            [
+              "Flesh",
+              "1% health regeneration per second; -33% bullet damage"
+            ],
+            [
+              "Boar",
+              "25% melee damage reduction"
+            ],
+            [
+              "Dog",
+              "Slight bleeding recovery; 1% psy regeneration per second"
+            ],
+            [
+              "Pseudodog",
+              "2% psy regeneration per second; 25% psy damage reduction"
+            ],
+            [
+              "Bloodsucker",
+              "Invisibility until you perform a hostile action; moderate bleeding recovery"
+            ],
+            [
+              "Psysucker",
+              "Invisibility until you perform a hostile action; 5% psy regeneration per second"
+            ],
+            [
+              "Snork",
+              "50% radiation damage reduction; 5% stamina regeneration per second; cures 5 mSv radiation per second; greatly increases hunger"
+            ],
+            [
+              "Chimera",
+              "2% health regeneration per second; 10% stamina regeneration per second; 33% radiation damage reduction"
+            ],
+            [
+              "Lurker",
+              "33% chemical, fire, and electrical anomaly damage reduction"
+            ],
+            [
+              "Tushkano",
+              "20% movement speed; -20% melee damage"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "af_monolith",
@@ -6458,14 +6584,45 @@
       },
       "customTier": null,
       "perkTitle": "LETHAL TEMPO",
-      "perkDescription": "• Killing stalkers or mutants infuses you with great power for 5 seconds.\n\n• +25% Damage received.\n  ---  1 COPY: Increased movement speed.\n  ---  2 COPIES: Health regeneration.\n  ---  3 COPIES: Slightly recovers a random body part.\n  ---  4 COPIES: Slightly recovers a random body part.\n  ---  5 COPIES: +25% damage received debuff removed.\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: YES",
+      "perkDescription": "Killing a stalker or mutant grants a five-second combat buff. The effects build with the number of Sandstone copies equipped, but the buff initially increases damage received by 25%.",
       "descriptionOverride": "Sandstone grants a temporary combat effect when you kill a stalker or mutant. The effect lasts five seconds.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": true,
         "degrades": true,
         "stackingNote": "Additional copies strengthen the effect and can remove its damage-taken penalty."
-      }
+      },
+      "perkTables": [
+        {
+          "heading": "EFFECTS BY COPIES EQUIPPED",
+          "columns": [
+            "SANDSTONES",
+            "ADDITIONAL EFFECT"
+          ],
+          "rows": [
+            [
+              "1",
+              "Increased movement speed"
+            ],
+            [
+              "2",
+              "Health regeneration"
+            ],
+            [
+              "3",
+              "Slightly restores a random body part"
+            ],
+            [
+              "4",
+              "Slightly restores another random body part"
+            ],
+            [
+              "5",
+              "Removes the +25% damage-received penalty"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "af_serofim",
@@ -7053,13 +7210,36 @@
       },
       "customTier": null,
       "perkTitle": "SOLAR POWERED",
-      "perkDescription": "• Grants stat modifiers depending on the current weather:\n  --- Clear: health and stamina boost\n  --- Partly Clear: small stamina boost\n  --- Other: stamina penalty\n\n• Multiple Artefacts Stack?: YES\n\n• Diminishing Returns?: NO",
+      "perkDescription": "Sun changes your stats according to the current weather. Its effects range from health and stamina bonuses to a stamina penalty.",
       "descriptionOverride": "Sun changes your stats according to the weather. Clear weather provides health and stamina benefits, partly clear weather provides a smaller stamina benefit, and other conditions cause a stamina penalty.",
       "tier0Properties": {
         "stacks": true,
         "diminishingReturns": false,
         "degrades": true
-      }
+      },
+      "perkTables": [
+        {
+          "heading": "WEATHER EFFECTS",
+          "columns": [
+            "WEATHER",
+            "EFFECT"
+          ],
+          "rows": [
+            [
+              "Clear",
+              "Health and stamina boost"
+            ],
+            [
+              "Partly clear",
+              "Small stamina boost"
+            ],
+            [
+              "Other conditions",
+              "Stamina penalty"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "af_tapeworm",
@@ -7608,13 +7788,69 @@
       },
       "customTier": null,
       "perkTitle": "The Lucifer Effect",
-      "perkDescription": "PERK: THE LUCIFER EFFECT\n\nCONDITION 100%-51%\n• 15% damage reduction\n• 35% movement speed increase\n• 1% health regeneration per second\n• 3% psy regeneration per second\n• +50 kg carry weight\n\nCONDITION 50%-40%\n• No positive bonuses\n• Stamina drains\n\nCONDITION 39%-0%\n• No positive bonuses\n• Health and stamina drain\n\nSACRIFICE VALUES\n• Tier 1 artefact: 3%-5%\n• Tier 2 artefact: 6%-9%\n• Tier 3 artefact: 10%-13%\n• Knot: 20%-30%\n• Death Lamp: overcharges Lucifer to +100%\n• Seraphim cannot be sacrificed\n\nLucifer works from your backpack and cannot be disposed of.",
+      "perkDescription": "Lucifer trades its condition for powerful bonuses. Above 50% condition it grants several benefits; below that, the bonuses disappear and penalties begin. Sacrifice other artefacts to restore its condition.",
       "descriptionOverride": "Lucifer trades its condition for powerful temporary bonuses. Keep its condition above 50% to receive damage reduction, movement speed, health regeneration, psy regeneration, and extra carry weight; below that, the positive bonuses disappear and penalties begin. You maintain its condition by sacrificing other artefacts, and Lucifer cannot be disposed of.",
       "tier0Properties": {
         "stacks": false,
         "diminishingReturns": false,
         "degrades": true
-      }
+      },
+      "perkTables": [
+        {
+          "heading": "EFFECTS BY CONDITION",
+          "columns": [
+            "LUCIFER CONDITION",
+            "EFFECTS"
+          ],
+          "rows": [
+            [
+              "100%-51%",
+              "+15% damage reduction; +35% movement speed; +1% health regeneration per second; +3% psy regeneration per second; +50 kg carry weight"
+            ],
+            [
+              "50%-40%",
+              "No positive bonuses; stamina drains"
+            ],
+            [
+              "39%-0%",
+              "No positive bonuses; health and stamina drain"
+            ]
+          ]
+        },
+        {
+          "heading": "CONDITION RESTORED BY SACRIFICE",
+          "columns": [
+            "SACRIFICED ARTEFACT",
+            "CONDITION RESTORED"
+          ],
+          "rows": [
+            [
+              "Tier 1 artefact",
+              "3%-5%"
+            ],
+            [
+              "Tier 2 artefact",
+              "6%-9%"
+            ],
+            [
+              "Tier 3 artefact",
+              "10%-13%"
+            ],
+            [
+              "Knot",
+              "20%-30%"
+            ],
+            [
+              "Death Lamp",
+              "Overcharges Lucifer to +100%"
+            ],
+            [
+              "Seraphim",
+              "Cannot be sacrificed"
+            ]
+          ]
+        }
+      ]
     }
   ],
   "customTiers": {
