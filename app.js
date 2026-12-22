@@ -51,7 +51,11 @@ async function loadTranslations(){
 }
 function artifactName(a){return a.displayName||t(a.nameKey)}
 function artifactDesc(a){return a.descriptionOverride||t(a.descriptionKey).replace(/\\n/g,"\n").replace(/\r\n?/g,"\n").replace(/\n{2,}/g,"\n").trim()}
-function perksText(a){return a.perkDescription||t(a.perkKey)}
+function perksText(a){
+ const text=a.perkDescription||t(a.perkKey);
+ if(a.tier!==0)return text;
+ return text.split(/\\r?\\n/).filter(line=>!/^[\\s•·-]*(?:Multiple Artefacts Stack\\??|Diminishing Returns\\??)\\s*:/i.test(line)).join("\\n").replace(/\\n{3,}/g,"\\n\\n").trim();
+}
 function matches(a,q){const all=[artifactName(a),a.id,artifactDesc(a),perksText(a),...a.stats.map(s=>s.label+" "+s.value)].join(" ").toLowerCase();return !q||all.includes(q)}
 function buildStatMaxima(){
  statMaxima={};
