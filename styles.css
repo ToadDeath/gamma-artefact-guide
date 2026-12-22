@@ -1865,3 +1865,9 @@ footer{justify-content:flex-end}
 .profile-perk-tier0>.perk-description{color:#dce5d2}
 .profile-perk-tier0 .perk-detail{border-top-color:#354032}
 .profile-perk-tier0 .perk-detail h4{color:#c5d98b}
+
+
+/* Keep positive and negative effects visually separated in the artefact profile, matching the catalogue cards. */
+.profile-traits .profile-trait-gap{grid-column:1/-1;width:100%;height:9px;margin:1px 0 2px}
+.profile-traits .profile-trait-gap::before{left:10%;width:80%;border-top-color:rgba(180,185,150,.24)}
+.profile-traits .negative-list{margin-top:0}
