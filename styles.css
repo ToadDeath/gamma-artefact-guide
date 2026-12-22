@@ -1869,5 +1869,5 @@ footer{justify-content:flex-end}
 
 /* Keep positive and negative effects visually separated in the artefact profile, matching the catalogue cards. */
 .profile-traits .profile-trait-gap{grid-column:1/-1;width:100%;height:9px;margin:1px 0 2px}
-.profile-traits .profile-trait-gap::before{left:10%;width:80%;border-top-color:rgba(180,185,150,.24)}
+.profile-traits .profile-trait-gap::before{top:50%;left:10%;width:80%;transform:translateY(-50%);border-top-color:rgba(180,185,150,.24)}
 .profile-traits .negative-list{margin-top:0}
