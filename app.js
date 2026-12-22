@@ -1009,7 +1009,7 @@ function openProfile(a){const dialog=$("#artifact-dialog");dialog.scrollTop=0;do
 const recipeName=r=>{const a=artifacts.find(x=>x.id===r.id);return a?artifactName(a):t(r.name)||r.name};
 function craftingIngredientName(i){const id=i.artifactId||ingredientArtifactId(i.name);const a=id?artifacts.find(x=>x.id===id):null;return a?artifactName(a):i.name;}
 function renderRecipes(){const q=$("#recipe-search").value.toLowerCase();const list=recipes.filter(r=>recipeName(r).toLowerCase().includes(q)||String(r.requiredManual||"").toLowerCase().includes(q)||r.ingredients.some(i=>craftingIngredientName(i).toLowerCase().includes(q)));$("#recipe-list").innerHTML=list.map(r=>'<div class="recipe"><strong>'+esc(recipeName(r))+'</strong>'+outputArtifactIconMarkup(r,true)+'<div class="recipe-tool"><img src="assets/upscaled/itm_artefact_melter.png" alt="" loading="lazy"><span>ARTEFACT MELTER</span></div><small class="recipe-manual">'+esc(r.requiredManual||"No fusion manual required")+'</small><div class="ingredients">'+r.ingredients.map(i=>'<span class="ingredient">'+craftingIconMarkup(i,true)+esc(craftingIngredientName(i))+' '+esc(i.amount)+'</span>').join("")+'</div></div>').join("")||'<div class="empty">NO RECIPES FOUND</div>'}
-$("#artifact-dialog").addEventListener("close",()=>document.body.classList.remove("dialog-open"));
+$("#artifact-dialog").addEventListener("close",()=>{hoverRouteId="";drawRecipeLinks();document.body.classList.remove("dialog-open")});
 const attributeFilter=$("#attribute-filter"),attributeTrigger=$("#attribute-trigger"),attributeMenu=$("#attribute-menu"),attributeSelect=$("#attribute");
 attributeTrigger?.addEventListener("click",()=>{
  const expanded=attributeTrigger.getAttribute("aria-expanded")==="true";
