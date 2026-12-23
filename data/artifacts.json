@@ -7599,7 +7599,145 @@
       },
       "customTier": null,
       "unique": true,
-      "acquisition": "Obtained through the Live Fire questline."
+      "acquisition": {
+        "intro": "The Living Fire begins with Snitch at the 100 Rads Bar in Rostok. After completing the prerequisites, follow the investigation from Garbage through the Great Swamps, Dark Valley, X-16, Red Forest and the Outskirts.",
+        "sections": [
+          {
+            "title": "1. Unlock The Living Fire",
+            "listType": "ordered",
+            "steps": [
+              {
+                "text": "Meet both prerequisites:",
+                "substeps": [
+                  "Complete Living Legend.",
+                  "Switch off the Miracle Machine in the X-16 underground laboratory."
+                ]
+              },
+              "Speak with Snitch at the 100 Rads Bar in Rostok and accept The Living Fire. He sends you to the Trader at the Flea Market in Garbage to begin the investigation."
+            ]
+          },
+          {
+            "title": "2. Investigate the first sighting",
+            "listType": "ordered",
+            "steps": [
+              "Speak with the Trader at the Flea Market in Garbage.",
+              "Travel to the large garbage pile south of the Flea Market during the night (22:00-03:00). Follow the task marker and investigate the strange activity there.",
+              "After the encounter, return to the Trader, then report back to Snitch at the 100 Rads Bar. Snitch directs you to Professor Sakharov at the Yantar Mobile Science Lab."
+            ]
+          },
+          {
+            "title": "3. Investigate the Great Swamps",
+            "listType": "ordered",
+            "steps": [
+              "Speak with Sakharov in Yantar and follow his instructions to the Fault anomaly in the Great Swamps.",
+              "Investigate the marked area and deal with the spawned flame poltergeists. Return to Sakharov when the encounter is complete.",
+              "After reporting to Sakharov, return to Snitch at the 100 Rads Bar for the next lead."
+            ]
+          },
+          {
+            "title": "4. Follow the leads to Dark Valley and X-16",
+            "listType": "ordered",
+            "steps": [
+              "Travel to the X-18 laboratory in Dark Valley and follow the task marker to find Prometheus. Speak with him when the opportunity appears.",
+              "Return to Snitch at the 100 Rads Bar, then travel to Cordon and speak with Sidorovich.",
+              "Go back to Sakharov in Yantar. He sends you to the X-16 underground laboratory to investigate another surge in anomalous activity.",
+              "Find Prometheus in X-16 and complete the encounter. Return to Sakharov in Yantar for the next instructions."
+            ]
+          },
+          {
+            "title": "5. Secure the Red Forest anomaly",
+            "listType": "ordered",
+            "steps": [
+              "Follow Sakharov's instructions to the marked anomaly in the Red Forest.",
+              "Complete the encounter around the anomaly and follow the updated task objectives.",
+              "Return to Snitch at the 100 Rads Bar when the investigation sends you back to him."
+            ]
+          },
+          {
+            "title": "6. Find Prometheus in the Outskirts",
+            "listType": "ordered",
+            "steps": [
+              "Follow Snitch's lead to the Prometheus Movie Theater in the Outskirts.",
+              "Fight through the encounters there and follow the task objectives until you reach Prometheus.",
+              "Use a Gauss rifle to land a headshot on Prometheus during the final encounter.",
+              "Return to Sakharov in Yantar and speak with him to complete the questline and receive Prometheus."
+            ]
+          }
+        ],
+        "spoilerDetails": {
+          "title": "Show Quest Details (Spoilers)",
+          "intro": "This walkthrough reveals the quest's scripted encounters, story developments, and the exact condition required to defeat Prometheus in the finale.",
+          "sections": [
+            {
+              "title": "1. Prerequisites and starting the task",
+              "listType": "ordered",
+              "steps": [
+                "Complete Living Legend and switch off the Miracle Machine in X-16. Both conditions are checked before Snitch can offer The Living Fire.",
+                "Find Snitch at the 100 Rads Bar in Rostok and accept The Living Fire. The task's first marker points to the Trader at the Flea Market in Garbage."
+              ]
+            },
+            {
+              "title": "2. Garbage: investigate the rumour",
+              "listType": "ordered",
+              "steps": [
+                "Speak with the Trader at the Flea Market. He tells you about strange flashes and mutant howls behind the large garbage pile south of the market, along with reports of burned Fleshes.",
+                "Go to the marked location during the night window, 22:00-03:00. Approaching the area triggers Prometheus and the scripted encounter around the Greek Fire anomaly. Follow the objective and deal with the mutant encounter.",
+                "Return to the Trader and complete the follow-up dialogue. Then report to Snitch at the 100 Rads Bar. Snitch pays you and sends you to Sakharov in Yantar to investigate the anomalous readings."
+              ]
+            },
+            {
+              "title": "3. Yantar and the Great Swamps: stop the proto-anomalies",
+              "listType": "ordered",
+              "steps": [
+                "Speak with Professor Sakharov at the Yantar Mobile Science Lab. Tell him what you witnessed at the Greek Fire anomaly. He directs you to the Fault anomaly in the Great Swamps.",
+                "Travel to the marked anomaly and approach the investigation area. The quest spawns flame poltergeists described in the dialogue as proto-anomalies.",
+                "Defeat the spawned enemies. Once the encounter is cleared, speak with Sakharov again in Yantar to report what happened.",
+                "Return to Snitch at the 100 Rads Bar. He explains that the military has reported an incident at the X-18 laboratory in Dark Valley and asks you to investigate."
+              ]
+            },
+            {
+              "title": "4. Dark Valley and Cordon: learn who Prometheus is",
+              "listType": "ordered",
+              "steps": [
+                "Travel to the X-18 laboratory in Dark Valley. Follow the task marker and approach the marked location to trigger the encounter with Prometheus.",
+                "Speak with Prometheus. He reveals his former identity and explains how he gained his powers. The encounter then moves the investigation forward.",
+                "Return to Snitch at the 100 Rads Bar and complete the follow-up dialogue.",
+                "Travel to Cordon and speak with Sidorovich. Ask him about Boris and the rumours surrounding The Living Fire. Sidorovich reveals that Boris had a friend named Andrei who headed north.",
+                "Return to Sakharov in Yantar. He reports a major surge of activity in X-16 and asks you to investigate."
+              ]
+            },
+            {
+              "title": "5. X-16: confront Prometheus again",
+              "listType": "ordered",
+              "steps": [
+                "Enter the X-16 underground laboratory and follow the task marker. The area contains the aftermath of Prometheus's experiments and hostile encounters tied to his followers.",
+                "Work through the marked encounter and find Prometheus. Speak with him to learn what he is preparing.",
+                "Return to Sakharov in Yantar. He explains that Prometheus is using followers as power relays and that the Red Forest anomaly is the next target."
+              ]
+            },
+            {
+              "title": "6. Red Forest: secure the anomaly",
+              "listType": "ordered",
+              "steps": [
+                "Travel to the marked anomaly in the Red Forest. Approaching the area triggers a scripted encounter with spawned mutants and anomalous activity.",
+                "Clear the spawned enemies and follow the updated objective through the area. The quest then advances to the next lead.",
+                "Return to Snitch at the 100 Rads Bar. The follow-up dialogue reveals that a captured preacher connected to Prometheus has given Freedom information about a gathering in the Outskirts, at the Prometheus Movie Theater."
+              ]
+            },
+            {
+              "title": "7. Outskirts: defeat Prometheus",
+              "listType": "ordered",
+              "steps": [
+                "Travel to the Prometheus Movie Theater in the Outskirts. Approaching the area triggers the endgame sequence, including multiple waves of hostile creatures and anomalous activity.",
+                "Clear the encounters as the task advances. Prometheus appears for the final confrontation after the preceding waves have been dealt with.",
+                "Prometheus cannot be finished with ordinary gunfire. Equip a Gauss rifle and hit him in the head. The quest script checks specifically for a Gauss-rifle headshot during the finale.",
+                "After the successful shot, return to Professor Sakharov at the Yantar Mobile Science Lab. Complete his final dialogue to finish The Living Fire. The quest reward is Prometheus."
+              ]
+            }
+          ],
+          "note": "The prerequisite check is explicit in the addon task configuration: Living Legend must be complete and the X-16 Miracle Machine must be switched off. The finale script specifically checks for a headshot from a Gauss rifle or the quest Gauss rifle."
+        }
+      }
     },
     {
       "id": "af_vaselisk",
