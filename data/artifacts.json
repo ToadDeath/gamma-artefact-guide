@@ -7400,7 +7400,7 @@
           {
             "title": "2. Begin the investigation",
             "steps": [
-              "Speak with Barkeep at the 100 Rads Bar in Rostok after receiving his message, then travel to Sakharov at the Yantar bunker and accept the investigation.",
+              "Speak with Barkeep at the 100 Rads Bar in Rostok after receiving his message, then travel to Professor Sakharov at the Yantar Mobile Science Lab and accept the investigation.",
               "Follow Sakharov's directions to the research team in Army Warehouses. Return to Sakharov when that assignment is complete."
             ]
           },
@@ -7434,9 +7434,9 @@
             {
               "title": "1. Unlock Mystery of the Swamps",
               "steps": [
-                "Complete Baba Yaga, given by Barkeep at the 100 Rads Bar in Rostok. The task concerns disappearances around the Witches' Jelly anomaly in Garbage. Go there during the night window (22:00-03:00), approach the anomaly, and take the artifact that appears. Taking it triggers a teleport and spawns the hag and Karliks. Defeat the hag, then return to Barman to turn in the task.",
+                "Complete Baba Yaga, given by Barkeep at the 100 Rads Bar in Rostok. The task concerns disappearances around the Witches' Jelly anomaly in Garbage. Go there during the night window (22:00-03:00), approach the anomaly, and take the artifact that appears. Taking it triggers a teleport and spawns the hag and Karliks. Defeat the hag, then return to Barkeep to turn in the task.",
                 "Complete House of Horrors, given by Cold at the Clear Sky base in the Great Swamps. Travel to the north-eastern checkpoint and investigate it during 22:00-03:00. Approach the hanging body to trigger the encounter; a zombie and a dog appear. Kill the zombie, then return to Cold to complete the task.",
-                "After both quests are completed, wait at least two in-game days after the one you completed last. The addon records the completion time when either prerequisite is turned in, and checks for the unlock after both completion flags are present. If the quest does not appear after the wait, save and reload, then enter the Rostok bar. Barman should send you a message asking you to speak with him."
+                "After both quests are completed, wait at least two in-game days after the one you completed last. The addon records the completion time when either prerequisite is turned in, and checks for the unlock after both completion flags are present. If the quest does not appear after the wait, save and reload, then enter the Rostok bar. Barkeep should send you a message asking you to speak with him."
               ]
             },
             {
