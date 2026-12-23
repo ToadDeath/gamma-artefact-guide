@@ -1010,7 +1010,7 @@ function tier0PropertiesMarkup(a){
  return '<div class="tier0-properties" aria-label="Tier 0 properties">'+properties.map(([label,value])=>'<div class="tier0-property '+(value?"is-yes":"is-no")+'"><span class="tier0-property-label">'+label+'</span><strong><span class="tier0-property-icon" aria-hidden="true">'+(value?"✓":"×")+'</span>'+(value?"YES":"NO")+'</strong></div>').join("")+note+'</div>';
 }
 function acquisitionGroupsMarkup(sections){
- return (sections||[]).map(section=>'<section class="acquisition-group"><h4>'+esc(section.title||"")+'</h4>'+(section.intro?'<p>'+esc(section.intro)+'</p>':"")+(section.steps?.length?'<ol>'+section.steps.map(step=>'<li>'+esc(step)+'</li>').join("")+'</ol>':"")+'</section>').join("");
+ return (sections||[]).map(section=>'<section class="acquisition-group"><h4>'+esc(section.title||"")+'</h4>'+(section.intro?'<p>'+esc(section.intro)+'</p>':"")+(section.steps?.length?'<'+(section.listType==="unordered"?"ul":"ol")+'>'+section.steps.map(step=>'<li>'+esc(step)+'</li>').join("")+'</'+(section.listType==="unordered"?"ul":"ol")+'>':"")+'</section>').join("");
 }
 function acquisitionSectionMarkup(a){
  if(!a.acquisition)return "";
