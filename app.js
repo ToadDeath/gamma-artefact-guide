@@ -613,15 +613,15 @@ function alignBranchBands(matrix){
    });
    continue;
   }
+  // Measure each branch in its natural layout before assigning a shared band
+  // height. This respects the real grid/flex arrangement, card wrapping, and
+  // tier-specific card dimensions instead of assuming every card is stacked.
+  wrappers.forEach(wrapper=>{wrapper.style.minHeight="0px"});
   let tallest=0;
   for(const wrapper of wrappers){
-   const cards=[...wrapper.children].filter(child=>child.classList.contains("artifact-node"));
-   const stack=cards.reduce((sum,card)=>sum+card.getBoundingClientRect().height,0)+Math.max(0,cards.length-1)*7;
-   tallest=Math.max(tallest,stack);
+   tallest=Math.max(tallest,wrapper.getBoundingClientRect().height);
   }
   const shared=key!=="unassigned"&&key.split("|").length>1;
-  // Ordinary bands have no artificial padding. Shared ancestry gets a deliberate,
-  // visibly separated band with its padding accounted for in the measured height.
   const bandHeight=Math.ceil(tallest);
   wrappers.forEach(wrapper=>{
    wrapper.classList.toggle("is-shared",shared);
