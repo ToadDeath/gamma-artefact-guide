@@ -466,11 +466,10 @@ function drawRecipeLinks(){
    sy=sr.top-base.top+(down?sr.height:0);
    tx=tr.left-base.left+tr.width/2;
    ty=tr.top-base.top+(down?0:tr.height);
-   const gapLo=down?sr.bottom-base.top:tr.bottom-base.top;
-   const gapHi=down?tr.top-base.top:sr.top-base.top;
-   const portalY=gapHi>gapLo?(gapLo+gapHi)/2:null;
-   startLead=[sx,portalY??sy];
-   endLead=[tx,portalY??ty];
+   // Let the obstacle-aware router choose the vertical path when both cards
+   // share a tier column; forcing a midpoint could cross an intervening card.
+   startLead=[sx,sy];
+   endLead=[tx,ty];
   }
   // Keep endpoints tied to stable card ports, then route between their
   // independent vertical positions through the actual tier-column gutter.
