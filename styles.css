@@ -1886,3 +1886,20 @@ footer{justify-content:flex-end}
  .perk-table-group .perk-thresholds{font-size:10px}
  .perk-table-group .perk-thresholds th,.perk-table-group .perk-thresholds td{padding:7px 6px}
 }
+
+/* Expandable acquisition walkthroughs */
+.acquisition-section{border:1px solid rgba(167,124,72,.48);background:rgba(57,45,32,.2)}
+.acquisition-section>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:13px 15px;color:#e7c18e;font:600 11px 'Inter';letter-spacing:.1em;text-transform:uppercase}
+.acquisition-section>summary::-webkit-details-marker{display:none}
+.acquisition-section>summary::after{content:"+";color:#d6b96d;font:20px/1 'Inter'}
+.acquisition-section[open]>summary::after{content:"−"}
+.acquisition-section>summary:focus-visible{outline:2px solid #a77c48;outline-offset:2px}
+.acquisition-content{padding:0 15px 15px;border-top:1px solid rgba(167,124,72,.25)}
+.acquisition-intro{margin:13px 0 0;color:#c9c0ad;font-size:12px;line-height:1.7}
+.acquisition-group{margin-top:17px}
+.acquisition-group h4{margin:0 0 8px;color:#d6b96d;font:600 19px 'Barlow Condensed';letter-spacing:.025em}
+.acquisition-group ol{margin:0;padding-left:22px;color:#c9c0ad}
+.acquisition-group li{padding-left:3px;font:11px/1.75 'Inter'}
+.acquisition-group li+li{margin-top:8px}
+.acquisition-note{margin:17px 0 0;padding:10px 12px;border-left:2px solid #a77c48;background:rgba(57,45,32,.48);color:#a9a18f;font:10px/1.7 'Inter'}
+@media(max-width:700px){.acquisition-section>summary{padding:12px}.acquisition-content{padding:0 12px 13px}.acquisition-group li{font-size:10px;line-height:1.75}}
