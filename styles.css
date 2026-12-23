@@ -1903,3 +1903,14 @@ footer{justify-content:flex-end}
 .acquisition-group li+li{margin-top:8px}
 .acquisition-note{margin:17px 0 0;padding:10px 12px;border-left:2px solid #a77c48;background:rgba(57,45,32,.48);color:#a9a18f;font:10px/1.7 'Inter'}
 @media(max-width:700px){.acquisition-section>summary{padding:12px}.acquisition-content{padding:0 12px 13px}.acquisition-group li{font-size:10px;line-height:1.75}}
+
+/* Keep catalogue role tags visually separate from the stat values beneath them. */
+.artifact-role-list{margin-top:2px;margin-bottom:5px}
+.purpose-copy>.effect-stack{margin-top:2px}
+.acquisition-spoilers{margin-top:16px;border:1px solid rgba(167,124,72,.42);background:rgba(57,45,32,.24)}
+.acquisition-spoilers>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:11px 12px;color:#e7c18e;font:600 10px 'Inter';letter-spacing:.08em;text-transform:uppercase}
+.acquisition-spoilers>summary::-webkit-details-marker{display:none}
+.acquisition-spoilers>summary::after{content:"+";font:19px/1 'Inter';color:#d6b96d}
+.acquisition-spoilers[open]>summary::after{content:"−"}
+.acquisition-spoilers>summary:focus-visible{outline:2px solid #a77c48;outline-offset:2px}
+.acquisition-spoiler-content{padding:0 12px 12px;border-top:1px solid rgba(167,124,72,.25)}
