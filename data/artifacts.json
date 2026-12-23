@@ -7387,65 +7387,108 @@
       "customTier": null,
       "unique": true,
       "acquisition": {
-        "intro": "Lost Soul is the reward for the iTheon New Tasks addon's Mystery of the Swamps questline. This is a long investigation with two prerequisite quests, several escort and mutant encounters, and a final objective in Kopachy.",
+        "intro": "Lost Soul is awarded for completing the iTheon New Tasks addon's Mystery of the Swamps questline. The questline has two prerequisites and then sends you across several regions. Follow the task markers and check in with the named characters at each stage.",
         "sections": [
           {
-            "title": "1. Unlock Mystery of the Swamps",
+            "title": "1. Unlock the questline",
             "steps": [
-              "Complete Baba Yaga, given by Barman in the Rostok bar. The task concerns disappearances around the Witches' Jelly anomaly in Garbage. Go there during the night window (22:00-03:00), approach the anomaly, and take the artifact that appears. Taking it triggers a teleport and spawns the hag and Karliks. Defeat the hag, then return to Barman to turn in the task.",
-              "Complete House of Horrors, given by Cold at the Clear Sky base in the Great Swamps. Travel to the north-eastern checkpoint and investigate it during 22:00-03:00. Approach the hanging body to trigger the encounter; a zombie and a dog appear. Kill the zombie, then return to Cold to complete the task.",
-              "After both quests are completed, wait at least two in-game days after the one you completed last. The addon records the completion time when either prerequisite is turned in, and checks for the unlock after both completion flags are present. If the quest does not appear after the wait, save and reload, then enter the Rostok bar. Barman should send you a message asking you to speak with him."
+              "Complete Baba Yaga, offered by Barman at the bar in Rostok.",
+              "Complete House of Horrors, offered by Cold at the Clear Sky base in the Great Swamps.",
+              "After both prerequisite quests are complete, wait at least two in-game days after the later completion. Then enter the Rostok bar and check for a message or new dialogue from Barman."
             ]
           },
           {
-            "title": "2. Accept the investigation",
+            "title": "2. Begin the investigation",
             "steps": [
-              "After receiving Barman's message in Rostok, speak with him. He explains that Sakharov is hiring bodyguards to protect scientific teams investigating unusual activity around swampy areas of the Zone.",
-              "Travel to Sakharov's bunker in Yantar and speak with him. Accept the job. He assigns you to the measurement site in Army Warehouses, where a scientist and another bodyguard are waiting."
+              "Speak with Barman in Rostok after receiving his message, then travel to Sakharov at the Yantar bunker and accept the investigation.",
+              "Follow Sakharov's directions to the research team in Army Warehouses. Return to Sakharov when that assignment is complete."
             ]
           },
           {
-            "title": "3. Army Warehouses: protect the research team",
+            "title": "3. Follow the investigation",
             "steps": [
-              "Follow the task marker to the measurement site in Army Warehouses. When you approach, several Karliks spawn around the anomaly. Kill them so the scientist can take measurements.",
-              "Stay near the scientist's team while the encounter is active. The quest checks that the team remains within roughly 120 metres of you; allowing the escort to fall too far behind can fail this section.",
-              "Once the scientist finishes scanning, return to Sakharov in Yantar and complete the new dialogue. He pays you and sends you toward the next investigation in Garbage."
+              "Continue with Sakharov's follow-up assignment in Garbage. Search the marked locations and return to him when the task updates.",
+              "Follow his next instructions to Darkscape. Stay with the assigned escort groups and complete the marked objective before reporting back to Sakharov."
             ]
           },
           {
-            "title": "4. Garbage: investigate the dead ecologists",
+            "title": "4. Ask around about the phenomenon",
             "steps": [
-              "Follow the marker to the first dead ecologist. As you approach the body, Karliks appear. Deal with them, then loot the ecologist to collect the data.",
-              "A ghost attacks after you loot the first body. Kill it. Stay with your escort rather than wandering away; the script can trigger a sudden hit if your accompanying stalker is too far away when the ghost appears.",
-              "After the first group is dealt with, a second dead ecologist is revealed at another location in Garbage. Follow the updated marker and loot that body as well. This triggers Sakharov's next instructions and sends you to Darkscape."
+              "Speak with the Butcher in Garbage and ask about the strange apparition.",
+              "Visit Forester in the Red Forest and ask about the local history behind it.",
+              "Go to the scientists' mobile lab in Jupiter and speak with the nuclear physicist about the activity around Kopachy."
             ]
           },
           {
-            "title": "5. Darkscape: follow the second escort",
+            "title": "5. Finish the investigation in Jupiter",
             "steps": [
-              "Travel to the abandoned farm and swamp area in Darkscape as directed by Sakharov's message. Two new bodyguard squads join you. Keep both squads close: the quest checks that they remain within roughly 120 metres, and this section can fail if they are left behind.",
-              "Follow the marker toward the area beneath the bridge, then move into the swamp to trigger the encounter. Ghost-like mutants appear. Defeat them all, then move to the marked meeting point with the squads.",
-              "A scripted anomaly tears through the escort team and the Baba Yaga apparition appears. This is part of the story sequence. Listen for the messages, then return to Sakharov in Yantar and complete his new dialogue."
-            ]
-          },
-          {
-            "title": "6. Find out how to banish the witch",
-            "steps": [
-              "Go to Garbage and speak with the Butcher. Ask about the ghost or witch. He explains that a ghost cannot be killed normally: it must be banished by burning its bones or by helping it finish its unfinished business. He suggests asking people who know the Zone's older stories.",
-              "Travel to the Red Forest and speak with Forester. Ask him about the woman who may have been a witch or healer. He tells you about a healer who lived in Kopachy village, was falsely blamed for tragedies, and was drowned in a nearby swamp. Forester concludes that her spirit has become corrupted and that her bones must be burned. He specifically tells you not to forget matches.",
-              "Go to the scientists' mobile lab in Jupiter and speak with the nuclear physicist. Ask about the abnormal psychic field around Kopachy. He says its centre is inside the village's largest, best-preserved building. The scientists have detected Karliks and hallucinations there, but they cannot spare a squad to help you."
-            ]
-          },
-          {
-            "title": "7. Kopachy: burn the remains and claim Lost Soul",
-            "steps": [
-              "Travel to Kopachy village in Jupiter and head for the large, relatively intact building identified by the scientist. As you approach, Karliks emerge. Moving closer triggers additional ghost-like enemies and the Baba Yaga apparition, so arrive prepared for a serious fight.",
-              "Look for the skeleton and campfire at the centre of the psychic disturbance, beside the building. The important objective is the remains, not killing the witch. Use matches to light the campfire beside the skeleton. Lighting it triggers the scripted banishment sequence.",
-              "After the fire is lit, the encounter ends and Lost Soul spawns beside the skeleton and campfire. Search that spot and pick up the artifact."
+              "Travel to Kopachy village in Jupiter and follow the task marker to the building identified by the scientists.",
+              "Bring matches with you. Follow the final objective there, then search the marked area for your reward."
             ]
           }
         ],
-        "note": "The prerequisite names, two-day unlock delay, quest stages, NPC dialogue gates, Kopachy location, campfire trigger, and Lost Soul spawn are taken from the iTheon New Tasks addon scripts and dialogue files. GAMMA's compatibility/rebalance patch can alter the difficulty and behaviour of the two prerequisite encounters, but its published notes retain the 22:00-03:00 night window."
+        "spoilerDetails": {
+          "title": "Show Quest Details (Spoilers)",
+          "intro": "The following walkthrough describes scripted encounters, hidden objectives, story revelations, and the exact method for obtaining Lost Soul.",
+          "sections": [
+            {
+              "title": "1. Unlock Mystery of the Swamps",
+              "steps": [
+                "Complete Baba Yaga, given by Barman in the Rostok bar. The task concerns disappearances around the Witches' Jelly anomaly in Garbage. Go there during the night window (22:00-03:00), approach the anomaly, and take the artifact that appears. Taking it triggers a teleport and spawns the hag and Karliks. Defeat the hag, then return to Barman to turn in the task.",
+                "Complete House of Horrors, given by Cold at the Clear Sky base in the Great Swamps. Travel to the north-eastern checkpoint and investigate it during 22:00-03:00. Approach the hanging body to trigger the encounter; a zombie and a dog appear. Kill the zombie, then return to Cold to complete the task.",
+                "After both quests are completed, wait at least two in-game days after the one you completed last. The addon records the completion time when either prerequisite is turned in, and checks for the unlock after both completion flags are present. If the quest does not appear after the wait, save and reload, then enter the Rostok bar. Barman should send you a message asking you to speak with him."
+              ]
+            },
+            {
+              "title": "2. Accept the investigation",
+              "steps": [
+                "After receiving Barman's message in Rostok, speak with him. He explains that Sakharov is hiring bodyguards to protect scientific teams investigating unusual activity around swampy areas of the Zone.",
+                "Travel to Sakharov's bunker in Yantar and speak with him. Accept the job. He assigns you to the measurement site in Army Warehouses, where a scientist and another bodyguard are waiting."
+              ]
+            },
+            {
+              "title": "3. Army Warehouses: protect the research team",
+              "steps": [
+                "Follow the task marker to the measurement site in Army Warehouses. When you approach, several Karliks spawn around the anomaly. Kill them so the scientist can take measurements.",
+                "Stay near the scientist's team while the encounter is active. The quest checks that the team remains within roughly 120 metres of you; allowing the escort to fall too far behind can fail this section.",
+                "Once the scientist finishes scanning, return to Sakharov in Yantar and complete the new dialogue. He pays you and sends you toward the next investigation in Garbage."
+              ]
+            },
+            {
+              "title": "4. Garbage: investigate the dead ecologists",
+              "steps": [
+                "Follow the marker to the first dead ecologist. As you approach the body, Karliks appear. Deal with them, then loot the ecologist to collect the data.",
+                "A ghost attacks after you loot the first body. Kill it. Stay with your escort rather than wandering away; the script can trigger a sudden hit if your accompanying stalker is too far away when the ghost appears.",
+                "After the first group is dealt with, a second dead ecologist is revealed at another location in Garbage. Follow the updated marker and loot that body as well. This triggers Sakharov's next instructions and sends you to Darkscape."
+              ]
+            },
+            {
+              "title": "5. Darkscape: follow the second escort",
+              "steps": [
+                "Travel to the abandoned farm and swamp area in Darkscape as directed by Sakharov's message. Two new bodyguard squads join you. Keep both squads close: the quest checks that they remain within roughly 120 metres, and this section can fail if they are left behind.",
+                "Follow the marker toward the area beneath the bridge, then move into the swamp to trigger the encounter. Ghost-like mutants appear. Defeat them all, then move to the marked meeting point with the squads.",
+                "A scripted anomaly tears through the escort team and the Baba Yaga apparition appears. This is part of the story sequence. Listen for the messages, then return to Sakharov in Yantar and complete his new dialogue."
+              ]
+            },
+            {
+              "title": "6. Find out how to banish the witch",
+              "steps": [
+                "Go to Garbage and speak with the Butcher. Ask about the ghost or witch. He explains that a ghost cannot be killed normally: it must be banished by burning its bones or by helping it finish its unfinished business. He suggests asking people who know the Zone's older stories.",
+                "Travel to the Red Forest and speak with Forester. Ask him about the woman who may have been a witch or healer. He tells you about a healer who lived in Kopachy village, was falsely blamed for tragedies, and was drowned in a nearby swamp. Forester concludes that her spirit has become corrupted and that her bones must be burned. He specifically tells you not to forget matches.",
+                "Go to the scientists' mobile lab in Jupiter and speak with the nuclear physicist. Ask about the abnormal psychic field around Kopachy. He says its centre is inside the village's largest, best-preserved building. The scientists have detected Karliks and hallucinations there, but they cannot spare a squad to help you."
+              ]
+            },
+            {
+              "title": "7. Kopachy: burn the remains and claim Lost Soul",
+              "steps": [
+                "Travel to Kopachy village in Jupiter and head for the large, relatively intact building identified by the scientist. As you approach, Karliks emerge. Moving closer triggers additional ghost-like enemies and the Baba Yaga apparition, so arrive prepared for a serious fight.",
+                "Look for the skeleton and campfire at the centre of the psychic disturbance, beside the building. The important objective is the remains, not killing the witch. Use matches to light the campfire beside the skeleton. Lighting it triggers the scripted banishment sequence.",
+                "After the fire is lit, the encounter ends and Lost Soul spawns beside the skeleton and campfire. Search that spot and pick up the artifact."
+              ]
+            }
+          ],
+          "note": "Quest details are based on the iTheon New Tasks addon scripts and dialogue files. GAMMA's compatibility/rebalance patch may change encounter difficulty or behaviour. The two prerequisite quests retain their 22:00-03:00 night window."
+        }
       }
     },
     {
