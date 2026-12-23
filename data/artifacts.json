@@ -7392,15 +7392,15 @@
           {
             "title": "1. Unlock the questline",
             "steps": [
-              "Complete Baba Yaga, offered by Barman at the bar in Rostok.",
+              "Complete Baba Yaga, offered by Barkeep at the 100 Rads Bar in Rostok.",
               "Complete House of Horrors, offered by Cold at the Clear Sky base in the Great Swamps.",
-              "After both prerequisite quests are complete, wait at least two in-game days after the later completion. Then enter the Rostok bar and check for a message or new dialogue from Barman."
+              "After both prerequisite quests are complete, wait at least two in-game days after the later completion. Then enter the 100 Rads Bar in Rostok and check for a message or new dialogue from Barkeep."
             ]
           },
           {
             "title": "2. Begin the investigation",
             "steps": [
-              "Speak with Barman in Rostok after receiving his message, then travel to Sakharov at the Yantar bunker and accept the investigation.",
+              "Speak with Barkeep at the 100 Rads Bar in Rostok after receiving his message, then travel to Sakharov at the Yantar bunker and accept the investigation.",
               "Follow Sakharov's directions to the research team in Army Warehouses. Return to Sakharov when that assignment is complete."
             ]
           },
@@ -7434,7 +7434,7 @@
             {
               "title": "1. Unlock Mystery of the Swamps",
               "steps": [
-                "Complete Baba Yaga, given by Barman in the Rostok bar. The task concerns disappearances around the Witches' Jelly anomaly in Garbage. Go there during the night window (22:00-03:00), approach the anomaly, and take the artifact that appears. Taking it triggers a teleport and spawns the hag and Karliks. Defeat the hag, then return to Barman to turn in the task.",
+                "Complete Baba Yaga, given by Barkeep at the 100 Rads Bar in Rostok. The task concerns disappearances around the Witches' Jelly anomaly in Garbage. Go there during the night window (22:00-03:00), approach the anomaly, and take the artifact that appears. Taking it triggers a teleport and spawns the hag and Karliks. Defeat the hag, then return to Barman to turn in the task.",
                 "Complete House of Horrors, given by Cold at the Clear Sky base in the Great Swamps. Travel to the north-eastern checkpoint and investigate it during 22:00-03:00. Approach the hanging body to trigger the encounter; a zombie and a dog appear. Kill the zombie, then return to Cold to complete the task.",
                 "After both quests are completed, wait at least two in-game days after the one you completed last. The addon records the completion time when either prerequisite is turned in, and checks for the unlock after both completion flags are present. If the quest does not appear after the wait, save and reload, then enter the Rostok bar. Barman should send you a message asking you to speak with him."
               ]
@@ -7442,7 +7442,7 @@
             {
               "title": "2. Accept the investigation",
               "steps": [
-                "After receiving Barman's message in Rostok, speak with him. He explains that Sakharov is hiring bodyguards to protect scientific teams investigating unusual activity around swampy areas of the Zone.",
+                "After receiving Barkeep's message at the 100 Rads Bar, speak with him. He explains that Sakharov is hiring bodyguards to protect scientific teams investigating unusual activity around swampy areas of the Zone.",
                 "Travel to Sakharov's bunker in Yantar and speak with him. Accept the job. He assigns you to the measurement site in Army Warehouses, where a scientist and another bodyguard are waiting."
               ]
             },
