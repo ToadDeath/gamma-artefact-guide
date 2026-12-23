@@ -1911,3 +1911,14 @@ footer{justify-content:flex-end}
 .acquisition-spoilers[open]>summary::after{content:"−"}
 .acquisition-spoilers>summary:focus-visible{outline:2px solid #a77c48;outline-offset:2px}
 .acquisition-spoiler-content{padding:0 12px 12px;border-top:1px solid rgba(167,124,72,.25)}
+
+
+/* Branch alignment uses measured natural card layouts. Keep Tier 0's compact
+   multi-column clusters from stretching their cards when a taller tier sets
+   the shared branch-band height. This lets a one-card chain sit on the same
+   vertical centreline across all five tier columns. */
+.matrix-content>.tier0-area .artifact-cluster{
+ align-content:center!important;
+ align-items:start!important;
+ grid-auto-rows:max-content!important;
+}
