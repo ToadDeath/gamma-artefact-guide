@@ -7395,7 +7395,9 @@
               "Complete Baba Yaga, offered by Barkeep at the 100 Rads Bar in Rostok.",
               "Complete House of Horrors, offered by Cold at the Clear Sky base in the Great Swamps.",
               "After both prerequisite quests are complete, wait at least two in-game days after the later completion. Then enter the 100 Rads Bar in Rostok and check for a message or new dialogue from Barkeep."
-            ]
+            ],
+            "listType": "unordered",
+            "intro": "These two prerequisite quests can be completed in either order:"
           },
           {
             "title": "2. Begin the investigation",
