@@ -24,7 +24,7 @@ function handleArtifactImageError(img,id){
 }
 const fmt=n=>{const v=Number(n);return Number.isFinite(v)?(Math.abs(v)>=10?Number(v.toFixed(1)).toString():Number(v.toFixed(2)).toString()):String(n??"0")};
 const fmtStat=(n,label)=>label==="Bleeding Control"?String(Math.round(Number(n)/5)*5):fmt(n);
-const isVisibleStat=s=>!/jump/i.test(String(s.label||""));
+const isVisibleStat=s=>!/jump|stopped bonus/i.test(String(s.label||""));
 const t=k=>k?(translations.en?.[String(k).toLowerCase()]||k):"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val=a=>a.raw||{};
