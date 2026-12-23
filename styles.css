@@ -1332,11 +1332,8 @@ footer{justify-content:flex-end}
  gap:4px!important;
  padding:2px 0!important;
 }
-.matrix-content .artifact-cluster.is-unconnected .purpose-card{
- background:rgba(32,41,31,.62)!important;
- border-color:rgba(174,174,135,.09)!important;
- border-radius:2px!important;
-}
+/* Unconnected artefacts use the same card styling as every other artefact.
+   Crafting connections are communicated by the hover/route interaction. */
 .matrix-content .artifact-cluster.is-unconnected .purpose-main{
  grid-template-columns:30px minmax(0,1fr)!important;
  gap:7px!important;
