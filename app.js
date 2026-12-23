@@ -609,14 +609,20 @@ function alignBranchBands(matrix){
   if(key==="unconnected"){
    wrappers.forEach(wrapper=>{
     wrapper.classList.remove("is-shared");
-    wrapper.style.minHeight="0px";
+    wrapper.style.removeProperty("height");
+    wrapper.style.removeProperty("min-height");
+    wrapper.style.removeProperty("flex");
    });
    continue;
   }
-  // Measure each branch in its natural layout before assigning a shared band
-  // height. This respects the real grid/flex arrangement, card wrapping, and
-  // tier-specific card dimensions instead of assuming every card is stacked.
-  wrappers.forEach(wrapper=>{wrapper.style.minHeight="0px"});
+  // Clear prior sizing so every tier is measured at its natural content height.
+  // Shared bands are then assigned one exact, non-shrinking flex slot across all
+  // five columns. This prevents flex sizing from introducing small tier offsets.
+  wrappers.forEach(wrapper=>{
+   wrapper.style.removeProperty("height");
+   wrapper.style.removeProperty("min-height");
+   wrapper.style.removeProperty("flex");
+  });
   let tallest=0;
   for(const wrapper of wrappers){
    tallest=Math.max(tallest,wrapper.getBoundingClientRect().height);
@@ -625,7 +631,9 @@ function alignBranchBands(matrix){
   const bandHeight=Math.ceil(tallest);
   wrappers.forEach(wrapper=>{
    wrapper.classList.toggle("is-shared",shared);
+   wrapper.style.height=bandHeight+"px";
    wrapper.style.minHeight=bandHeight+"px";
+   wrapper.style.flex="0 0 "+bandHeight+"px";
   });
  }
 }
