@@ -7387,17 +7387,22 @@
       "customTier": null,
       "unique": true,
       "acquisition": {
-        "intro": "Lost Soul is awarded for completing the iTheon New Tasks addon's Mystery of the Swamps questline. The questline has two prerequisites and then sends you across several regions. Follow the task markers and check in with the named characters at each stage.",
+        "intro": "After unlocking the questline in Rostok, follow Sakharov's investigation through the Zone to Kopachy in Jupiter.",
         "sections": [
           {
             "title": "1. Unlock the questline",
             "steps": [
-              "Complete Baba Yaga, offered by Barkeep at the 100 Rads Bar in Rostok.",
-              "Complete House of Horrors, offered by Cold at the Clear Sky base in the Great Swamps.",
+              {
+                "text": "Complete both prerequisite quests, in either order:",
+                "substeps": [
+                  "Complete House of Horrors, offered by Cold at the Clear Sky base in the Great Swamps.",
+                  "Complete Baba Yaga, offered by Barkeep at the 100 Rads Bar in Rostok."
+                ]
+              },
               "After both prerequisite quests are complete, wait at least two in-game days after the later completion. Then enter the 100 Rads Bar in Rostok and check for a message or new dialogue from Barkeep."
             ],
-            "listType": "unordered",
-            "intro": "These two prerequisite quests can be completed in either order:"
+            "listType": "ordered",
+            "intro": ""
           },
           {
             "title": "2. Begin the investigation",
