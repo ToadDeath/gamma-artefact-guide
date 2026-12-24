@@ -260,10 +260,11 @@ function clearRouteSegment(a,b,obstacles){
 function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=start,endAnchor=end,sharedLanes=null){
  const clearance=2.5;
  const allNodes=[...layout.querySelectorAll(".artifact-node")];
- // Keep the endpoint cards as obstacles too. Route endpoints sit exactly
- // on their card edges, so the router can leave/enter at the port but cannot
- // take a shortcut through the source or destination card itself.
- const obstacles=allNodes.map(n=>{
+ // Exclude endpoint cards from the inflated obstacle set. Their ports lie
+ // on the card boundary, and inflating those same cards would place the
+ // start/end grid nodes inside an obstacle and make every route impossible.
+ // Other cards remain obstacles throughout the full route.
+ const obstacles=allNodes.filter(n=>n!==sourceNode&&n!==targetNode).map(n=>{
   const r=n.getBoundingClientRect();return r.width&&r.height?{left:r.left-base.left-clearance,right:r.right-base.left+clearance,top:r.top-base.top-clearance,bottom:r.bottom-base.top+clearance}:null;
  }).filter(Boolean);
  if(!clearRouteSegment(startAnchor,start,obstacles)||!clearRouteSegment(end,endAnchor,obstacles))return null;
