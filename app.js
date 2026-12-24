@@ -446,15 +446,13 @@ function drawRecipeLinks(){
    const right=targetColumnIndex>sourceColumnIndex;
    sx=sr.left-base.left+(right?sr.width:0);sy=sourceY;
    tx=tr.left-base.left+(right?0:tr.width);ty=targetY;
-   const portalFor=(own,other)=>{
-    if(own<0||other<0||own===other)return null;
-    const portalIndex=other>own?own:own-1;
-    return sharedLanes.xGaps.find(g=>g.columnIndex===portalIndex)?.mid??null;
-   };
-   const sourcePortalX=portalFor(sourceColumnIndex,targetColumnIndex);
-   const targetPortalX=portalFor(targetColumnIndex,sourceColumnIndex);
-   startLead=[sourcePortalX??sx,sy];
-   endLead=[targetPortalX??tx,ty];
+   // Start routing at the actual card ports. Do not force a horizontal
+   // lead to the shared gutter here: Tier 0 can contain neighbouring cards,
+   // and that lead can cross one before obstacle avoidance has a chance to
+   // choose a clear path. The router uses the shared gutter as a candidate
+   // lane while navigating around every intervening card.
+   startLead=[sx,sy];
+   endLead=[tx,ty];
   }else{
    // Within one tier column, use the vertical centreline and the actual gap
    // between the two cards. This keeps the port logic consistent without
