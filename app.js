@@ -257,6 +257,27 @@ function clearRouteSegment(a,b,obstacles){
  }
  return false;
 }
+function cardConnectorLead(port,direction,sourceNode,targetNode,layout,base){
+ const clearance=2.5;
+ const obstacles=[...layout.querySelectorAll(".artifact-node")]
+  .filter(node=>node!==sourceNode&&node!==targetNode)
+  .map(node=>{
+   const r=node.getBoundingClientRect();
+   return r.width&&r.height?{
+    left:r.left-base.left-clearance,
+    right:r.right-base.left+clearance,
+    top:r.top-base.top-clearance,
+    bottom:r.bottom-base.top+clearance
+   }:null;
+  }).filter(Boolean);
+ // Preserve a visible straight stub where there is room. Shorten it only
+ // when a neighbouring card would obstruct the lead.
+ for(let distance=16;distance>=4;distance-=2){
+  const candidate=[port[0]+direction*distance,port[1]];
+  if(clearRouteSegment(port,candidate,obstacles))return candidate;
+ }
+ return port.slice();
+}
 function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=start,endAnchor=end,sharedLanes=null){
  const clearance=2.5;
  const allNodes=[...layout.querySelectorAll(".artifact-node")];
@@ -450,13 +471,12 @@ function drawRecipeLinks(){
    const right=targetColumnIndex>sourceColumnIndex;
    sx=sr.left-base.left+(right?sr.width:0);sy=sourceY;
    tx=tr.left-base.left+(right?0:tr.width);ty=targetY;
-   // Start routing at the actual card ports. Do not force a horizontal
-   // lead to the shared gutter here: Tier 0 can contain neighbouring cards,
-   // and that lead can cross one before obstacle avoidance has a chance to
-   // choose a clear path. The router uses the shared gutter as a candidate
-   // lane while navigating around every intervening card.
-   startLead=[sx,sy];
-   endLead=[tx,ty];
+   // Give each connector a short, straight run out of the card before
+   // allowing it to turn. The lead is shortened only if another card blocks
+   // the available space; the router then handles the remaining offset.
+   const sourceDirection=right?1:-1;
+   startLead=cardConnectorLead([sx,sy],sourceDirection,source.node,target.node,layout,base);
+   endLead=cardConnectorLead([tx,ty],-sourceDirection,source.node,target.node,layout,base);
   }else{
    // Within one tier column, use the vertical centreline and the actual gap
    // between the two cards. This keeps the port logic consistent without
@@ -473,12 +493,9 @@ function drawRecipeLinks(){
    startLead=[sx,sy];
    endLead=[tx,ty];
   }
-  // Keep endpoints tied to stable card ports, then route between their
-  // independent vertical positions through the actual tier-column gutter.
-  // The obstacle-aware router handles the offset between the two icon rows.
-  const routedStart=[startLead[0],startLead[1]];
-  const routedEnd=[endLead[0],endLead[1]];
-  const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes);
+  // Route between the ends of the straight card leads. The returned path
+  // includes those lead endpoints; the final SVG path adds the card ports.
+  const middle=findClearRoute(startLead,endLead,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes);
   if(!middle)continue;
   const points=[[sx,sy],...middle,[tx,ty]];
   const forward=selected.has(edge.from);
