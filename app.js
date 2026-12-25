@@ -257,34 +257,9 @@ function clearRouteSegment(a,b,obstacles){
  }
  return false;
 }
-function cardConnectorLead(port,direction,sourceNode,targetNode,layout,base){
- const clearance=2.5;
- const obstacles=[...layout.querySelectorAll(".artifact-node")]
-  .filter(node=>node!==sourceNode&&node!==targetNode)
-  .map(node=>{
-   const r=node.getBoundingClientRect();
-   return r.width&&r.height?{
-    left:r.left-base.left-clearance,
-    right:r.right-base.left+clearance,
-    top:r.top-base.top-clearance,
-    bottom:r.bottom-base.top+clearance
-   }:null;
-  }).filter(Boolean);
- // Preserve a visible straight stub where there is room. Shorten it only
- // when a neighbouring card would obstruct the lead.
- for(let distance=16;distance>=4;distance-=2){
-  const candidate=[port[0]+direction*distance,port[1]];
-  if(clearRouteSegment(port,candidate,obstacles))return candidate;
- }
- return port.slice();
-}
 function findClearRoute(start,end,sourceNode,targetNode,layout,base,startAnchor=start,endAnchor=end,sharedLanes=null){
  const clearance=2.5;
  const allNodes=[...layout.querySelectorAll(".artifact-node")];
- // Exclude endpoint cards from the inflated obstacle set. Their ports lie
- // on the card boundary, and inflating those same cards would place the
- // start/end grid nodes inside an obstacle and make every route impossible.
- // Other cards remain obstacles throughout the full route.
  const obstacles=allNodes.filter(n=>n!==sourceNode&&n!==targetNode).map(n=>{
   const r=n.getBoundingClientRect();return r.width&&r.height?{left:r.left-base.left-clearance,right:r.right-base.left+clearance,top:r.top-base.top-clearance,bottom:r.bottom-base.top+clearance}:null;
  }).filter(Boolean);
@@ -373,6 +348,9 @@ function drawRecipeLinks(){
  const sharedLanes={x:[],y:[],dividers:[],xGaps:[],yGaps:[]};
  layout.querySelectorAll(".tier-column:not(:last-child)").forEach(cell=>{const r=cell.getBoundingClientRect();if(r.width)sharedLanes.dividers.push(r.right-base.left-.5)});
  sharedLanes.dividers=[...new Set(sharedLanes.dividers.map(x=>Math.round(x*100)/100))];
+ const tier0Area=layout.querySelector(".tier0-area"),tierBoard=layout.querySelector(".tier-board");
+ const tier0Rect=tier0Area?.getBoundingClientRect(),boardRect=tierBoard?.getBoundingClientRect();
+ let tier0BoundaryX=null,tier0BoundaryY=null;
  // Tier dividers remain exclusion boundaries, not candidate route lanes.
  const nodeRects=[...layout.querySelectorAll(".artifact-node")].map(node=>({node,r:node.getBoundingClientRect()})).filter(x=>x.r.width&&x.r.height);
  nodeRects.forEach(({r})=>{
@@ -397,6 +375,28 @@ function drawRecipeLinks(){
    sharedLanes.xGaps.push({columnIndex:i,lo,hi,mid});
    sharedLanes.x.push(mid);
   }
+ }
+ // Tier 0 is separate from the four-tier board. On wide screens it sits
+ // beside the board and exits through the first horizontal gutter midpoint.
+ // At narrow widths it stacks above the board, so its connectors must cross
+ // the vertical inter-panel gap at that gap's exact midpoint instead.
+ if(tier0Rect&&boardRect&&tier0Rect.bottom<=boardRect.top){
+  const lo=tier0Rect.bottom-base.top,hi=boardRect.top-base.top;
+  if(hi>lo){
+   tier0BoundaryY=(lo+hi)/2;
+   sharedLanes.yGaps.push({lo,hi,mid:tier0BoundaryY});
+   sharedLanes.y.push(tier0BoundaryY);
+  }
+ }else if(tier0Rect&&boardRect&&boardRect.bottom<=tier0Rect.top){
+  const lo=boardRect.bottom-base.top,hi=tier0Rect.top-base.top;
+  if(hi>lo){
+   tier0BoundaryY=(lo+hi)/2;
+   sharedLanes.yGaps.push({lo,hi,mid:tier0BoundaryY});
+   sharedLanes.y.push(tier0BoundaryY);
+  }
+ }else{
+  tier0BoundaryX=sharedLanes.xGaps.find(g=>g.columnIndex===0)?.mid??(tier0Rect&&boardRect?(tier0Rect.right+boardRect.left)/2-base.left:null);
+  if(tier0BoundaryX!==null)sharedLanes.x.push(tier0BoundaryX);
  }
  // Create vertical portals between nearest cards below one another on each
  // overlapping horizontal track. This handles multi-column Tier 0 grids without
@@ -456,46 +456,61 @@ function drawRecipeLinks(){
   const key=edge.from+">"+edge.to;if(unique.has(key))continue;unique.add(key);
   const source=anchorFor(edge.from),target=anchorFor(edge.to);if(!source||!target)continue;
   const sr=source.rect,tr=target.rect;
-  const tierColumns=[...layout.querySelectorAll(".tier-column")];
-  const sourceColumnIndex=tierColumns.indexOf(source.node.closest(".tier-column"));
-  const targetColumnIndex=tierColumns.indexOf(target.node.closest(".tier-column"));
-  let sx,sy,tx,ty,startLead,endLead;
-  if(sourceColumnIndex!==targetColumnIndex){
-   // Every cross-tier connector uses the same stable port: the centre of the
-   // card icon row. Using the whole card's midpoint made tall perk cards look
-   // as though their connectors had individual vertical adjustments.
-   const sourceIcon=source.node.querySelector(".purpose-main > img")?.getBoundingClientRect();
-   const targetIcon=target.node.querySelector(".purpose-main > img")?.getBoundingClientRect();
-   const sourceY=sourceIcon?.height?sourceIcon.top+sourceIcon.height/2-base.top:sr.top+sr.height/2-base.top;
-   const targetY=targetIcon?.height?targetIcon.top+targetIcon.height/2-base.top:tr.top+tr.height/2-base.top;
-   const right=targetColumnIndex>sourceColumnIndex;
-   sx=sr.left-base.left+(right?sr.width:0);sy=sourceY;
-   tx=tr.left-base.left+(right?0:tr.width);ty=targetY;
-   // Give each connector a short, straight run out of the card before
-   // allowing it to turn. The lead is shortened only if another card blocks
-   // the available space; the router then handles the remaining offset.
-   const sourceDirection=right?1:-1;
-   startLead=cardConnectorLead([sx,sy],sourceDirection,source.node,target.node,layout,base);
-   endLead=cardConnectorLead([tx,ty],-sourceDirection,source.node,target.node,layout,base);
-  }else{
-   // Within one tier column, use the vertical centreline and the actual gap
-   // between the two cards. This keeps the port logic consistent without
-   // forcing a cross-column horizontal connector.
-   const sourceCenterY=sr.top+sr.height/2;
-   const targetCenterY=tr.top+tr.height/2;
-   const down=targetCenterY>sourceCenterY;
-   sx=sr.left-base.left+sr.width/2;
-   sy=sr.top-base.top+(down?sr.height:0);
-   tx=tr.left-base.left+tr.width/2;
-   ty=tr.top-base.top+(down?0:tr.height);
-   // Let the obstacle-aware router choose the vertical path when both cards
-   // share a tier column; forcing a midpoint could cross an intervening card.
-   startLead=[sx,sy];
-   endLead=[tx,ty];
+  const sx0=sr.left-base.left,sy0=sr.top-base.top,tx0=tr.left-base.left,ty0=tr.top-base.top;
+  let sx,sy,tx,ty,startLead,endLead,directGap=false;
+  if(!source.tier0&&!target.tier0){
+   const overlapX=Math.min(sr.right,tr.right)-Math.max(sr.left,tr.left);
+   const overlapY=Math.min(sr.bottom,tr.bottom)-Math.max(sr.top,tr.top);
+   const verticalGap=sr.bottom<=tr.top?tr.top-sr.bottom:tr.bottom<=sr.top?sr.top-tr.bottom:0;
+   const horizontalGap=sr.right<=tr.left?tr.left-sr.right:tr.right<=sr.left?sr.left-tr.right:0;
+   if(overlapX>0&&verticalGap>0){
+    const x=(Math.max(sr.left,tr.left)+Math.min(sr.right,tr.right))/2-base.left;
+    if(sr.bottom<=tr.top){sx=x;sy=sr.bottom-base.top;tx=x;ty=tr.top-base.top}
+    else{sx=x;sy=sr.top-base.top;tx=x;ty=tr.bottom-base.top}
+    startLead=[sx,sy];endLead=[tx,ty];directGap=true;
+   }else if(overlapY>0&&horizontalGap>0){
+    const y=(Math.max(sr.top,tr.top)+Math.min(sr.bottom,tr.bottom))/2-base.top;
+    if(sr.right<=tr.left){sx=sr.right-base.left;sy=y;tx=tr.left-base.left;ty=y}
+    else{sx=sr.left-base.left;sy=y;tx=tr.right-base.left;ty=y}
+    startLead=[sx,sy];endLead=[tx,ty];directGap=true;
+   }
   }
-  // Route between the ends of the straight card leads. The returned path
-  // includes those lead endpoints; the final SVG path adds the card ports.
-  const middle=findClearRoute(startLead,endLead,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes);
+  if(!directGap){
+   const tierColumns=[...layout.querySelectorAll(".tier-column")];
+   const sourceColumnIndex=tierColumns.indexOf(source.node.closest(".tier-column"));
+   const targetColumnIndex=tierColumns.indexOf(target.node.closest(".tier-column"));
+   const portalFor=(own,other)=>{
+    if(own<0||other<0||own===other)return null;
+    const portalIndex=other>own?own:own-1;
+    return sharedLanes.xGaps.find(g=>g.columnIndex===portalIndex)?.mid??null;
+   };
+   const sourcePortalX=portalFor(sourceColumnIndex,targetColumnIndex);
+   const targetPortalX=portalFor(targetColumnIndex,sourceColumnIndex);
+   if(source.tier0){
+    sx=sx0+sr.width;sy=sy0+sr.height/2;
+    startLead=tier0BoundaryY!==null?[sx,sy]:[sourcePortalX??tier0BoundaryX??(sx+8),sy];
+   }else{
+    const right=tx0+tr.width/2>=sx0+sr.width/2;
+    sx=sx0+(right?sr.width:0);sy=sy0+sr.height/2;
+    startLead=[sourcePortalX??sx,sy];
+   }
+   if(target.tier0){
+    tx=tx0+tr.width;ty=ty0+tr.height/2;
+    endLead=tier0BoundaryY!==null?[tx,ty]:[targetPortalX??tier0BoundaryX??(tx+8),ty];
+   }else{
+    const right=tx0+tr.width/2>=sx0+sr.width/2;
+    tx=tx0+(right?0:tr.width);ty=ty0+tr.height/2;
+    endLead=[targetPortalX??tx,ty];
+   }
+  }
+  // Keep connector endpoints tied to the measured card edges.
+  // The tier-column divider is not necessarily the midpoint of the actual card gap.
+  // Use the obstacle-aware router for every connector. The former adjacent-
+  // column shortcut ignored cards between the endpoints and could draw through
+  // them; all routes now use the same midpoint-portal constraints.
+  const routedStart=[startLead[0],startLead[1]];
+  const routedEnd=[endLead[0],endLead[1]];
+  const middle=findClearRoute(routedStart,routedEnd,source.node,target.node,layout,base,[sx,sy],[tx,ty],sharedLanes);
   if(!middle)continue;
   const points=[[sx,sy],...middle,[tx,ty]];
   const forward=selected.has(edge.from);
